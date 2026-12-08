@@ -1,4 +1,7 @@
 <section class="km-section" id="kc901-sec-3-3-9-zh" aria-labelledby="kc901-sec-3-3-9-heading-zh"><h4 id="kc901-sec-3-3-9-heading-zh" data-km-source="2627">3.3.9 列表S11测量参数（第四代KC901X）</h4>
+<p>本节以支持直接 run 的第四代固件为例。换模式、提前停止及旧固件兼容流程见 <a href="#kc901-sec-3-3-zh">3.3</a>。</p>
+<p>先上传频率列表并收到成功回包（<a href="#kc901-sec-3-2-43-zh">3.2.43</a>），再发送下面的命令。</p>
+<pre class="km-code"><code><span class="km-code-line tx">$sweep_list_s11,run,usercaloff,ri\n</span></code></pre>
 <p data-km-source="2628">与此功能还有关联的参数还有：</p>
 <p data-km-source="2629">3.2.5 设置输出衰减，3.2.9 电缆补偿</p>
 <div class="km-table-wrap" tabindex="0" role="region" aria-label="3.3.9 列表S11测量参数（第四代KC901X） 参数表"><table>
@@ -19,6 +22,7 @@
 <td rowspan="3">
 <p data-km-source="2636">s11cal</p>
 <p data-km-source="2637">full2portcal</p>
+<p>usercaloff</p>
 <p data-km-source="2638">syscal</p>
 <p data-km-source="2639">calOff</p>
 
@@ -38,14 +42,14 @@
 </table></div>
 <p data-km-source="2647">说明：</p>
 <p data-km-source="2648">选项：</p>
-<p data-km-source="2649">init-&gt;初始化S11功能（在使用S11功能前必须使用此命令）</p>
-<p data-km-source="2650">run-&gt;运行S11进行扫频采集</p>
-<p data-km-source="2651">stop-&gt;停止并关闭S11功能(在使用其它工作模式前必须使用此命令)</p>
+<p data-km-source="2649">init 可选，提前准备本模式。</p>
+<p data-km-source="2650">run 按需准备并从首点开始本轮测量。</p>
+<p data-km-source="2651">stop 在采样边界停止本轮，之后可直接 run。</p>
 <p data-km-source="2652">参数1：</p>
 <p data-km-source="2653">s11cal-&gt;打开s11校准</p>
 <p data-km-source="2654">full2portcal-&gt;打开全双端口校准</p>
-<p data-km-source="2655">syscal-&gt;打开系统校准</p>
-<p data-km-source="2656">caloff-&gt;关闭系统校准</p>
+<p data-km-source="2655">usercaloff 关闭用户校准，按 <a href="#kc901-sec-3-2-60-zh">3.2.60</a> 的开关选择基础数据。</p>
+<p data-km-source="2656">syscal、caloff 是 usercaloff 的兼容拼写。</p>
 <p data-km-source="2657">参数2：</p>
 <p data-km-source="2658">ri-&gt;以实部和虚部返回数据</p>
 <p data-km-source="2659">ma-&gt;以反射系数和角度返回数据</p>

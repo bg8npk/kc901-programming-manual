@@ -1,0 +1,13 @@
+<section class="km-section" id="kc901-sec-3-2-60-zh" aria-labelledby="kc901-sec-3-2-60-heading-zh"><h4 id="kc901-sec-3-2-60-heading-zh">3.2.60 S 参数系统校准开关（sxx_syscal）</h4>
+<p>取得控制权后先停止采集，再查询或设置。该开关与面板共用，修改后保存。适用于四个 S 参数方向的普通扫频、列表、零跨度、单点及预热。频谱仍使用自己的 calon / caloff。</p>
+<pre class="km-code"><code><span class="km-code-line tx">$sxx_syscal,get\n</span>
+<span class="km-code-line rx">$start,sxx_syscal,get,success\n</span>
+<span class="km-code-line rx">$on\n</span>
+<span class="km-code-line rx">$end\n</span></code></pre>
+<pre class="km-code"><code><span class="km-code-line tx">$sxx_syscal,set,off\n</span>
+<span class="km-code-line rx">$start,sxx_syscal,set,success\n</span>
+<span class="km-code-line rx">$end\n</span></code></pre>
+<p>get 返回 $on 或 $off。用 <code>$sxx_syscal,set,on</code> 开启，成功回包与设置 off 相同。处理请求时如仍在采集，返回 <code>$start,sxx_syscal,busy</code> 和 <code>$end</code>；停扫后重试。</p>
+<p>S 参数选择 usercaloff 时，开关 ON 会对每个方向依次查找系统校准、工厂校准，两者都缺失时返回原始数据。开关 OFF 时直接使用原始数据。旧参数 syscal 和 caloff 在此固件上都是 usercaloff 的别名。</p>
+<p>采集用户校准件与应用用户校准使用同一基础。请求的用户校准缺失、频段不匹配或校准基础不匹配时，返回当前基础数据，帧头追加 <code>,None Cal</code>，例如 <code>$start,s11,ri,None Cal</code>。</p>
+</section>

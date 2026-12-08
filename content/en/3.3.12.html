@@ -1,4 +1,7 @@
 <section class="km-section" id="kc901-sec-3-3-12" aria-labelledby="kc901-sec-3-3-12-heading"><h4 id="kc901-sec-3-3-12-heading" data-km-source="2845">3.3.12 Frequency-List S12 Measurements (Fourth-Generation KC901X)</h4>
+<p>For fourth-generation firmware supporting direct run, see <a href="#kc901-sec-3-3">3.3</a> for switching, cancellation and compatibility with older firmware.</p>
+<p>Upload the list and wait for acceptance (<a href="#kc901-sec-3-2-43">3.2.43</a>) before sending the command below.</p>
+<pre class="km-code"><code><span class="km-code-line tx">$sweep_list_s12,run,usercaloff,ri,HighLo\n</span></code></pre>
 <p data-km-source="2846">Related setting: 3.2.5 Output Attenuation.</p>
 <div class="km-table-wrap" tabindex="0" role="region" aria-label="3.3.12 Frequency-List S12 Measurements (Fourth-Generation KC901X) table"><table>
 <caption>3.3.12 Frequency-List S12 Measurements (Fourth-Generation KC901X) — reference table</caption>
@@ -21,6 +24,7 @@
 <p data-km-source="2855">resisocal</p>
 <p data-km-source="2856">enrescal</p>
 <p data-km-source="2857">full2portcal</p>
+<p>usercaloff</p>
 <p data-km-source="2858">syscal</p>
 <p data-km-source="2859">caloff</p>
 
@@ -46,16 +50,16 @@
 </table></div>
 <p data-km-source="2870">Description:</p>
 <p data-km-source="2871">1. Options:</p>
-<p data-km-source="2872">init -&gt; Initialize S12. Required before using S12.</p>
-<p data-km-source="2873">run -&gt; Run an S12 frequency sweep and acquire data.</p>
-<p data-km-source="2874">stop -&gt; Stop and close S12. Required before switching to another operating mode.</p>
+<p data-km-source="2872">init optionally prepares this mode.</p>
+<p data-km-source="2873">run prepares the mode as needed and starts a new acquisition at its first point.</p>
+<p data-km-source="2874">stop ends the current acquisition at a sampling boundary. Send run to start again.</p>
 <p data-km-source="2875">2. Parameter 1:</p>
 <p data-km-source="2876">rescal -&gt; Enable response calibration.</p>
 <p data-km-source="2877">resisocal -&gt; Enable response and isolation calibration.</p>
 <p data-km-source="2878">enrescal -&gt; Enable enhanced response calibration.</p>
 <p data-km-source="2879">full2portcal -&gt; Enable full two-port calibration.</p>
-<p data-km-source="2880">syscal -&gt; Enable system calibration.</p>
-<p data-km-source="2881">caloff -&gt; Disable system calibration.</p>
+<p data-km-source="2880">usercaloff disables user calibration and uses the base selected by <a href="#kc901-sec-3-2-60">3.2.60</a>.</p>
+<p data-km-source="2881">syscal and caloff are legacy spellings of usercaloff.</p>
 <p data-km-source="2882">3. Parameter 2:</p>
 <p data-km-source="2883">ri -&gt; Return real and imaginary components.</p>
 <p data-km-source="2884">ma -&gt; Return insertion loss and phase.</p>

@@ -1,3 +1,24 @@
 <section class="km-section" id="kc901-sec-3-3-zh" aria-labelledby="kc901-sec-3-3-heading-zh"><h3 id="kc901-sec-3-3-heading-zh" data-km-source="1765">3.3控制指令</h3>
+<p><strong>第四代 S 参数和频谱扫频</strong>　以下规则适用于支持直接 run 的固件、普通扫频和频率列表扫频。旧上位机的 init → run → stop 仍可使用。兼容更早固件时，先 stop 当前模式，再 init、run 目标模式。场强、信号源和校准操作仍按各自章节退出。</p>
+<p><strong>扫完本轮再切换。</strong> 在同一控制连接上直接发送下一条 run。仪器先按顺序发完旧轮最后一点和 $end，再发送新轮 $start。每条普通 run 都使用本条命令的点数和范围，从首点开始。下面两行可连续发送，接收端按帧界限区分两轮。</p>
+<pre class="km-code"><code><span class="km-code-line tx">$s21,run,usercaloff,ri,HighLo,3,ss,26000000,27000000\n</span>
+<span class="km-code-line tx">$spec,run,calon,HighLo,3,ss,26000000,27000000,port1\n</span></code></pre>
+<p>以下是上述两条命令自然扫完时的回包示例。字段中的频率为 Hz，测量数值仅示意格式。</p>
+<pre class="km-code"><code><span class="km-code-line rx">$start,s21,ri\n</span>
+<span class="km-code-line rx">26000000,9.9820e-01,-1.4300e-02\n</span>
+<span class="km-code-line rx">26500000,9.9818e-01,-1.4500e-02\n</span>
+<span class="km-code-line rx">27000000,9.9810e-01,-1.4700e-02\n</span>
+<span class="km-code-line rx">$end\n</span>
+<span class="km-code-line rx">$start,spec\n</span>
+<span class="km-code-line rx">26000000,-67.321\n</span>
+<span class="km-code-line rx">26500000,-66.870\n</span>
+<span class="km-code-line rx">27000000,-67.110\n</span>
+<span class="km-code-line rx">$end\n</span></code></pre>
+<p><strong>立即停旧轮再切换。</strong> 依次发送当前模式的 stop 和新模式的 run，中间无需延时。已进入发送缓冲区的旧点仍可到达。截断的旧轮可能缺点或没有 $end，以新测量帧头开始接收下一轮。init 和 stop 成功时没有独立回包。停扫后如需一个有回复的同步点，可接着发 $device 并读完设备信息帧。</p>
+<pre class="km-code"><code><span class="km-code-line tx">$s21,stop\n</span>
+<span class="km-code-line tx">$spec,run,calon,HighLo,3,ss,26000000,27000000,port1\n</span></code></pre>
+<p><strong>同模式恢复。</strong> 停扫后可直接 run。已准备好的射频配置可以复用；若模式、带宽、本振、校准路径改变，或硬件已休眠，仪器按需准备。断线或 $local 交回控制后，重新取得控制权再发命令。</p>
+<p><strong>零跨度。</strong> 普通 run 的点数设为 1 时在同一频率持续输出。每次启动只发一个 $start，随后每行一个点，流尾没有 $end。在支持直接切换的零跨度路径中，有效的下一条 run 在采样边界切换；参数错误时继续旧测量。用新测量帧头划界。零跨度不接受 enrescal 或 full2portcal。如果只需一次读数，见 <a href="#kc901-sec-3-3-20-zh">3.3.20</a>。</p>
+<p><strong>列表。</strong> 先按 <a href="#kc901-sec-3-2-43-zh">3.2.43</a> 上传频率并等收表成功，再发对应的 sweep_list 命令。列表 run 使用表内的顺序和点数。收完本轮后可直接重扫或切回普通扫频。</p>
 </section>
 

@@ -1,4 +1,7 @@
 <section class="km-section" id="kc901-sec-3-3-13" aria-labelledby="kc901-sec-3-3-13-heading"><h4 id="kc901-sec-3-3-13-heading" data-km-source="2928">3.3.13 Frequency-List SPEC Measurements (Fourth-Generation KC901X)</h4>
+<p>For fourth-generation firmware supporting direct run, see <a href="#kc901-sec-3-3">3.3</a> for switching, cancellation and compatibility with older firmware.</p>
+<p>Upload the list and wait for acceptance (<a href="#kc901-sec-3-2-43">3.2.43</a>) before sending the command below.</p>
+<pre class="km-code"><code><span class="km-code-line tx">$sweep_list_spec,run,calon,HighLo,port1\n</span></code></pre>
 <p data-km-source="2929">Related setting: 3.2.18 Spectrum Reference Level.</p>
 <div class="km-table-wrap" tabindex="0" role="region" aria-label="3.3.13 Frequency-List SPEC Measurements (Fourth-Generation KC901X) table"><table>
 <caption>3.3.13 Frequency-List SPEC Measurements (Fourth-Generation KC901X) — reference table</caption>
@@ -38,9 +41,9 @@
 </table></div>
 <p data-km-source="2945">Description:</p>
 <p data-km-source="2946">1. Options:</p>
-<p data-km-source="2947">init -&gt; Initialize SPEC. Required before using SPEC.</p>
-<p data-km-source="2948">run -&gt; Run a SPEC frequency sweep and acquire data.</p>
-<p data-km-source="2949">stop -&gt; Stop and close SPEC. Required before switching to another operating mode.</p>
+<p data-km-source="2947">init optionally prepares this mode.</p>
+<p data-km-source="2948">run prepares the mode as needed and starts a new acquisition at its first point.</p>
+<p data-km-source="2949">stop ends the current acquisition at a sampling boundary. Send run to start again.</p>
 <p data-km-source="2950">2. Parameter 1:</p>
 <p data-km-source="2951">calon -&gt; Enable system calibration.</p>
 <p data-km-source="2952">caloff -&gt; Disable system calibration.</p>

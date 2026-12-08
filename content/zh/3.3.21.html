@@ -1,0 +1,9 @@
+<section class="km-section" id="kc901-sec-3-3-21-zh" aria-labelledby="kc901-sec-3-3-21-heading-zh"><h4 id="kc901-sec-3-3-21-heading-zh">3.3.21 单点测量预热（measure_once_warmup）</h4>
+<p><code>$measure_once_warmup,&lt;mode&gt;,&lt;Hz&gt;[,&lt;cal&gt;]</code></p>
+<p>可在单点测量前提前准备射频通道并设频，以缩短正式取点的等待。mode 可选 s11、s21、s12、s22、spec，频率与校准选项见 <a href="#kc901-sec-3-3-20-zh">3.3.20</a>。省略校准时 S 参数使用 usercaloff，SPEC 使用 caloff。预热采用 HighLo，SPEC 使用 port1。</p>
+<pre class="km-code"><code><span class="km-code-line tx">$measure_once_warmup,s21,26000000,usercaloff\n</span>
+<span class="km-code-line rx">$start,measure_once_warmup\n</span>
+<span class="km-code-line rx">$warmup success\n</span>
+<span class="km-code-line rx">$end\n</span></code></pre>
+<p>成功回包表示指定模式已准备好。需要读数时再发送 measure_once；即使省略预热也能测量。若正式请求改变本振或端口，仪器按正式请求重新准备。失败时回包中间一行是 <code>$error:Warmup failed</code>。</p>
+</section>

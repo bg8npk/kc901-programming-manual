@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>KC901 Programming Manual 0.7.1 · English / 中文</title>
+<title>KC901 Programming Manual 0.7.3 · English / 中文</title>
 <link rel="stylesheet" href="assets/style.css">
 <script src="assets/manual.js" defer></script>
 </head>
 <body>
-<article id="kc901-manual" data-manual-version="0.7.1" data-html-revision="3" aria-label="KC901 programming manual">
-<nav class="km-language-bar" aria-label="Language / 语言"><span>KC901 · 0.7.1</span><div>
+<article id="kc901-manual" data-manual-version="0.7.3" data-html-revision="3" aria-label="KC901 programming manual">
+<nav class="km-language-bar" aria-label="Language / 语言"><span>KC901 · 0.7.3</span><div>
 <a href="#kc901-lang-en" data-km-language="en" lang="en">English</a><a href="#kc901-lang-zh" data-km-language="zh" lang="zh-CN">中文</a>
 </div></nav>
 <div id="kc901-lang-en" lang="en" class="km-language-panel" data-km-lang="en">
@@ -18,9 +18,9 @@
 <h1>Network Analyzer<br>Programming Manual</h1>
 <p class="km-subtitle">ASCII commands, communication examples, calibration procedures, and measurement control.</p>
 <div class="km-badges">
-<span>Manual 0.7.1</span><span>English</span><span>USB &amp; Ethernet</span><span>Third &amp; fourth generation</span>
+<span>Manual 0.7.3</span><span>English</span><span>USB &amp; Ethernet</span><span>Third &amp; fourth generation</span>
 </div>
-<p class="km-intro">Choose the commands for your instrument generation. Supported functions vary by model; see <a href="#kc901-sec-4">firmware applicability</a>. Manual version 0.7.1 is separate from the hardware and firmware versions.</p>
+<p class="km-intro">Choose the commands for your instrument generation. Supported functions vary by model; see <a href="#kc901-sec-4">firmware applicability</a>. Manual version 0.7.3 is separate from the hardware and firmware versions.</p>
 <div class="km-quick-links">
 <a href="#kc901-sec-1-1">Command format ↗</a><a href="#kc901-sec-2-4">Handshake ↗</a><a href="#kc901-sec-3-2">System commands ↗</a><a href="#kc901-sec-3-3">Measurements ↗</a>
 </div>
@@ -33,7 +33,7 @@
 <p data-km-source="6">Kexinshe</p>
 <p data-km-source="7">December 2025</p>
 </div>
-<p>This English edition follows the Chinese manual 0.7.1 with confirmed corrections to baud rate, calibration support, frequency format, sweep limits, and measurement descriptions. Unsupported third-generation remote user calibration procedures have been removed. Remaining response examples retain their source payloads. Text after a semicolon is explanatory and is not transmitted. In examples, <code>\n</code> represents the newline terminator, not a literal backslash followed by n.</p></details>
+<p>This English edition follows the Chinese manual with confirmed corrections to baud rate, calibration support, frequency format, sweep limits, and measurement descriptions. Unsupported third-generation remote user calibration procedures have been removed. Remaining response examples retain their source payloads. Text after a semicolon is explanatory and is not transmitted. In examples, <code>\n</code> represents the newline terminator, not a literal backslash followed by n.</p></details>
 </header>
 <div class="km-layout">
 <aside class="km-sidebar" aria-label="Manual navigation">
@@ -44,7 +44,7 @@
 <p class="km-search-status" role="status" aria-live="polite"></p>
 <ol class="km-results" aria-label="Search results" hidden></ol>
 </div>
-<details class="km-toc" open><summary>Contents <span>113 sections</span></summary><nav aria-label="Table of contents"><ol><li class="km-level-2"><a href="#kc901-sec-0">0. Overview</a></li>
+<details class="km-toc" open><summary>Contents <span>116 sections</span></summary><nav aria-label="Table of contents"><ol><li class="km-level-2"><a href="#kc901-sec-0">0. Overview</a></li>
 <li class="km-level-2"><a href="#kc901-sec-1">1. Command Format and Description</a></li>
 <li class="km-level-3"><a href="#kc901-sec-1-1">1.1 Command Format</a></li>
 <li class="km-level-3"><a href="#kc901-sec-1-2">1.2 Response Format</a></li>
@@ -122,6 +122,7 @@
 <li class="km-level-4"><a href="#kc901-sec-3-2-57">3.2.57 Sweep Delay (Fourth-Generation KC901X)</a></li>
 <li class="km-level-4"><a href="#kc901-sec-3-2-58">3.2.58 Kit File Commands (Fourth-Generation KC901X)</a></li>
 <li class="km-level-4"><a href="#kc901-sec-3-2-59">3.2.59 Remote Mode Setting (Fourth-Generation KC901X)</a></li>
+<li class="km-level-4"><a href="#kc901-sec-3-2-60">3.2.60 S-parameter system calibration switch (sxx_syscal)</a></li>
 <li class="km-level-3"><a href="#kc901-sec-3-3">3.3 Measurement Control Commands</a></li>
 <li class="km-level-4"><a href="#kc901-sec-3-3-1">3.3.1 S11 Measurements (Fourth-Generation KC901X)</a></li>
 <li class="km-level-4"><a href="#kc901-sec-3-3-2">3.3.2 S21 Measurements (Fourth-Generation KC901X)</a></li>
@@ -142,6 +143,8 @@
 <li class="km-level-4"><a href="#kc901-sec-3-3-17">3.3.17 Field Strength Measurements (Third-Generation KC901X)</a></li>
 <li class="km-level-4"><a href="#kc901-sec-3-3-18">3.3.18 RF Signal Source Output (Third-Generation KC901X)</a></li>
 <li class="km-level-4"><a href="#kc901-sec-3-3-19">3.3.19 Audio Signal Source Output (Third-Generation KC901X)</a></li>
+<li class="km-level-4"><a href="#kc901-sec-3-3-20">3.3.20 Single-point measurement (measure_once)</a></li>
+<li class="km-level-4"><a href="#kc901-sec-3-3-21">3.3.21 Prepare a single-point measurement (measure_once_warmup)</a></li>
 <li class="km-level-3"><a href="#kc901-sec-3-4">3.4 Instrument Messages</a></li>
 <li class="km-level-4"><a href="#kc901-sec-3-4-1">3.4.1 Invalid Command</a></li>
 <li class="km-level-4"><a href="#kc901-sec-3-4-2">3.4.2 Invalid Option</a></li>
@@ -155,7 +158,7 @@
 <li class="km-level-4"><a href="#kc901-sec-3-4-10">3.4.10 High Temperature (Poll for This Warning; See 3.2.37)</a></li>
 <li class="km-level-4"><a href="#kc901-sec-3-4-11">3.4.11 Frequency List Contains Out-of-Range Frequencies (Fourth-Generation KC901X)</a></li>
 <li class="km-level-4"><a href="#kc901-sec-3-4-12">3.4.12 Frequency List Contains Fewer Than 2 Points (Fourth-Generation KC901X)</a></li>
-<li class="km-level-4"><a href="#kc901-sec-3-4-13">3.4.13 Frequency List Exceeds 10000 Points (Fourth-Generation KC901X)</a></li>
+<li class="km-level-4"><a href="#kc901-sec-3-4-13">3.4.13 Frequency List Exceeds 10001 Points (Fourth-Generation KC901X)</a></li>
 <li class="km-level-2"><a href="#kc901-sec-4">4. Firmware Applicability</a></li></ol></nav></details>
 <a class="km-top" href="#kc901-manual">Back to top ↑</a>
 </aside>
@@ -225,7 +228,8 @@
 <p data-km-source="64">IPv4 address: Choose an address within the permitted range of the connected network. It must not conflict with another device.</p>
 <p data-km-source="65">IPv4 gateway: Use the router's gateway setting. A common LAN default is 192.168.1.1.</p>
 <p data-km-source="66">IPv4 subnet mask: Set this according to the connected network; a common value is 255.255.255.0.</p>
-<p data-km-source="67">A network with a router is generally preferable. Both the KC901 and the host act as endpoints on that network. For a direct KC901-to-PC connection, assign different IP addresses on the same subnet to the PC and KC901. With some older network adapters, try a crossover Ethernet cable if the connection fails.</p></section>
+<p data-km-source="67">A network with a router is generally preferable. Both the KC901 and the host act as endpoints on that network. For a direct KC901-to-PC connection, assign different IP addresses on the same subnet to the PC and KC901. With some older network adapters, try a crossover Ethernet cable if the connection fails.</p>
+</section>
 <section class="km-section" id="kc901-sec-2-4" aria-labelledby="kc901-sec-2-4-heading"><h3 id="kc901-sec-2-4-heading" data-km-source="68">2.4 Handshake with the KC901</h3>
 <p data-km-source="69">Before the handshake, make sure that no dialog, such as About, is open on the KC901. If a dialog is open, the KC901 returns the following warning string. Fourth-generation KC901 instruments allow a handshake with a dialog open and do not return this warning.</p>
 <pre class="km-code"><code><span class="km-code-line rx" data-km-source="70">$start,ConFail\n</span>
@@ -243,8 +247,10 @@
 <section class="km-section" id="kc901-sec-2-6" aria-labelledby="kc901-sec-2-6-heading"><h3 id="kc901-sec-2-6-heading" data-km-source="82">2.6 Stopping Data Output</h3>
 <p data-km-source="83">To stop an operation while the KC901 is returning continuous data, send [Ctrl]+[C] from the host (hexadecimal 0x03). The KC901 stops executing the commands it has received, finishes transmitting all data already measured but not yet fully sent, and then stops returning data.</p>
 <p data-km-source="84">Note:</p>
-<p data-km-source="85">1. After data output is stopped, the KC901 returns fully to its initial state. For example, if [Ctrl]+[C] is sent while acquiring data with s11 RUN, send s11 init again before running s11 run.</p>
-<p data-km-source="86">2. When using SecureCRT, first click the data display window, then press [Ctrl]+[C].</p></section>
+<p data-km-source="85">For compatibility with older firmware, explicitly initialize the mode again after a Ctrl+C abort, e.g. send s11 init before s11 run.</p>
+<p data-km-source="86">2. When using SecureCRT, first click the data display window, then press [Ctrl]+[C].</p>
+<p>For fourth-generation ordinary and list sweeps, stop the current mode and send run on the same control connection. See <a href="#kc901-sec-3-3">3.3</a> for the sequence and frame boundaries.</p>
+</section>
 <section class="km-section" id="kc901-sec-3" aria-labelledby="kc901-sec-3-heading"><h2 id="kc901-sec-3-heading" data-km-source="87">3. Command Reference</h2>
 <p data-km-source="88">This section describes the KC901 commands and provides practical examples. Observe the following conventions:</p>
 <p data-km-source="89">1. Purple indicates host transmissions; blue indicates instrument responses.</p>
@@ -2015,7 +2021,7 @@
 </table></div>
 <p data-km-source="1168">Description:</p>
 <p data-km-source="1169">The set option sends a frequency list to the instrument in Hz. Separate frequencies with "-". After all frequencies have been received, the instrument returns "Frequency received successfully!".</p>
-<p data-km-source="1170">The frequency list must contain at least 2 points and no more than 10000 points. The received list is stored in RAM and must be sent again after a power cycle. All frequencies must be within the instrument’s range. Repeating this command overwrites the previous list. Do not send an oversized list; whether the instrument rejects or truncates such a list remains to be confirmed.</p>
+<p data-km-source="1170">Current fourth-generation firmware accepts 2–10001 in-range frequencies. Repeated and descending frequencies are valid and measured in upload order. The list resides in RAM. Wait for a finite sweep to finish before replacing the list. Upload it again after reconnecting or reacquiring control. On error, correct and resend the complete list.</p>
 <p data-km-source="1171">Example:</p>
 <pre class="km-code"><code><span class="km-code-line tx" data-km-source="1172">$freq_list,set,100000000-200000000-40000000\n</span></code></pre>
 
@@ -2030,6 +2036,8 @@
 <span class="km-code-line rx" data-km-source="1180">200000000</span>
 <span class="km-code-line rx" data-km-source="1181">40000000</span>
 <span class="km-code-line rx" data-km-source="1182">$end</span></code></pre>
+<p>After list acceptance, start a sweep directly with this command.</p>
+<pre class="km-code"><code><span class="km-code-line tx">$sweep_list_s21,run,usercaloff,ri,HighLo\n</span></code></pre>
 </section>
 <section class="km-section" id="kc901-sec-3-2-44" aria-labelledby="kc901-sec-3-2-44-heading"><h4 id="kc901-sec-3-2-44-heading" data-km-source="1183">3.2.44 Frequency-List S11 User Calibration (Fourth-Generation KC901X)</h4>
 <div class="km-table-wrap" tabindex="0" role="region" aria-label="3.2.44 Frequency-List S11 User Calibration (Fourth-Generation KC901X) table"><table>
@@ -2974,9 +2982,45 @@
 <span class="km-code-line rx">$end\n</span></code></pre>
 <p>When <code>remote_mode,set,off</code> is sent from the dedicated remote interface, the remote connection remains active. The instrument clears the screen and displays the “Operation by host computer” dialog instead of immediately returning to the previous measurement mode. Press <strong>SHIFT+HOME</strong> to disconnect the remote connection and release host control, then return to the previous measurement mode.</p>
 </section>
+<section class="km-section" id="kc901-sec-3-2-60" aria-labelledby="kc901-sec-3-2-60-heading"><h4 id="kc901-sec-3-2-60-heading">3.2.60 S-parameter system calibration switch (sxx_syscal)</h4>
+<p>Stop acquisition before querying or setting this switch. The setting is shared with the panel and saved when changed. It applies to ordinary, list, zero-span and single-point S-parameter measurements and warmup in all four directions. Spectrum uses its own calon / caloff.</p>
+<pre class="km-code"><code><span class="km-code-line tx">$sxx_syscal,get\n</span>
+<span class="km-code-line rx">$start,sxx_syscal,get,success\n</span>
+<span class="km-code-line rx">$on\n</span>
+<span class="km-code-line rx">$end\n</span></code></pre>
+<pre class="km-code"><code><span class="km-code-line tx">$sxx_syscal,set,off\n</span>
+<span class="km-code-line rx">$start,sxx_syscal,set,success\n</span>
+<span class="km-code-line rx">$end\n</span></code></pre>
+<p>The query returns $on or $off. Use <code>$sxx_syscal,set,on</code> to enable the switch. Both set operations have the same success reply. A request handled during acquisition returns <code>$start,sxx_syscal,busy</code> followed by <code>$end</code>. Retry after stopping.</p>
+<p>With usercaloff and the switch on, each direction uses its system calibration if available, then its factory calibration, then raw data. With the switch off it uses raw data. Both legacy spellings syscal and caloff select usercaloff on this firmware.</p>
+<p>User calibration standards are acquired on the selected base. If the requested user calibration is missing or incompatible with the frequency range or base, the instrument returns data from the current base and appends <code>,None Cal</code> to the header, for example <code>$start,s11,ri,None Cal</code>.</p>
+</section>
 <section class="km-section" id="kc901-sec-3-3" aria-labelledby="kc901-sec-3-3-heading"><h3 id="kc901-sec-3-3-heading" data-km-source="1765">3.3 Measurement Control Commands</h3>
+<p><strong>Fourth-generation S-parameter and spectrum sweeps.</strong> These rules cover ordinary and frequency-list sweeps on firmware supporting direct run. Existing clients can keep init → run → stop. For older firmware, stop the current mode and then init and run the target mode. Field strength, sources and calibration operations retain their own exit procedures.</p>
+<p><strong>Finish the current sweep before switching.</strong> Send the next run on the same control connection. The instrument sends the last point and $end of the current finite sweep before the next $start. Every ordinary run starts at its first point and uses its own count and range. The following two lines may be sent back to back. Use frame boundaries to separate the results.</p>
+<pre class="km-code"><code><span class="km-code-line tx">$s21,run,usercaloff,ri,HighLo,3,ss,26000000,27000000\n</span>
+<span class="km-code-line tx">$spec,run,calon,HighLo,3,ss,26000000,27000000,port1\n</span></code></pre>
+<p>Example replies when both sweeps finish naturally. Frequencies are in Hz. The readings illustrate the format.</p>
+<pre class="km-code"><code><span class="km-code-line rx">$start,s21,ri\n</span>
+<span class="km-code-line rx">26000000,9.9820e-01,-1.4300e-02\n</span>
+<span class="km-code-line rx">26500000,9.9818e-01,-1.4500e-02\n</span>
+<span class="km-code-line rx">27000000,9.9810e-01,-1.4700e-02\n</span>
+<span class="km-code-line rx">$end\n</span>
+<span class="km-code-line rx">$start,spec\n</span>
+<span class="km-code-line rx">26000000,-67.321\n</span>
+<span class="km-code-line rx">26500000,-66.870\n</span>
+<span class="km-code-line rx">27000000,-67.110\n</span>
+<span class="km-code-line rx">$end\n</span></code></pre>
+<p><strong>Interrupt the current sweep to switch sooner.</strong> Send its stop followed immediately by the new run. Previously buffered points may still arrive. An interrupted frame can be short or lack $end. Start the next result at its measurement header. Successful init and stop have no separate reply. If an acknowledged synchronization point is needed after stop, send $device and read its complete response.</p>
+<pre class="km-code"><code><span class="km-code-line tx">$s21,stop\n</span>
+<span class="km-code-line tx">$spec,run,calon,HighLo,3,ss,26000000,27000000,port1\n</span></code></pre>
+<p><strong>Resume a mode.</strong> Send run after stop. The instrument can reuse a ready RF configuration. A mode, bandwidth, LO or calibration change, or waking from sleep, can require setup. After disconnect or $local, reacquire control before sending measurement commands.</p>
+<p><strong>Zero span.</strong> An ordinary run with a count of 1 continuously samples one frequency. The stream has one $start, one line per reading, and no trailing $end. On a zero-span path supporting direct switching, a valid next run switches at a sample boundary. An invalid request leaves acquisition running. Use the next measurement header as the boundary. Zero span excludes enrescal and full2portcal. For one reading see <a href="#kc901-sec-3-3-20">3.3.20</a>.</p>
+<p><strong>Frequency lists.</strong> Upload the list as in <a href="#kc901-sec-3-2-43">3.2.43</a> and wait for the acceptance frame before sending the corresponding sweep_list command. List run uses the uploaded order and count. After the frame, repeat run or switch directly to ordinary sweeps.</p>
 </section>
 <section class="km-section" id="kc901-sec-3-3-1" aria-labelledby="kc901-sec-3-3-1-heading"><h4 id="kc901-sec-3-3-1-heading" data-km-source="1766">3.3.1 S11 Measurements (Fourth-Generation KC901X)</h4>
+<p>For fourth-generation firmware supporting direct run, see <a href="#kc901-sec-3-3">3.3</a> for switching, cancellation and compatibility with older firmware.</p>
+<pre class="km-code"><code><span class="km-code-line tx">$s11,run,usercaloff,ri,3,ss,26000000,27000000\n</span></code></pre>
 <p data-km-source="1767">Related settings:</p>
 <p data-km-source="1768">3.2.5 Output Attenuation; 3.2.9 Cable Compensation</p>
 <div class="km-table-wrap" tabindex="0" role="region" aria-label="3.3.1 S11 Measurements (Fourth-Generation KC901X) table"><table>
@@ -3001,6 +3045,7 @@
 <td rowspan="3">
 <p data-km-source="1779">s11cal</p>
 <p data-km-source="1780">full2portcal</p>
+<p>usercaloff</p>
 <p data-km-source="1781">syscal</p>
 <p data-km-source="1782">calOff</p>
 
@@ -3037,26 +3082,26 @@
 </table></div>
 <p data-km-source="1795">Description:</p>
 <p data-km-source="1796">Options:</p>
-<p data-km-source="1797">init -&gt; Initialize S11. Required before using S11.</p>
-<p data-km-source="1798">run -&gt; Run an S11 frequency sweep and acquire data.</p>
-<p data-km-source="1799">stop -&gt; Stop and close S11. Required before switching to another operating mode.</p>
+<p data-km-source="1797">init optionally prepares this mode.</p>
+<p data-km-source="1798">run prepares the mode as needed and starts a new acquisition at its first point.</p>
+<p data-km-source="1799">stop ends the current acquisition at a sampling boundary. Send run to start again.</p>
 <p data-km-source="1800">Parameter 1:</p>
 <p data-km-source="1801">s11cal -&gt; Enable S11 calibration.</p>
 <p data-km-source="1802">full2portcal -&gt; Enable full two-port calibration.</p>
-<p data-km-source="1803">syscal -&gt; Enable system calibration.</p>
-<p data-km-source="1804">caloff -&gt; Disable system calibration.</p>
+<p data-km-source="1803">usercaloff disables user calibration and uses the base selected by <a href="#kc901-sec-3-2-60">3.2.60</a>.</p>
+<p data-km-source="1804">syscal and caloff are legacy spellings of usercaloff.</p>
 <p data-km-source="1805">Parameter 2:</p>
 <p data-km-source="1806">ri -&gt; Return real and imaginary components.</p>
 <p data-km-source="1807">ma -&gt; Return reflection coefficient magnitude and phase angle.</p>
 <p data-km-source="1808">vswr -&gt; Return voltage standing wave ratio.</p>
 <p data-km-source="1809">z -&gt; Return impedance.</p>
 <p data-km-source="1810">loss -&gt; Return return loss (logarithmic value).</p>
-<p data-km-source="1811">Parameter 3 sets the number of sweep points. Fourth-generation KC901 instruments support up to 10000 points. To sweep more than 10000 points, use multiple S11 commands to sweep separate segments.</p>
+<p data-km-source="1811">Parameter 3 sets the number of sweep points. Fourth-generation KC901 instruments support up to 10001 points. To sweep more than 10001 points, use multiple S11 commands to sweep separate segments.</p>
 <p data-km-source="1812">A single measurement point is allowed. In this case, measurement continues and the instrument continuously sends results at that frequency to the host.</p>
 <p data-km-source="1813">Parameter 4:</p>
 <p data-km-source="1814">cs -&gt; Specify the sweep range using cent and span.</p>
 <p data-km-source="1815">ss -&gt; Specify the sweep range using start and stop.</p>
-<p data-km-source="1816">If parameter 3 specifies a single frequency point, parameter 4 can be cs or ss. Only parameter 5 is required (cent or start); parameter 6 would be parsed as a new command by the KC901.</p>
+<p data-km-source="1816">For continuous sampling at one frequency use <code>1,ss,frequency</code> or <code>1,cs,frequency</code> with frequency in Hz.</p>
 <p data-km-source="1817">Parameters 5 and 6 specify center frequency and span (cs), or start and stop frequencies (ss), in Hz. Use the format selected by parameter 4.</p>
 <p data-km-source="1818">The available frequency range depends on the instrument and is the same as the range available during local operation. Examples follow:</p>
 <div class="km-table-wrap" tabindex="0" role="region" aria-label="3.3.1 S11 Measurements (Fourth-Generation KC901X) table"><table>
@@ -3150,23 +3195,16 @@
 <span class="km-code-line rx" data-km-source="1872">125000000,-0.5743\n</span>
 <span class="km-code-line rx" data-km-source="1873">$end</span></code></pre>
 <p data-km-source="1874">When the number of sweep points is 1:</p>
-<p data-km-source="1875">S11 performs repeated acquisition, with each acquisition returned in a separate packet, as shown below:</p>
-<pre class="km-code"><code><span class="km-code-line tx" data-km-source="1876">$s11,run,caloff,loss,1,cs,100000000\n</span></code></pre>
-
-<pre class="km-code"><code><span class="km-code-line rx" data-km-source="1877">$start,s11,loss\n</span>
-<span class="km-code-line rx" data-km-source="1878">100000000,-8.9216\n</span>
-<span class="km-code-line rx" data-km-source="1879">$end\n</span>
-<span class="km-code-line rx" data-km-source="1880">$start,s11,loss\n</span>
-<span class="km-code-line rx" data-km-source="1881">100000000,-25.9223\n</span>
-<span class="km-code-line rx" data-km-source="1882">$end\n</span>
-<span class="km-code-line rx" data-km-source="1883">$start,s11,loss\n</span>
-<span class="km-code-line rx" data-km-source="1884">100000000,-25.7827\n</span>
-<span class="km-code-line rx" data-km-source="1885">$end\n</span>
-<span class="km-code-line rx" data-km-source="1886">$start,s11,loss\n</span>
-<span class="km-code-line rx" data-km-source="1887">100000000,-25.6808\n</span>
-<span class="km-code-line rx" data-km-source="1888">$end\n</span></code></pre>
+<p data-km-source="1875">The following excerpt shows the first three readings at one frequency. See <a href="#kc901-sec-3-3">3.3</a> for switching and stopping the stream.</p>
+<pre class="km-code"><code><span class="km-code-line tx">$s11,run,caloff,loss,1,cs,100000000\n</span>
+<span class="km-code-line rx">$start,s11,loss\n</span>
+<span class="km-code-line rx">100000000,-8.9216\n</span>
+<span class="km-code-line rx">100000000,-25.9223\n</span>
+<span class="km-code-line rx">100000000,-25.7827\n</span></code></pre>
 </section>
 <section class="km-section" id="kc901-sec-3-3-2" aria-labelledby="kc901-sec-3-3-2-heading"><h4 id="kc901-sec-3-3-2-heading" data-km-source="1889">3.3.2 S21 Measurements (Fourth-Generation KC901X)</h4>
+<p>For fourth-generation firmware supporting direct run, see <a href="#kc901-sec-3-3">3.3</a> for switching, cancellation and compatibility with older firmware.</p>
+<pre class="km-code"><code><span class="km-code-line tx">$s21,run,usercaloff,ri,HighLo,3,ss,26000000,27000000\n</span></code></pre>
 <p data-km-source="1890">Related setting: 3.2.5 Output Attenuation.</p>
 <div class="km-table-wrap" tabindex="0" role="region" aria-label="3.3.2 S21 Measurements (Fourth-Generation KC901X) table"><table>
 <caption>3.3.2 S21 Measurements (Fourth-Generation KC901X) — reference table</caption>
@@ -3193,6 +3231,7 @@
 <p data-km-source="1903">resisocal</p>
 <p data-km-source="1904">enrescal</p>
 <p data-km-source="1905">full2portcal</p>
+<p>usercaloff</p>
 <p data-km-source="1906">syscal</p>
 <p data-km-source="1907">caloff</p>
 
@@ -3237,16 +3276,16 @@
 </table></div>
 <p data-km-source="1925">Description:</p>
 <p data-km-source="1926">1. Options:</p>
-<p data-km-source="1927">init -&gt; Initialize S21. Required before using S21.</p>
-<p data-km-source="1928">run -&gt; Run an S21 frequency sweep and acquire data.</p>
-<p data-km-source="1929">stop -&gt; Stop and close S21. Required before switching to another operating mode.</p>
+<p data-km-source="1927">init optionally prepares this mode.</p>
+<p data-km-source="1928">run prepares the mode as needed and starts a new acquisition at its first point.</p>
+<p data-km-source="1929">stop ends the current acquisition at a sampling boundary. Send run to start again.</p>
 <p data-km-source="1930">2. Parameter 1:</p>
 <p data-km-source="1931">rescal -&gt; Enable response calibration.</p>
 <p data-km-source="1932">resisocal -&gt; Enable response and isolation calibration.</p>
 <p data-km-source="1933">enrescal -&gt; Enable enhanced response calibration.</p>
 <p data-km-source="1934">full2portcal -&gt; Enable full two-port calibration.</p>
-<p data-km-source="1935">syscal -&gt; Enable system calibration.</p>
-<p data-km-source="1936">caloff -&gt; Disable system calibration.</p>
+<p data-km-source="1935">usercaloff disables user calibration and uses the base selected by <a href="#kc901-sec-3-2-60">3.2.60</a>.</p>
+<p data-km-source="1936">syscal and caloff are legacy spellings of usercaloff.</p>
 <p data-km-source="1937">3. Parameter 2:</p>
 <p data-km-source="1938">ri -&gt; Return real and imaginary components.</p>
 <p data-km-source="1939">ma -&gt; Return insertion loss and phase.</p>
@@ -3257,11 +3296,11 @@
 <p data-km-source="1944">4. Parameter 3:</p>
 <p data-km-source="1945">lowlo -&gt; Sweep using the low local-oscillator setting.</p>
 <p data-km-source="1946">highlo -&gt; Sweep using the high local-oscillator setting.</p>
-<p data-km-source="1947">5. Parameter 4 sets the number of sweep points. Fourth-generation KC901 instruments support up to 10000 points. For more points, use multiple commands to sweep separate segments. With 1 point selected, the instrument operates continuously.</p>
+<p data-km-source="1947">5. Parameter 4 sets the number of sweep points. Fourth-generation KC901 instruments support up to 10001 points. For more points, use multiple commands to sweep separate segments. With 1 point selected, the instrument operates continuously.</p>
 <p data-km-source="1948">6. Parameter 5:</p>
 <p data-km-source="1949">cs -&gt; Specify the sweep range using cent and span.</p>
 <p data-km-source="1950">ss -&gt; Specify the sweep range using start and stop.</p>
-<p data-km-source="1951">If parameter 4 specifies a single frequency point, parameter 5 can be cs or ss. Only parameter 6 is required (cent or start); parameter 7 would be parsed as a new command by the KC901.</p>
+<p data-km-source="1951">For continuous sampling at one frequency use <code>1,ss,frequency</code> or <code>1,cs,frequency</code> with frequency in Hz.</p>
 <p data-km-source="1952">Parameters 6 and 7 specify frequencies in Hz. Use the format selected by parameter 5.</p>
 <p data-km-source="1953">The available frequency range depends on the instrument. Examples follow:</p>
 <div class="km-table-wrap" tabindex="0" role="region" aria-label="3.3.2 S21 Measurements (Fourth-Generation KC901X) table"><table>
@@ -3347,8 +3386,8 @@
 <span class="km-code-line rx" data-km-source="2002">125000000,-1.4466\n</span>
 <span class="km-code-line rx" data-km-source="2003">$end</span></code></pre>
 
-<pre class="km-code"><code><span class="km-code-line tx" data-km-source="2004">$s21,run,caloff, series_z,lowlo,3,cs,100000000,50000000\n</span>
-<span class="km-code-line rx" data-km-source="2005">$start,s21, series_z               ; Frequency, impedance magnitude, resistance, reactance.</span>
+<pre class="km-code"><code><span class="km-code-line tx" data-km-source="2004">$s21,run,caloff,series_z,lowlo,3,cs,100000000,50000000\n</span>
+<span class="km-code-line rx" data-km-source="2005">$start,s21,series_z               ; Frequency, impedance magnitude, resistance, reactance.</span>
 <span class="km-code-line rx" data-km-source="2006">75000000,105.6595,-104.1509,-17.7909\n</span>
 <span class="km-code-line rx" data-km-source="2007">100000000,99.5815,-97.9082,-18.1789\n</span>
 <span class="km-code-line rx" data-km-source="2008">125000000,92.8389,-91.3671,-16.4656\n</span>
@@ -3368,22 +3407,16 @@
 <span class="km-code-line rx" data-km-source="2020">125000000,-112.2253</span>
 <span class="km-code-line rx" data-km-source="2021">$end</span></code></pre>
 <p data-km-source="2022">When the number of sweep points is 1:</p>
-<p data-km-source="2023">S21 performs repeated acquisition, with each acquisition returned in a separate packet, as shown below:</p>
-<pre class="km-code"><code><span class="km-code-line tx" data-km-source="2024">$s21,run,caloff,loss,lowlo,1,cs,100000000\n</span></code></pre>
-
-<pre class="km-code"><code><span class="km-code-line rx" data-km-source="2025">$start,s21,loss\n</span>
-<span class="km-code-line rx" data-km-source="2026">100000000,-65.9755\n</span>
-<span class="km-code-line rx" data-km-source="2027">$end\n</span>
-<span class="km-code-line rx" data-km-source="2028">$start,s21,loss\n</span>
-<span class="km-code-line rx" data-km-source="2029">100000000,-65.8623\n</span>
-<span class="km-code-line rx" data-km-source="2030">$end\n</span>
-<span class="km-code-line rx" data-km-source="2031">$start,s21,loss\n</span>
-<span class="km-code-line rx" data-km-source="2032">100000000,-64.4023\n</span>
-<span class="km-code-line rx" data-km-source="2033">$end\n</span>
-<span class="km-code-line rx" data-km-source="2034">$start,s21,loss\n</span>
-<span class="km-code-line rx" data-km-source="2035">100000000,-64.8623\n</span>
-<span class="km-code-line rx" data-km-source="2036">$end\n</span></code></pre></section>
+<p data-km-source="2023">The following excerpt shows the first three readings at one frequency. See <a href="#kc901-sec-3-3">3.3</a> for switching and stopping the stream.</p>
+<pre class="km-code"><code><span class="km-code-line tx">$s21,run,caloff,loss,lowlo,1,cs,100000000\n</span>
+<span class="km-code-line rx">$start,s21,loss\n</span>
+<span class="km-code-line rx">100000000,-65.9755\n</span>
+<span class="km-code-line rx">100000000,-65.8623\n</span>
+<span class="km-code-line rx">100000000,-64.4023\n</span></code></pre>
+</section>
 <section class="km-section" id="kc901-sec-3-3-3" aria-labelledby="kc901-sec-3-3-3-heading"><h4 id="kc901-sec-3-3-3-heading" data-km-source="2037">3.3.3 S22 Measurements (Fourth-Generation KC901X)</h4>
+<p>For fourth-generation firmware supporting direct run, see <a href="#kc901-sec-3-3">3.3</a> for switching, cancellation and compatibility with older firmware.</p>
+<pre class="km-code"><code><span class="km-code-line tx">$s22,run,usercaloff,ri,3,ss,26000000,27000000\n</span></code></pre>
 <p data-km-source="2038">Related settings:</p>
 <p data-km-source="2039">3.2.5 Output Attenuation; 3.2.9 Cable Compensation</p>
 <div class="km-table-wrap" tabindex="0" role="region" aria-label="3.3.3 S22 Measurements (Fourth-Generation KC901X) table"><table>
@@ -3408,6 +3441,7 @@
 <td rowspan="3">
 <p data-km-source="2050">s22cal</p>
 <p data-km-source="2051">full2portcal</p>
+<p>usercaloff</p>
 <p data-km-source="2052">syscal</p>
 <p data-km-source="2053">calOff</p>
 
@@ -3444,26 +3478,26 @@
 </table></div>
 <p data-km-source="2066">Description:</p>
 <p data-km-source="2067">1. Options:</p>
-<p data-km-source="2068">init -&gt; Initialize S22. Required before using S22.</p>
-<p data-km-source="2069">run -&gt; Run an S22 frequency sweep and acquire data.</p>
-<p data-km-source="2070">stop -&gt; Stop and close S22. Required before switching to another operating mode.</p>
+<p data-km-source="2068">init optionally prepares this mode.</p>
+<p data-km-source="2069">run prepares the mode as needed and starts a new acquisition at its first point.</p>
+<p data-km-source="2070">stop ends the current acquisition at a sampling boundary. Send run to start again.</p>
 <p data-km-source="2071">2. Parameter 1:</p>
 <p data-km-source="2072">s22cal -&gt; Enable S22 calibration.</p>
 <p data-km-source="2073">full2portcal -&gt; Enable full two-port calibration.</p>
-<p data-km-source="2074">syscal -&gt; Enable system calibration.</p>
-<p data-km-source="2075">caloff -&gt; Disable system calibration.</p>
+<p data-km-source="2074">usercaloff disables user calibration and uses the base selected by <a href="#kc901-sec-3-2-60">3.2.60</a>.</p>
+<p data-km-source="2075">syscal and caloff are legacy spellings of usercaloff.</p>
 <p data-km-source="2076">3. Parameter 2:</p>
 <p data-km-source="2077">ri -&gt; Return real and imaginary components.</p>
 <p data-km-source="2078">ma -&gt; Return reflection coefficient magnitude and phase angle.</p>
 <p data-km-source="2079">vswr -&gt; Return voltage standing wave ratio.</p>
 <p data-km-source="2080">z -&gt; Return impedance.</p>
 <p data-km-source="2081">loss -&gt; Return return loss (logarithmic value).</p>
-<p data-km-source="2082">4. Parameter 3 sets the number of sweep points. Fourth-generation KC901 instruments support up to 10000 points. To sweep more than 10000 points, use multiple S22 commands to sweep separate segments.</p>
+<p data-km-source="2082">4. Parameter 3 sets the number of sweep points. Fourth-generation KC901 instruments support up to 10001 points. To sweep more than 10001 points, use multiple S22 commands to sweep separate segments.</p>
 <p data-km-source="2083">A single measurement point is allowed. In this case, measurement continues and the instrument continuously sends results at that frequency to the host.</p>
 <p data-km-source="2084">5. Parameter 4:</p>
 <p data-km-source="2085">cs -&gt; Specify the sweep range using cent and span.</p>
 <p data-km-source="2086">ss -&gt; Specify the sweep range using start and stop.</p>
-<p data-km-source="2087">If parameter 3 specifies a single frequency point, parameter 4 can be cs or ss. Only parameter 5 is required (cent or start); parameter 6 would be parsed as a new command by the KC901.</p>
+<p data-km-source="2087">For continuous sampling at one frequency use <code>1,ss,frequency</code> or <code>1,cs,frequency</code> with frequency in Hz.</p>
 <p data-km-source="2088">6. Parameters 5 and 6 specify center frequency and span (cs), or start and stop frequencies (ss), in Hz. Use the format selected by parameter 4.</p>
 <p data-km-source="2089">The available frequency range depends on the instrument and is the same as the range available during local operation. Examples follow:</p>
 <div class="km-table-wrap" tabindex="0" role="region" aria-label="3.3.3 S22 Measurements (Fourth-Generation KC901X) table"><table>
@@ -3561,22 +3595,16 @@
 <span class="km-code-line rx" data-km-source="2143">125000000,14.1164\n</span>
 <span class="km-code-line rx" data-km-source="2144">$end\n</span></code></pre>
 <p data-km-source="2145">When the number of sweep points is 1:</p>
-<p data-km-source="2146">S22 performs repeated acquisition, with each acquisition returned in a separate packet, as shown below:</p>
-<pre class="km-code"><code><span class="km-code-line tx" data-km-source="2147">$s22,run,caloff,loss,1,cs,100000000\n</span></code></pre>
-
-<pre class="km-code"><code><span class="km-code-line rx" data-km-source="2148">$start,s22,loss\n</span>
-<span class="km-code-line rx" data-km-source="2149">100000000,15.1188\n</span>
-<span class="km-code-line rx" data-km-source="2150">$end\n</span>
-<span class="km-code-line rx" data-km-source="2151">$start,s22,loss\n</span>
-<span class="km-code-line rx" data-km-source="2152">100000000,15.1184\n</span>
-<span class="km-code-line rx" data-km-source="2153">$end\n</span>
-<span class="km-code-line rx" data-km-source="2154">$start,s22,loss\n</span>
-<span class="km-code-line rx" data-km-source="2155">100000000,15.1167\n</span>
-<span class="km-code-line rx" data-km-source="2156">$end\n</span>
-<span class="km-code-line rx" data-km-source="2157">$start,s22,loss\n</span>
-<span class="km-code-line rx" data-km-source="2158">100000000,15.1137\n</span>
-<span class="km-code-line rx" data-km-source="2159">$end\n</span></code></pre></section>
+<p data-km-source="2146">The following excerpt shows the first three readings at one frequency. See <a href="#kc901-sec-3-3">3.3</a> for switching and stopping the stream.</p>
+<pre class="km-code"><code><span class="km-code-line tx">$s22,run,caloff,loss,1,cs,100000000\n</span>
+<span class="km-code-line rx">$start,s22,loss\n</span>
+<span class="km-code-line rx">100000000,15.1188\n</span>
+<span class="km-code-line rx">100000000,15.1184\n</span>
+<span class="km-code-line rx">100000000,15.1167\n</span></code></pre>
+</section>
 <section class="km-section" id="kc901-sec-3-3-4" aria-labelledby="kc901-sec-3-3-4-heading"><h4 id="kc901-sec-3-3-4-heading" data-km-source="2160">3.3.4 S12 Measurements (Fourth-Generation KC901X)</h4>
+<p>For fourth-generation firmware supporting direct run, see <a href="#kc901-sec-3-3">3.3</a> for switching, cancellation and compatibility with older firmware.</p>
+<pre class="km-code"><code><span class="km-code-line tx">$s12,run,usercaloff,ri,HighLo,3,ss,26000000,27000000\n</span></code></pre>
 <p data-km-source="2161">Related setting: 3.2.5 Output Attenuation.</p>
 <div class="km-table-wrap" tabindex="0" role="region" aria-label="3.3.4 S12 Measurements (Fourth-Generation KC901X) table"><table>
 <caption>3.3.4 S12 Measurements (Fourth-Generation KC901X) — reference table</caption>
@@ -3603,6 +3631,7 @@
 <p data-km-source="2174">resisocal</p>
 <p data-km-source="2175">enrescal</p>
 <p data-km-source="2176">full2portcal</p>
+<p>usercaloff</p>
 <p data-km-source="2177">syscal</p>
 <p data-km-source="2178">caloff</p>
 
@@ -3647,16 +3676,16 @@
 </table></div>
 <p data-km-source="2196">Description:</p>
 <p data-km-source="2197">1. Options:</p>
-<p data-km-source="2198">init -&gt; Initialize S12. Required before using S12.</p>
-<p data-km-source="2199">run -&gt; Run an S12 frequency sweep and acquire data.</p>
-<p data-km-source="2200">stop -&gt; Stop and close S12. Required before switching to another operating mode.</p>
+<p data-km-source="2198">init optionally prepares this mode.</p>
+<p data-km-source="2199">run prepares the mode as needed and starts a new acquisition at its first point.</p>
+<p data-km-source="2200">stop ends the current acquisition at a sampling boundary. Send run to start again.</p>
 <p data-km-source="2201">2. Parameter 1:</p>
 <p data-km-source="2202">rescal -&gt; Enable response calibration.</p>
 <p data-km-source="2203">resisocal -&gt; Enable response and isolation calibration.</p>
 <p data-km-source="2204">enrescal -&gt; Enable enhanced response calibration.</p>
 <p data-km-source="2205">full2portcal -&gt; Enable full two-port calibration.</p>
-<p data-km-source="2206">syscal -&gt; Enable system calibration.</p>
-<p data-km-source="2207">caloff -&gt; Disable system calibration.</p>
+<p data-km-source="2206">usercaloff disables user calibration and uses the base selected by <a href="#kc901-sec-3-2-60">3.2.60</a>.</p>
+<p data-km-source="2207">syscal and caloff are legacy spellings of usercaloff.</p>
 <p data-km-source="2208">3. Parameter 2:</p>
 <p data-km-source="2209">ri -&gt; Return real and imaginary components.</p>
 <p data-km-source="2210">ma -&gt; Return insertion loss and phase.</p>
@@ -3667,11 +3696,11 @@
 <p data-km-source="2215">4. Parameter 3:</p>
 <p data-km-source="2216">lowlo -&gt; Sweep using the low local-oscillator setting.</p>
 <p data-km-source="2217">highlo -&gt; Sweep using the high local-oscillator setting.</p>
-<p data-km-source="2218">5. Parameter 4 sets the number of sweep points. Fourth-generation KC901 instruments support up to 10000 points; third-generation instruments support up to 1001 points. For more points, use multiple commands to sweep separate segments. With 1 point selected, the instrument operates continuously.</p>
+<p data-km-source="2218">5. Parameter 4 sets the number of sweep points. Fourth-generation KC901 instruments support up to 10001 points; third-generation instruments support up to 1001 points. For more points, use multiple commands to sweep separate segments. With 1 point selected, the instrument operates continuously.</p>
 <p data-km-source="2219">6. Parameter 5:</p>
 <p data-km-source="2220">cs -&gt; Specify the sweep range using cent and span.</p>
 <p data-km-source="2221">ss -&gt; Specify the sweep range using start and stop.</p>
-<p data-km-source="2222">If parameter 4 specifies a single frequency point, parameter 5 can be cs or ss. Only parameter 6 is required (cent or start); parameter 7 would be parsed as a new command by the KC901.</p>
+<p data-km-source="2222">For continuous sampling at one frequency use <code>1,ss,frequency</code> or <code>1,cs,frequency</code> with frequency in Hz.</p>
 <p data-km-source="2223">7. Parameters 6 and 7 specify frequencies in Hz. Use the format selected by parameter 5.</p>
 <p data-km-source="2224">The available frequency range depends on the instrument. Examples follow:</p>
 <div class="km-table-wrap" tabindex="0" role="region" aria-label="3.3.4 S12 Measurements (Fourth-Generation KC901X) table"><table>
@@ -3770,29 +3799,22 @@
 <span class="km-code-line rx" data-km-source="2282">125000000,110.3190,-109.2061,15.6306\n</span>
 <span class="km-code-line rx" data-km-source="2283">$end</span></code></pre>
 
-<pre class="km-code"><code><span class="km-code-line tx" data-km-source="2284">$s12,run,caloff,loss ,lowlo,3,cs,100000000,50000000\n</span>
+<pre class="km-code"><code><span class="km-code-line tx" data-km-source="2284">$s12,run,caloff,loss,lowlo,3,cs,100000000,50000000\n</span>
 <span class="km-code-line rx" data-km-source="2285">$start,s12,loss\n</span>
 <span class="km-code-line rx" data-km-source="2286">75000000,-66.7922\n                 ; Frequency, return loss (as labeled in the source).</span>
 <span class="km-code-line rx" data-km-source="2287">125000000,-71.9411\n</span>
 <span class="km-code-line rx" data-km-source="2288">$end</span></code></pre>
 <p data-km-source="2289">When the number of sweep points is 1:</p>
-<p data-km-source="2290">S12 performs repeated acquisition, with each acquisition returned in a separate packet, as shown below:</p>
-<pre class="km-code"><code><span class="km-code-line tx" data-km-source="2291">$s12,run,caloff,loss,lowlo,1,cs,100000000\n</span></code></pre>
-
-<pre class="km-code"><code><span class="km-code-line rx" data-km-source="2292">$start,s12,loss\n</span>
-<span class="km-code-line rx" data-km-source="2293">100000000,-62.0834\n</span>
-<span class="km-code-line rx" data-km-source="2294">$end\n</span>
-<span class="km-code-line rx" data-km-source="2295">$start,s12,loss\n</span>
-<span class="km-code-line rx" data-km-source="2296">100000000,-57.5564\n</span>
-<span class="km-code-line rx" data-km-source="2297">$end\n</span>
-<span class="km-code-line rx" data-km-source="2298">$start,s12,loss\n</span>
-<span class="km-code-line rx" data-km-source="2299">100000000,-56.5024\n</span>
-<span class="km-code-line rx" data-km-source="2300">$end\n</span>
-<span class="km-code-line rx" data-km-source="2301">$start,s12,loss\n</span>
-<span class="km-code-line rx" data-km-source="2302">100000000,-56.5070\n</span>
-<span class="km-code-line rx" data-km-source="2303">$end\n</span></code></pre>
+<p data-km-source="2290">The following excerpt shows the first three readings at one frequency. See <a href="#kc901-sec-3-3">3.3</a> for switching and stopping the stream.</p>
+<pre class="km-code"><code><span class="km-code-line tx">$s12,run,caloff,loss,lowlo,1,cs,100000000\n</span>
+<span class="km-code-line rx">$start,s12,loss\n</span>
+<span class="km-code-line rx">100000000,-62.0834\n</span>
+<span class="km-code-line rx">100000000,-57.5564\n</span>
+<span class="km-code-line rx">100000000,-56.5024\n</span></code></pre>
 </section>
 <section class="km-section" id="kc901-sec-3-3-5" aria-labelledby="kc901-sec-3-3-5-heading"><h4 id="kc901-sec-3-3-5-heading" data-km-source="2304">3.3.5 Spectrum Measurements (Fourth-Generation KC901X)</h4>
+<p>For fourth-generation firmware supporting direct run, see <a href="#kc901-sec-3-3">3.3</a> for switching, cancellation and compatibility with older firmware.</p>
+<pre class="km-code"><code><span class="km-code-line tx">$spec,run,calon,HighLo,3,ss,26000000,27000000,port1\n</span></code></pre>
 <p data-km-source="2305">Related setting: 3.2.18 Spectrum Reference Level.</p>
 <div class="km-table-wrap" tabindex="0" role="region" aria-label="3.3.5 Spectrum Measurements (Fourth-Generation KC901X) table"><table>
 <caption>3.3.5 Spectrum Measurements (Fourth-Generation KC901X) — reference table</caption>
@@ -3853,20 +3875,20 @@
 </table></div>
 <p data-km-source="2330">Description:</p>
 <p data-km-source="2331">1. Options:</p>
-<p data-km-source="2332">init -&gt; Initialize SPEC. Required before using SPEC.</p>
-<p data-km-source="2333">run -&gt; Run a SPEC frequency sweep and acquire data.</p>
-<p data-km-source="2334">stop -&gt; Stop and close SPEC. Required before switching to another operating mode.</p>
+<p data-km-source="2332">init optionally prepares this mode.</p>
+<p data-km-source="2333">run prepares the mode as needed and starts a new acquisition at its first point.</p>
+<p data-km-source="2334">stop ends the current acquisition at a sampling boundary. Send run to start again.</p>
 <p data-km-source="2335">2. Parameter 1:</p>
 <p data-km-source="2336">calon -&gt; Enable system calibration.</p>
 <p data-km-source="2337">caloff -&gt; Disable system calibration.</p>
 <p data-km-source="2338">3. Parameter 2:</p>
 <p data-km-source="2339">lowlo -&gt; Sweep using the low local-oscillator setting.</p>
 <p data-km-source="2340">highlo -&gt; Sweep using the high local-oscillator setting.</p>
-<p data-km-source="2341">Parameter 3 sets the number of sweep points. Fourth-generation KC901 instruments support up to 10000 points. For more points, use this command multiple times. To measure a single frequency, set the point count to 1. Unlike field strength mode, this mode allows a reference level to be specified. Specifying a reference level is recommended when measuring relative values accurately.</p>
+<p data-km-source="2341">Parameter 3 sets the number of sweep points. Fourth-generation KC901 instruments support up to 10001 points. For more points, use this command multiple times. To measure a single frequency, set the point count to 1. Unlike field strength mode, this mode allows a reference level to be specified. Specifying a reference level is recommended when measuring relative values accurately.</p>
 <p data-km-source="2342">5. Parameter 4:</p>
 <p data-km-source="2343">cs -&gt; Specify the sweep range using Cent and Span.</p>
 <p data-km-source="2344">ss -&gt; Specify the sweep range using Start and Stop.</p>
-<p data-km-source="2345">If parameter 3 specifies a single frequency point, set parameter 4 to CS.</p>
+<p data-km-source="2345">Both multi-point and continuous single-frequency runs support cs and ss.</p>
 <p data-km-source="2346">Parameters 5 and 6 specify center frequency and span, in Hz.</p>
 <p data-km-source="2347">The available frequency range depends on the instrument. Examples follow:</p>
 <div class="km-table-wrap" tabindex="0" role="region" aria-label="3.3.5 Spectrum Measurements (Fourth-Generation KC901X) table"><table>
@@ -3928,7 +3950,7 @@
 </table></div>
 
 <p data-km-source="2376">The stop frequency must be greater than the start frequency.</p>
-<p data-km-source="2377">If parameter 3 specifies a single frequency point, parameter 4 can be cs or ss. Only parameter 5 is required (cent or start); parameter 6 would be parsed as a new command by the KC901.</p>
+<p data-km-source="2377">For continuous sampling at one frequency use <code>1,ss,frequency</code> or <code>1,cs,frequency</code> with frequency in Hz.The short form uses the selected input. To specify the port, supply a zero span after the center frequency and append port1 or port2, e.g. <code>1,cs,100000000,0,port1</code>.</p>
 <p data-km-source="2378">7. Parameter 7:</p>
 <p data-km-source="2379">Port1 -&gt; Select input port 1 (PORT1).</p>
 <p data-km-source="2380">Port2 -&gt; Select input port 2 (PORT2).</p>
@@ -3942,21 +3964,13 @@
 <span class="km-code-line rx" data-km-source="2387">125000000,-113.269\n</span>
 <span class="km-code-line rx" data-km-source="2388">$end\n</span></code></pre>
 <p data-km-source="2389">When the number of sweep points is 1:</p>
-<p data-km-source="2390">SPEC performs repeated acquisition, with each acquisition returned in a separate packet, as shown below:</p>
-<pre class="km-code"><code><span class="km-code-line tx" data-km-source="2391">$spec,run,caloff,lowlo,1,cs,100000000,port1\n</span></code></pre>
-
-<pre class="km-code"><code><span class="km-code-line rx" data-km-source="2392">$start,spec\n</span>
-<span class="km-code-line rx" data-km-source="2393">100000000,-95.400\n</span>
-<span class="km-code-line rx" data-km-source="2394">$end\n</span>
-<span class="km-code-line rx" data-km-source="2395">$start,spec\n</span>
-<span class="km-code-line rx" data-km-source="2396">100000000,-96.240\n</span>
-<span class="km-code-line rx" data-km-source="2397">$end\n</span>
-<span class="km-code-line rx" data-km-source="2398">$start,spec\n</span>
-<span class="km-code-line rx" data-km-source="2399">100000000,-98.451\n</span>
-<span class="km-code-line rx" data-km-source="2400">$end\n</span>
-<span class="km-code-line rx" data-km-source="2401">$start,spec\n</span>
-<span class="km-code-line rx" data-km-source="2402">100000000,-89.539\n</span>
-<span class="km-code-line rx" data-km-source="2403">$end\n</span></code></pre></section>
+<p data-km-source="2390">The following excerpt shows the first three readings at one frequency. See <a href="#kc901-sec-3-3">3.3</a> for switching and stopping the stream.</p>
+<pre class="km-code"><code><span class="km-code-line tx">$spec,run,caloff,lowlo,1,cs,100000000,0,port1\n</span>
+<span class="km-code-line rx">$start,spec\n</span>
+<span class="km-code-line rx">100000000,-95.400\n</span>
+<span class="km-code-line rx">100000000,-96.240\n</span>
+<span class="km-code-line rx">100000000,-98.451\n</span></code></pre>
+</section>
 <section class="km-section" id="kc901-sec-3-3-6" aria-labelledby="kc901-sec-3-3-6-heading"><h4 id="kc901-sec-3-3-6-heading" data-km-source="2404">3.3.6 Field Strength Measurements (Fourth-Generation KC901X)</h4>
 <p data-km-source="2405">Related setting: Output Attenuation. The source cites 3.2.4; the corresponding section in this edition is 3.2.5.</p>
 <div class="km-table-wrap" tabindex="0" role="region" aria-label="3.3.6 Field Strength Measurements (Fourth-Generation KC901X) table"><table>
@@ -4316,6 +4330,9 @@
 <p data-km-source="2626">(4) While the source is outputting, other commands that do not explicitly require the source to stop leave the output running.</p>
 </section>
 <section class="km-section" id="kc901-sec-3-3-9" aria-labelledby="kc901-sec-3-3-9-heading"><h4 id="kc901-sec-3-3-9-heading" data-km-source="2627">3.3.9 Frequency-List S11 Measurements (Fourth-Generation KC901X)</h4>
+<p>For fourth-generation firmware supporting direct run, see <a href="#kc901-sec-3-3">3.3</a> for switching, cancellation and compatibility with older firmware.</p>
+<p>Upload the list and wait for acceptance (<a href="#kc901-sec-3-2-43">3.2.43</a>) before sending the command below.</p>
+<pre class="km-code"><code><span class="km-code-line tx">$sweep_list_s11,run,usercaloff,ri\n</span></code></pre>
 <p data-km-source="2628">Related settings:</p>
 <p data-km-source="2629">3.2.5 Output Attenuation; 3.2.9 Cable Compensation</p>
 <div class="km-table-wrap" tabindex="0" role="region" aria-label="3.3.9 Frequency-List S11 Measurements (Fourth-Generation KC901X) table"><table>
@@ -4336,6 +4353,7 @@
 <td rowspan="3">
 <p data-km-source="2636">s11cal</p>
 <p data-km-source="2637">full2portcal</p>
+<p>usercaloff</p>
 <p data-km-source="2638">syscal</p>
 <p data-km-source="2639">calOff</p>
 
@@ -4355,14 +4373,14 @@
 </table></div>
 <p data-km-source="2647">Description:</p>
 <p data-km-source="2648">Options:</p>
-<p data-km-source="2649">init -&gt; Initialize S11. Required before using S11.</p>
-<p data-km-source="2650">run -&gt; Run an S11 frequency sweep and acquire data.</p>
-<p data-km-source="2651">stop -&gt; Stop and close S11. Required before switching to another operating mode.</p>
+<p data-km-source="2649">init optionally prepares this mode.</p>
+<p data-km-source="2650">run prepares the mode as needed and starts a new acquisition at its first point.</p>
+<p data-km-source="2651">stop ends the current acquisition at a sampling boundary. Send run to start again.</p>
 <p data-km-source="2652">Parameter 1:</p>
 <p data-km-source="2653">s11cal -&gt; Enable S11 calibration.</p>
 <p data-km-source="2654">full2portcal -&gt; Enable full two-port calibration.</p>
-<p data-km-source="2655">syscal -&gt; Enable system calibration.</p>
-<p data-km-source="2656">caloff -&gt; Disable system calibration.</p>
+<p data-km-source="2655">usercaloff disables user calibration and uses the base selected by <a href="#kc901-sec-3-2-60">3.2.60</a>.</p>
+<p data-km-source="2656">syscal and caloff are legacy spellings of usercaloff.</p>
 <p data-km-source="2657">Parameter 2:</p>
 <p data-km-source="2658">ri -&gt; Return real and imaginary components.</p>
 <p data-km-source="2659">ma -&gt; Return reflection coefficient magnitude and phase angle.</p>
@@ -4408,6 +4426,9 @@
 
 </section>
 <section class="km-section" id="kc901-sec-3-3-10" aria-labelledby="kc901-sec-3-3-10-heading"><h4 id="kc901-sec-3-3-10-heading" data-km-source="2694">3.3.10 Frequency-List S21 Measurements (Fourth-Generation KC901X)</h4>
+<p>For fourth-generation firmware supporting direct run, see <a href="#kc901-sec-3-3">3.3</a> for switching, cancellation and compatibility with older firmware.</p>
+<p>Upload the list and wait for acceptance (<a href="#kc901-sec-3-2-43">3.2.43</a>) before sending the command below.</p>
+<pre class="km-code"><code><span class="km-code-line tx">$sweep_list_s21,run,usercaloff,ri,HighLo\n</span></code></pre>
 <p data-km-source="2695">Related setting: 3.2.5 Output Attenuation.</p>
 <div class="km-table-wrap" tabindex="0" role="region" aria-label="3.3.10 Frequency-List S21 Measurements (Fourth-Generation KC901X) table"><table>
 <caption>3.3.10 Frequency-List S21 Measurements (Fourth-Generation KC901X) — reference table</caption>
@@ -4430,6 +4451,7 @@
 <p data-km-source="2704">resisocal</p>
 <p data-km-source="2705">enrescal</p>
 <p data-km-source="2706">full2portcal</p>
+<p>usercaloff</p>
 <p data-km-source="2707">syscal</p>
 <p data-km-source="2708">caloff</p>
 
@@ -4455,16 +4477,16 @@
 </table></div>
 <p data-km-source="2719">Description:</p>
 <p data-km-source="2720">1. Options:</p>
-<p data-km-source="2721">init -&gt; Initialize S21. Required before using S21.</p>
-<p data-km-source="2722">run -&gt; Run an S21 frequency sweep and acquire data.</p>
-<p data-km-source="2723">stop -&gt; Stop and close S21. Required before switching to another operating mode.</p>
+<p data-km-source="2721">init optionally prepares this mode.</p>
+<p data-km-source="2722">run prepares the mode as needed and starts a new acquisition at its first point.</p>
+<p data-km-source="2723">stop ends the current acquisition at a sampling boundary. Send run to start again.</p>
 <p data-km-source="2724">2. Parameter 1:</p>
 <p data-km-source="2725">rescal -&gt; Enable response calibration.</p>
 <p data-km-source="2726">resisocal -&gt; Enable response and isolation calibration.</p>
 <p data-km-source="2727">enrescal -&gt; Enable enhanced response calibration.</p>
 <p data-km-source="2728">full2portcal -&gt; Enable full two-port calibration.</p>
-<p data-km-source="2729">syscal -&gt; Enable system calibration.</p>
-<p data-km-source="2730">caloff -&gt; Disable system calibration.</p>
+<p data-km-source="2729">usercaloff disables user calibration and uses the base selected by <a href="#kc901-sec-3-2-60">3.2.60</a>.</p>
+<p data-km-source="2730">syscal and caloff are legacy spellings of usercaloff.</p>
 <p data-km-source="2731">3. Parameter 2:</p>
 <p data-km-source="2732">ri -&gt; Return real and imaginary components.</p>
 <p data-km-source="2733">ma -&gt; Return insertion loss and phase.</p>
@@ -4519,6 +4541,9 @@
 <span class="km-code-line rx" data-km-source="2777">$end</span></code></pre>
 </section>
 <section class="km-section" id="kc901-sec-3-3-11" aria-labelledby="kc901-sec-3-3-11-heading"><h4 id="kc901-sec-3-3-11-heading" data-km-source="2778">3.3.11 Frequency-List S22 Measurements (Fourth-Generation KC901X)</h4>
+<p>For fourth-generation firmware supporting direct run, see <a href="#kc901-sec-3-3">3.3</a> for switching, cancellation and compatibility with older firmware.</p>
+<p>Upload the list and wait for acceptance (<a href="#kc901-sec-3-2-43">3.2.43</a>) before sending the command below.</p>
+<pre class="km-code"><code><span class="km-code-line tx">$sweep_list_s22,run,usercaloff,ri\n</span></code></pre>
 <p data-km-source="2779">Related settings:</p>
 <p data-km-source="2780">3.2.5 Output Attenuation; 3.2.9 Cable Compensation</p>
 <div class="km-table-wrap" tabindex="0" role="region" aria-label="3.3.11 Frequency-List S22 Measurements (Fourth-Generation KC901X) table"><table>
@@ -4539,6 +4564,7 @@
 <td rowspan="3">
 <p data-km-source="2787">s22cal</p>
 <p data-km-source="2788">full2portcal</p>
+<p>usercaloff</p>
 <p data-km-source="2789">syscal</p>
 <p data-km-source="2790">calOff</p>
 
@@ -4558,14 +4584,14 @@
 </table></div>
 <p data-km-source="2798">Description:</p>
 <p data-km-source="2799">1. Options:</p>
-<p data-km-source="2800">init -&gt; Initialize S22. Required before using S22.</p>
-<p data-km-source="2801">run -&gt; Run an S22 frequency sweep and acquire data.</p>
-<p data-km-source="2802">stop -&gt; Stop and close S22. Required before switching to another operating mode.</p>
+<p data-km-source="2800">init optionally prepares this mode.</p>
+<p data-km-source="2801">run prepares the mode as needed and starts a new acquisition at its first point.</p>
+<p data-km-source="2802">stop ends the current acquisition at a sampling boundary. Send run to start again.</p>
 <p data-km-source="2803">2. Parameter 1:</p>
 <p data-km-source="2804">s22cal -&gt; Enable S22 calibration.</p>
 <p data-km-source="2805">full2portcal -&gt; Enable full two-port calibration.</p>
-<p data-km-source="2806">syscal -&gt; Enable system calibration.</p>
-<p data-km-source="2807">caloff -&gt; Disable system calibration.</p>
+<p data-km-source="2806">usercaloff disables user calibration and uses the base selected by <a href="#kc901-sec-3-2-60">3.2.60</a>.</p>
+<p data-km-source="2807">syscal and caloff are legacy spellings of usercaloff.</p>
 <p data-km-source="2808">3. Parameter 2:</p>
 <p data-km-source="2809">ri -&gt; Return real and imaginary components.</p>
 <p data-km-source="2810">ma -&gt; Return reflection coefficient magnitude and phase angle.</p>
@@ -4608,6 +4634,9 @@
 <span class="km-code-line rx" data-km-source="2843">40000000,10.6300\n</span>
 <span class="km-code-line rx" data-km-source="2844">$end\n</span></code></pre></section>
 <section class="km-section" id="kc901-sec-3-3-12" aria-labelledby="kc901-sec-3-3-12-heading"><h4 id="kc901-sec-3-3-12-heading" data-km-source="2845">3.3.12 Frequency-List S12 Measurements (Fourth-Generation KC901X)</h4>
+<p>For fourth-generation firmware supporting direct run, see <a href="#kc901-sec-3-3">3.3</a> for switching, cancellation and compatibility with older firmware.</p>
+<p>Upload the list and wait for acceptance (<a href="#kc901-sec-3-2-43">3.2.43</a>) before sending the command below.</p>
+<pre class="km-code"><code><span class="km-code-line tx">$sweep_list_s12,run,usercaloff,ri,HighLo\n</span></code></pre>
 <p data-km-source="2846">Related setting: 3.2.5 Output Attenuation.</p>
 <div class="km-table-wrap" tabindex="0" role="region" aria-label="3.3.12 Frequency-List S12 Measurements (Fourth-Generation KC901X) table"><table>
 <caption>3.3.12 Frequency-List S12 Measurements (Fourth-Generation KC901X) — reference table</caption>
@@ -4630,6 +4659,7 @@
 <p data-km-source="2855">resisocal</p>
 <p data-km-source="2856">enrescal</p>
 <p data-km-source="2857">full2portcal</p>
+<p>usercaloff</p>
 <p data-km-source="2858">syscal</p>
 <p data-km-source="2859">caloff</p>
 
@@ -4655,16 +4685,16 @@
 </table></div>
 <p data-km-source="2870">Description:</p>
 <p data-km-source="2871">1. Options:</p>
-<p data-km-source="2872">init -&gt; Initialize S12. Required before using S12.</p>
-<p data-km-source="2873">run -&gt; Run an S12 frequency sweep and acquire data.</p>
-<p data-km-source="2874">stop -&gt; Stop and close S12. Required before switching to another operating mode.</p>
+<p data-km-source="2872">init optionally prepares this mode.</p>
+<p data-km-source="2873">run prepares the mode as needed and starts a new acquisition at its first point.</p>
+<p data-km-source="2874">stop ends the current acquisition at a sampling boundary. Send run to start again.</p>
 <p data-km-source="2875">2. Parameter 1:</p>
 <p data-km-source="2876">rescal -&gt; Enable response calibration.</p>
 <p data-km-source="2877">resisocal -&gt; Enable response and isolation calibration.</p>
 <p data-km-source="2878">enrescal -&gt; Enable enhanced response calibration.</p>
 <p data-km-source="2879">full2portcal -&gt; Enable full two-port calibration.</p>
-<p data-km-source="2880">syscal -&gt; Enable system calibration.</p>
-<p data-km-source="2881">caloff -&gt; Disable system calibration.</p>
+<p data-km-source="2880">usercaloff disables user calibration and uses the base selected by <a href="#kc901-sec-3-2-60">3.2.60</a>.</p>
+<p data-km-source="2881">syscal and caloff are legacy spellings of usercaloff.</p>
 <p data-km-source="2882">3. Parameter 2:</p>
 <p data-km-source="2883">ri -&gt; Return real and imaginary components.</p>
 <p data-km-source="2884">ma -&gt; Return insertion loss and phase.</p>
@@ -4719,6 +4749,9 @@
 <span class="km-code-line rx" data-km-source="2926">40000000,-61.1893\n</span>
 <span class="km-code-line rx" data-km-source="2927">$end</span></code></pre></section>
 <section class="km-section" id="kc901-sec-3-3-13" aria-labelledby="kc901-sec-3-3-13-heading"><h4 id="kc901-sec-3-3-13-heading" data-km-source="2928">3.3.13 Frequency-List SPEC Measurements (Fourth-Generation KC901X)</h4>
+<p>For fourth-generation firmware supporting direct run, see <a href="#kc901-sec-3-3">3.3</a> for switching, cancellation and compatibility with older firmware.</p>
+<p>Upload the list and wait for acceptance (<a href="#kc901-sec-3-2-43">3.2.43</a>) before sending the command below.</p>
+<pre class="km-code"><code><span class="km-code-line tx">$sweep_list_spec,run,calon,HighLo,port1\n</span></code></pre>
 <p data-km-source="2929">Related setting: 3.2.18 Spectrum Reference Level.</p>
 <div class="km-table-wrap" tabindex="0" role="region" aria-label="3.3.13 Frequency-List SPEC Measurements (Fourth-Generation KC901X) table"><table>
 <caption>3.3.13 Frequency-List SPEC Measurements (Fourth-Generation KC901X) — reference table</caption>
@@ -4758,9 +4791,9 @@
 </table></div>
 <p data-km-source="2945">Description:</p>
 <p data-km-source="2946">1. Options:</p>
-<p data-km-source="2947">init -&gt; Initialize SPEC. Required before using SPEC.</p>
-<p data-km-source="2948">run -&gt; Run a SPEC frequency sweep and acquire data.</p>
-<p data-km-source="2949">stop -&gt; Stop and close SPEC. Required before switching to another operating mode.</p>
+<p data-km-source="2947">init optionally prepares this mode.</p>
+<p data-km-source="2948">run prepares the mode as needed and starts a new acquisition at its first point.</p>
+<p data-km-source="2949">stop ends the current acquisition at a sampling boundary. Send run to start again.</p>
 <p data-km-source="2950">2. Parameter 1:</p>
 <p data-km-source="2951">calon -&gt; Enable system calibration.</p>
 <p data-km-source="2952">caloff -&gt; Disable system calibration.</p>
@@ -5667,6 +5700,34 @@
 <p data-km-source="3522">(3) RUN starts output using the specified settings.</p>
 <p data-km-source="3523">(4) While the source is outputting, other commands that do not explicitly require the source to stop leave the output running.</p>
 </section>
+<section class="km-section" id="kc901-sec-3-3-20" aria-labelledby="kc901-sec-3-3-20-heading"><h4 id="kc901-sec-3-3-20-heading">3.3.20 Single-point measurement (measure_once)</h4>
+<p>On fourth-generation firmware that supports this command, acquire remote control and request one fresh sample. Repeating a frequency takes a new sample. Send the next request after the preceding <code>$end</code>.</p>
+<p><code>$measure_once,&lt;Sxx&gt;,&lt;cal&gt;,&lt;format&gt;,&lt;LO&gt;,&lt;Hz&gt;</code><br><code>$measure_once,spec,&lt;cal&gt;,&lt;LO&gt;,&lt;Hz&gt;[,port1|port2]</code></p>
+<p>Enter the frequency as an integer in Hz within the instrument range. S11 and S22 require an explicit <code>HighLo</code> here. S21, S12 and SPEC accept <code>HighLo</code> or <code>LowLo</code>. The default SPEC input is port1.</p>
+<p>For S11 and S22 choose ri, ma, vswr, z or loss. Calibration choices are usercaloff, the corresponding s11cal or s22cal, and full2portcal. For S21 and S12 choose ri, ma, vswr, series_z, parallel_z or loss, with usercaloff, rescal, resisocal, enrescal or full2portcal. The usercal alias selects ordinary user calibration for that direction. SPEC takes calon or caloff and returns the measured level.</p>
+<p>The reply uses the measurement mode in its header. Values below illustrate the wire format. An S-parameter header may end in <code>,None Cal</code> when the requested user calibration is unavailable. See <a href="#kc901-sec-3-2-60">3.2.60</a>.</p>
+<pre class="km-code"><code><span class="km-code-line tx">$measure_once,s21,usercaloff,ri,HighLo,26000000\n</span>
+<span class="km-code-line rx">$start,s21,ri\n</span>
+<span class="km-code-line rx">26000000,9.9820e-01,-1.4300e-02\n</span>
+<span class="km-code-line rx">$end\n</span></code></pre>
+<pre class="km-code"><code><span class="km-code-line tx">$measure_once,spec,calon,HighLo,26000000,port2\n</span>
+<span class="km-code-line rx">$start,spec\n</span>
+<span class="km-code-line rx">26000000,-67.321\n</span>
+<span class="km-code-line rx">$end\n</span></code></pre>
+<p>Invalid arguments or an incompatible operation, such as an active power sweep, produce this error frame.</p>
+<pre class="km-code"><code><span class="km-code-line rx">$start,err_measure_once\n</span>
+<span class="km-code-line rx">$error:Invalid parameters or incompatible mode\n</span>
+<span class="km-code-line rx">$end\n</span></code></pre>
+</section>
+<section class="km-section" id="kc901-sec-3-3-21" aria-labelledby="kc901-sec-3-3-21-heading"><h4 id="kc901-sec-3-3-21-heading">3.3.21 Prepare a single-point measurement (measure_once_warmup)</h4>
+<p><code>$measure_once_warmup,&lt;mode&gt;,&lt;Hz&gt;[,&lt;cal&gt;]</code></p>
+<p>Use this optional command to prepare the RF path and tune before requesting a sample. Modes are s11, s21, s12, s22 and spec. Frequency and calibration choices are given in <a href="#kc901-sec-3-3-20">3.3.20</a>. Omitting calibration selects usercaloff for S-parameters and caloff for SPEC. Preparation uses HighLo and, for SPEC, port1.</p>
+<pre class="km-code"><code><span class="km-code-line tx">$measure_once_warmup,s21,26000000,usercaloff\n</span>
+<span class="km-code-line rx">$start,measure_once_warmup\n</span>
+<span class="km-code-line rx">$warmup success\n</span>
+<span class="km-code-line rx">$end\n</span></code></pre>
+<p>The success reply signals readiness. Send measure_once when a reading is needed, or use it directly without warmup. A different LO or port in the measurement request can require further setup. On failure the middle line is <code>$error:Warmup failed</code>.</p>
+</section>
 <section class="km-section" id="kc901-sec-3-4" aria-labelledby="kc901-sec-3-4-heading"><h3 id="kc901-sec-3-4-heading" data-km-source="3524">3.4 Instrument Messages</h3>
 <p data-km-source="3525">Unsolicited instrument messages generally provide warnings or notifications. Each warning is a separate packet. Host software can identify the error type from the packet header without matching the message text. The messages are described below.</p></section>
 <section class="km-section" id="kc901-sec-3-4-1" aria-labelledby="kc901-sec-3-4-1-heading"><h4 id="kc901-sec-3-4-1-heading" data-km-source="3526">3.4.1 Invalid Command</h4>
@@ -5684,7 +5745,9 @@
 <section class="km-section" id="kc901-sec-3-4-4" aria-labelledby="kc901-sec-3-4-4-heading"><h4 id="kc901-sec-3-4-4-heading" data-km-source="3538">3.4.4 Mode Must Be Initialized Before Use</h4>
 <pre class="km-code"><code><span class="km-code-line rx" data-km-source="3539">$start,err_uninit\n</span>
 <span class="km-code-line rx" data-km-source="3540">$error:Please initialize the mode first!\n</span>
-<span class="km-code-line rx" data-km-source="3541">$end\n</span></code></pre></section>
+<span class="km-code-line rx" data-km-source="3541">$end\n</span></code></pre>
+<p>These replies apply to older firmware or operations with their own preparation and exit procedures. For direct run and switching between ordinary and list sweeps on supported fourth-generation firmware see <a href="#kc901-sec-3-3">3.3</a>.</p>
+</section>
 <section class="km-section" id="kc901-sec-3-4-5" aria-labelledby="kc901-sec-3-4-5-heading"><h4 id="kc901-sec-3-4-5-heading" data-km-source="3542">3.4.5 Transmitter Loss of Lock (Poll for This Warning; Source Reference: 3.2.23)</h4>
 <pre class="km-code"><code><span class="km-code-line rx" data-km-source="3543">$start,err_RfUnlock\n</span>
 <span class="km-code-line rx" data-km-source="3544">$error:RF PLL unLock!\n</span>
@@ -5725,7 +5788,9 @@
 
 <pre class="km-code"><code><span class="km-code-line rx" data-km-source="3572">$start,err_AfStop\n     ; Stop AFSource before using another sweep mode.</span>
 <span class="km-code-line rx" data-km-source="3573">$error:Please stop AFSource mode first!\n</span>
-<span class="km-code-line rx" data-km-source="3574">$end\n</span></code></pre></section>
+<span class="km-code-line rx" data-km-source="3574">$end\n</span></code></pre>
+<p>These replies apply to older firmware or operations with their own preparation and exit procedures. For direct run and switching between ordinary and list sweeps on supported fourth-generation firmware see <a href="#kc901-sec-3-3">3.3</a>.</p>
+</section>
 <section class="km-section" id="kc901-sec-3-4-8" aria-labelledby="kc901-sec-3-4-8-heading"><h4 id="kc901-sec-3-4-8-heading" data-km-source="3575">3.4.8 Low Battery Voltage (Poll for This Warning; See 3.2.37)</h4>
 <pre class="km-code"><code><span class="km-code-line rx" data-km-source="3576">$start,err_BatVolLow\n</span>
 <span class="km-code-line rx" data-km-source="3577">$error:Low battery!\n</span>
@@ -5740,23 +5805,24 @@
 <span class="km-code-line rx" data-km-source="3586">$end\n</span></code></pre></section>
 <section class="km-section" id="kc901-sec-3-4-11" aria-labelledby="kc901-sec-3-4-11-heading"><h4 id="kc901-sec-3-4-11-heading" data-km-source="3587">3.4.11 Frequency List Contains Out-of-Range Frequencies (Fourth-Generation KC901X)</h4>
 <pre class="km-code"><code><span class="km-code-line rx" data-km-source="3588">$start,err_freq\n</span>
-<span class="km-code-line rx" data-km-source="3589">$error: Frequency out of range!\n</span>
+<span class="km-code-line rx" data-km-source="3589">$error:Frequency out of range!\n</span>
 <span class="km-code-line rx" data-km-source="3590">$end\n</span></code></pre></section>
 <section class="km-section" id="kc901-sec-3-4-12" aria-labelledby="kc901-sec-3-4-12-heading"><h4 id="kc901-sec-3-4-12-heading" data-km-source="3591">3.4.12 Frequency List Contains Fewer Than 2 Points (Fourth-Generation KC901X)</h4>
 <pre class="km-code"><code><span class="km-code-line rx" data-km-source="3592">$start,err_freq\n</span>
-<span class="km-code-line rx" data-km-source="3593">$error: The number of frequencies cannot be less than 2!\n</span>
+<span class="km-code-line rx" data-km-source="3593">$error:The number of frequencies cannot be less than 2!\n</span>
 <span class="km-code-line rx" data-km-source="3594">$end\n</span></code></pre></section>
-<section class="km-section" id="kc901-sec-3-4-13" aria-labelledby="kc901-sec-3-4-13-heading"><h4 id="kc901-sec-3-4-13-heading" data-km-source="3595">3.4.13 Frequency List Exceeds 10000 Points (Fourth-Generation KC901X)</h4>
-<p>The confirmed frequency-list limit is 10000 points. The following source response example still says 10001; its exact firmware text and the handling of an oversized list have not yet been confirmed. Do not infer a 10001-point limit from this unverified example.</p>
+<section class="km-section" id="kc901-sec-3-4-13" aria-labelledby="kc901-sec-3-4-13-heading"><h4 id="kc901-sec-3-4-13-heading" data-km-source="3595">3.4.13 Frequency List Exceeds 10001 Points (Fourth-Generation KC901X)</h4>
+<p>Current firmware retains at most the first 10001 entries. An oversized upload may produce an acceptance frame followed by the error below. Shorten and re-upload the list before starting the sweep.</p>
 <pre class="km-code"><code><span class="km-code-line rx" data-km-source="3596">$start,err_freq\n</span>
-<span class="km-code-line rx" data-km-source="3597">$error: Over 10001 points!\n</span>
+<span class="km-code-line rx" data-km-source="3597">$error:Over 10001 points!\n</span>
 <span class="km-code-line rx" data-km-source="3598">$end\n</span></code></pre>
 </section>
 <section class="km-section" id="kc901-sec-4" aria-labelledby="kc901-sec-4-heading"><h2 id="kc901-sec-4-heading" data-km-source="3599">4. Firmware Applicability</h2>
 <p data-km-source="3600">This manual applies to firmware V1.5.6 or later for KC901V/M, 1.2.9 or later for KC901C+/S+, 1.2.1 or later for KC901Q, and V1.5.6 or later for KC901J/K/R/T. Refer to an older manual for earlier firmware versions.</p>
 <p data-km-source="3601">This manual does not list every functional difference between instrument models. Commands for a function that an instrument does not support are invalid. For example, KC901V does not support S22 measurement or full two-port calibration, so any command combination involving those functions is invalid.</p>
+<p>Section 3.2.60, sections 3.3.20–3.3.21 and the direct-run procedure in 3.3 require fourth-generation firmware implementing those features. Clients that also support older firmware can retain explicit stop, init and run.</p>
 <p data-km-source="3602">[End]</p></section>
-<footer class="km-footer">KC901 Programming Manual · 0.7.1 · English</footer>
+<footer class="km-footer">KC901 Programming Manual · 0.7.3 · English</footer>
 </div>
 </div>
 </div>
@@ -5767,9 +5833,9 @@
 <h1>网络分析仪编程手册</h1>
 <p class="km-subtitle">ASCII命令、通信示例、校准流程与测量控制。</p>
 <div class="km-badges">
-<span>手册 0.7.1</span><span>中文</span><span>USB 与以太网</span><span>第三代与第四代</span>
+<span>手册 0.7.3</span><span>中文</span><span>USB 与以太网</span><span>第三代与第四代</span>
 </div>
-<p class="km-intro">请根据仪器代际选择对应命令。不同机型支持的功能有所不同，详见 <a href="#kc901-sec-4-zh">固件适用范围</a>。手册版本0.7.1与硬件、固件版本分别标注。</p>
+<p class="km-intro">请根据仪器代际选择对应命令。不同机型支持的功能有所不同，详见 <a href="#kc901-sec-4-zh">固件适用范围</a>。手册版本0.7.3与硬件、固件版本分别标注。</p>
 <div class="km-quick-links">
 <a href="#kc901-sec-1-1-zh">指令格式 ↗</a><a href="#kc901-sec-2-4-zh">握手连接 ↗</a><a href="#kc901-sec-3-2-zh">系统指令 ↗</a><a href="#kc901-sec-3-3-zh">测量控制 ↗</a>
 </div>
@@ -5782,7 +5848,7 @@
 <p data-km-source="6">科 新 社</p>
 <p data-km-source="7">二〇二五年十二月</p>
 </div>
-<p>本版本以中文版0.7.1为基础，已纳入确认的波特率、校准支持、频率格式、点数上限和测量数据说明修正。第三代远程用户校准流程已移除。保留的响应示例沿用原始协议数据。分号之后的内容为说明，不参与通信。示例中的 <code>\n</code> 表示换行终止符，而不是字面上的反斜杠和字母n。</p></details>
+<p>本版本以中文版为基础，已纳入确认的波特率、校准支持、频率格式、点数上限和测量数据说明修正。第三代远程用户校准流程已移除。保留的响应示例沿用原始协议数据。分号之后的内容为说明，不参与通信。示例中的 <code>\n</code> 表示换行终止符，而不是字面上的反斜杠和字母n。</p></details>
 </header>
 <div class="km-layout">
 <aside class="km-sidebar" aria-label="手册导航">
@@ -5793,7 +5859,7 @@
 <p class="km-search-status" role="status" aria-live="polite"></p>
 <ol class="km-results" aria-label="搜索结果" hidden></ol>
 </div>
-<details class="km-toc" open><summary>目录 <span>113 个章节</span></summary><nav aria-label="目录"><ol><li class="km-level-2"><a href="#kc901-sec-0-zh">0、概述</a></li>
+<details class="km-toc" open><summary>目录 <span>116 个章节</span></summary><nav aria-label="目录"><ol><li class="km-level-2"><a href="#kc901-sec-0-zh">0、概述</a></li>
 <li class="km-level-2"><a href="#kc901-sec-1-zh">1、指令格式及说明</a></li>
 <li class="km-level-3"><a href="#kc901-sec-1-1-zh">1.1发送指令格式</a></li>
 <li class="km-level-3"><a href="#kc901-sec-1-2-zh">1.2返回数据格式</a></li>
@@ -5871,6 +5937,7 @@
 <li class="km-level-4"><a href="#kc901-sec-3-2-57-zh">3.2.57扫描延时（第四代KC901X）</a></li>
 <li class="km-level-4"><a href="#kc901-sec-3-2-58-zh">3.2.58 Kit文件指令（第四代KC901X）</a></li>
 <li class="km-level-4"><a href="#kc901-sec-3-2-59-zh">3.2.59 远程模式开关（第四代 KC901X）</a></li>
+<li class="km-level-4"><a href="#kc901-sec-3-2-60-zh">3.2.60 S 参数系统校准开关（sxx_syscal）</a></li>
 <li class="km-level-3"><a href="#kc901-sec-3-3-zh">3.3控制指令</a></li>
 <li class="km-level-4"><a href="#kc901-sec-3-3-1-zh">3.3.1 获取S11测量参数（第四代KC901X）</a></li>
 <li class="km-level-4"><a href="#kc901-sec-3-3-2-zh">3.3.2 获取S21测量参数（第四代KC901X）</a></li>
@@ -5891,6 +5958,8 @@
 <li class="km-level-4"><a href="#kc901-sec-3-3-17-zh">3.3.17 获取场强测量参数（第三代KC901X）</a></li>
 <li class="km-level-4"><a href="#kc901-sec-3-3-18-zh">3.3.18 控制射频信号源输出（第三代KC901X）</a></li>
 <li class="km-level-4"><a href="#kc901-sec-3-3-19-zh">3.3.19 控制音频信号源输出（第三代KC901X）</a></li>
+<li class="km-level-4"><a href="#kc901-sec-3-3-20-zh">3.3.20 单点测量（measure_once）</a></li>
+<li class="km-level-4"><a href="#kc901-sec-3-3-21-zh">3.3.21 单点测量预热（measure_once_warmup）</a></li>
 <li class="km-level-3"><a href="#kc901-sec-3-4-zh">3.4上行指令</a></li>
 <li class="km-level-4"><a href="#kc901-sec-3-4-1-zh">3.4.1当指令发送错误时返回字符串</a></li>
 <li class="km-level-4"><a href="#kc901-sec-3-4-2-zh">3.4.2当选项发送错误时返回字符串</a></li>
@@ -5904,7 +5973,7 @@
 <li class="km-level-4"><a href="#kc901-sec-3-4-10-zh">3.4.10温度高（需主动读取，见3.2.37）</a></li>
 <li class="km-level-4"><a href="#kc901-sec-3-4-11-zh">3.4.11收到的频率列表中有超出范围的频率（第四代KC901X）</a></li>
 <li class="km-level-4"><a href="#kc901-sec-3-4-12-zh">3.4.12频率列表内个数小于2（第四代KC901X）</a></li>
-<li class="km-level-4"><a href="#kc901-sec-3-4-13-zh">3.4.13 频率列表内个数超过10000（第四代KC901X）</a></li>
+<li class="km-level-4"><a href="#kc901-sec-3-4-13-zh">3.4.13 频率列表内个数超过10001（第四代KC901X）</a></li>
 <li class="km-level-2"><a href="#kc901-sec-4-zh">4、版本说明</a></li></ol></nav></details>
 <a class="km-top" href="#kc901-manual">返回顶部 ↑</a>
 </aside>
@@ -5974,7 +6043,8 @@
 <p data-km-source="64">IPv4地址：请在所接入网络允许的范围内选择，并且该地址不能与网络中的其它设备冲突。</p>
 <p data-km-source="65">IPv4网关：请根据路由器的参数设置。通常的局域网，网关默认为192.168.1.1。</p>
 <p data-km-source="66">IPv4子网掩码：请根据接入网络的具体情况设置，通常为255.255.255.0。</p>
-<p data-km-source="67">通常网络中最好有路由器。不论KC901还是上位机，都作为该网络的一个终端。如果希望直接将KC901连接到电脑上，相当于电脑直接连电脑，需为电脑和KC901指定同一网段中的不同IP。对于某些早期的网卡，如果连接不上，可以试试反序的网线。</p></section>
+<p data-km-source="67">通常网络中最好有路由器。不论KC901还是上位机，都作为该网络的一个终端。如果希望直接将KC901连接到电脑上，相当于电脑直接连电脑，需为电脑和KC901指定同一网段中的不同IP。对于某些早期的网卡，如果连接不上，可以试试反序的网线。</p>
+</section>
 <section class="km-section" id="kc901-sec-2-4-zh" aria-labelledby="kc901-sec-2-4-heading-zh"><h3 id="kc901-sec-2-4-heading-zh" data-km-source="68">2.4与KC901握手</h3>
 <p data-km-source="69">注意：请确保当前KC901没有窗口显示（比如“关于本机”），若在KC901显示窗口下进行握手，KC901会返回警告字符串(第4代KC901可以在有窗口显示的情况下进行握手不会返回警告信息)：</p>
 <pre class="km-code"><code><span class="km-code-line rx" data-km-source="70">$start,ConFail\n</span>
@@ -5992,8 +6062,10 @@
 <section class="km-section" id="kc901-sec-2-6-zh" aria-labelledby="kc901-sec-2-6-heading-zh"><h3 id="kc901-sec-2-6-heading-zh" data-km-source="82">2.6终止数据返回</h3>
 <p data-km-source="83">在901有连续的数据返回时，如果需要终止目前操作，需要在上位机采用组合键[Ctrl]+[C](也就是16进制的0x03)，此时901会终止执行已经收到的命令，并将已经测到，但尚未发送完毕的数据全部发完，然后停止返回数据。</p>
 <p data-km-source="84">注意：</p>
-<p data-km-source="85">1、当终止数据返回后，KC901会完全归回初始状态。例如，使用s11 RUN指令采集数据的过程中按下了组合键[Ctrl]+[C]，则需要再次发送s11 init后，才能继续运行s11 run。</p>
-<p data-km-source="86">2、若使用SecureCRT调试KC901，需要用鼠标点击数据显示窗口，然后就可以直接[Ctrl]+[C]。</p></section>
+<p data-km-source="85">为兼容旧固件，用 Ctrl+C 中断后可显式重新初始化。例如，再次执行 s11 run 前先发送 s11 init。</p>
+<p data-km-source="86">2、若使用SecureCRT调试KC901，需要用鼠标点击数据显示窗口，然后就可以直接[Ctrl]+[C]。</p>
+<p>第四代普通和列表扫频可用当前模式的 stop，在同一控制连接上直接 run。该流程和帧边界见 <a href="#kc901-sec-3-3-zh">3.3</a>。</p>
+</section>
 <section class="km-section" id="kc901-sec-3-zh" aria-labelledby="kc901-sec-3-heading-zh"><h2 id="kc901-sec-3-heading-zh" data-km-source="87">3.指令说明</h2>
 <p data-km-source="88">下面将对KC901的所有指令进行详细说明，并给出实际运行例程。对于例程的格式，需要注意的是：</p>
 <p data-km-source="89">1、紫色代表上位机发送，蓝色代表下位机返回。</p>
@@ -7764,7 +7836,7 @@
 </table></div>
 <p data-km-source="1168">说明：</p>
 <p data-km-source="1169">set选项给下位机下发频率列表单位Hz，频率与频率之间用“-”分割，下位机接受完所以频率后返回“Frequency received successfully!”；</p>
-<p data-km-source="1170">频率列表至少包含2个点，最多包含10000个点。下位机接收的频率列表保存在RAM中，关机后需要重新下发。列表中的频率不能超出设备支持的范围。重复执行此命令会覆盖之前的列表。请勿下发超限列表；超限时是拒绝还是截断，尚待确认。</p>
+<p data-km-source="1170">当前第四代固件支持 2～10001 个量程内频点，允许重复及降序，按上传顺序测量。表保存在 RAM。换表前先等旧有限扫描结束，重新连接或重新取得控制权后重新下发整张表。出现错误时，修正并重传。</p>
 <p data-km-source="1171">例程：</p>
 <pre class="km-code"><code><span class="km-code-line tx" data-km-source="1172">$freq_list,set,100000000-200000000-40000000\n</span></code></pre>
 
@@ -7779,6 +7851,8 @@
 <span class="km-code-line rx" data-km-source="1180">200000000</span>
 <span class="km-code-line rx" data-km-source="1181">40000000</span>
 <span class="km-code-line rx" data-km-source="1182">$end</span></code></pre>
+<p>收表成功后可直接发列表 run，例如：</p>
+<pre class="km-code"><code><span class="km-code-line tx">$sweep_list_s21,run,usercaloff,ri,HighLo\n</span></code></pre>
 </section>
 <section class="km-section" id="kc901-sec-3-2-44-zh" aria-labelledby="kc901-sec-3-2-44-heading-zh"><h4 id="kc901-sec-3-2-44-heading-zh" data-km-source="1183">3.2.44 列表S11用户校准（第四代KC901X）</h4>
 <div class="km-table-wrap" tabindex="0" role="region" aria-label="3.2.44 列表S11用户校准（第四代KC901X） 参数表"><table>
@@ -8723,9 +8797,45 @@
 <span class="km-code-line rx">$end\n</span></code></pre>
 <p>从远程专用界面发送 <code>remote_mode,set,off</code> 后，由于当前远程连接仍保持，仪器只会清屏并显示“上位机控制中”弹窗，不会立即返回原来的测量模式。按下 <strong>SHIFT+HOME</strong> 断开远程连接、退出上位机控制后，才会返回原来的测量模式。</p>
 </section>
+<section class="km-section" id="kc901-sec-3-2-60-zh" aria-labelledby="kc901-sec-3-2-60-heading-zh"><h4 id="kc901-sec-3-2-60-heading-zh">3.2.60 S 参数系统校准开关（sxx_syscal）</h4>
+<p>取得控制权后先停止采集，再查询或设置。该开关与面板共用，修改后保存。适用于四个 S 参数方向的普通扫频、列表、零跨度、单点及预热。频谱仍使用自己的 calon / caloff。</p>
+<pre class="km-code"><code><span class="km-code-line tx">$sxx_syscal,get\n</span>
+<span class="km-code-line rx">$start,sxx_syscal,get,success\n</span>
+<span class="km-code-line rx">$on\n</span>
+<span class="km-code-line rx">$end\n</span></code></pre>
+<pre class="km-code"><code><span class="km-code-line tx">$sxx_syscal,set,off\n</span>
+<span class="km-code-line rx">$start,sxx_syscal,set,success\n</span>
+<span class="km-code-line rx">$end\n</span></code></pre>
+<p>get 返回 $on 或 $off。用 <code>$sxx_syscal,set,on</code> 开启，成功回包与设置 off 相同。处理请求时如仍在采集，返回 <code>$start,sxx_syscal,busy</code> 和 <code>$end</code>；停扫后重试。</p>
+<p>S 参数选择 usercaloff 时，开关 ON 会对每个方向依次查找系统校准、工厂校准，两者都缺失时返回原始数据。开关 OFF 时直接使用原始数据。旧参数 syscal 和 caloff 在此固件上都是 usercaloff 的别名。</p>
+<p>采集用户校准件与应用用户校准使用同一基础。请求的用户校准缺失、频段不匹配或校准基础不匹配时，返回当前基础数据，帧头追加 <code>,None Cal</code>，例如 <code>$start,s11,ri,None Cal</code>。</p>
+</section>
 <section class="km-section" id="kc901-sec-3-3-zh" aria-labelledby="kc901-sec-3-3-heading-zh"><h3 id="kc901-sec-3-3-heading-zh" data-km-source="1765">3.3控制指令</h3>
+<p><strong>第四代 S 参数和频谱扫频</strong>　以下规则适用于支持直接 run 的固件、普通扫频和频率列表扫频。旧上位机的 init → run → stop 仍可使用。兼容更早固件时，先 stop 当前模式，再 init、run 目标模式。场强、信号源和校准操作仍按各自章节退出。</p>
+<p><strong>扫完本轮再切换。</strong> 在同一控制连接上直接发送下一条 run。仪器先按顺序发完旧轮最后一点和 $end，再发送新轮 $start。每条普通 run 都使用本条命令的点数和范围，从首点开始。下面两行可连续发送，接收端按帧界限区分两轮。</p>
+<pre class="km-code"><code><span class="km-code-line tx">$s21,run,usercaloff,ri,HighLo,3,ss,26000000,27000000\n</span>
+<span class="km-code-line tx">$spec,run,calon,HighLo,3,ss,26000000,27000000,port1\n</span></code></pre>
+<p>以下是上述两条命令自然扫完时的回包示例。字段中的频率为 Hz，测量数值仅示意格式。</p>
+<pre class="km-code"><code><span class="km-code-line rx">$start,s21,ri\n</span>
+<span class="km-code-line rx">26000000,9.9820e-01,-1.4300e-02\n</span>
+<span class="km-code-line rx">26500000,9.9818e-01,-1.4500e-02\n</span>
+<span class="km-code-line rx">27000000,9.9810e-01,-1.4700e-02\n</span>
+<span class="km-code-line rx">$end\n</span>
+<span class="km-code-line rx">$start,spec\n</span>
+<span class="km-code-line rx">26000000,-67.321\n</span>
+<span class="km-code-line rx">26500000,-66.870\n</span>
+<span class="km-code-line rx">27000000,-67.110\n</span>
+<span class="km-code-line rx">$end\n</span></code></pre>
+<p><strong>立即停旧轮再切换。</strong> 依次发送当前模式的 stop 和新模式的 run，中间无需延时。已进入发送缓冲区的旧点仍可到达。截断的旧轮可能缺点或没有 $end，以新测量帧头开始接收下一轮。init 和 stop 成功时没有独立回包。停扫后如需一个有回复的同步点，可接着发 $device 并读完设备信息帧。</p>
+<pre class="km-code"><code><span class="km-code-line tx">$s21,stop\n</span>
+<span class="km-code-line tx">$spec,run,calon,HighLo,3,ss,26000000,27000000,port1\n</span></code></pre>
+<p><strong>同模式恢复。</strong> 停扫后可直接 run。已准备好的射频配置可以复用；若模式、带宽、本振、校准路径改变，或硬件已休眠，仪器按需准备。断线或 $local 交回控制后，重新取得控制权再发命令。</p>
+<p><strong>零跨度。</strong> 普通 run 的点数设为 1 时在同一频率持续输出。每次启动只发一个 $start，随后每行一个点，流尾没有 $end。在支持直接切换的零跨度路径中，有效的下一条 run 在采样边界切换；参数错误时继续旧测量。用新测量帧头划界。零跨度不接受 enrescal 或 full2portcal。如果只需一次读数，见 <a href="#kc901-sec-3-3-20-zh">3.3.20</a>。</p>
+<p><strong>列表。</strong> 先按 <a href="#kc901-sec-3-2-43-zh">3.2.43</a> 上传频率并等收表成功，再发对应的 sweep_list 命令。列表 run 使用表内的顺序和点数。收完本轮后可直接重扫或切回普通扫频。</p>
 </section>
 <section class="km-section" id="kc901-sec-3-3-1-zh" aria-labelledby="kc901-sec-3-3-1-heading-zh"><h4 id="kc901-sec-3-3-1-heading-zh" data-km-source="1766">3.3.1 获取S11测量参数（第四代KC901X）</h4>
+<p>本节以支持直接 run 的第四代固件为例。换模式、提前停止及旧固件兼容流程见 <a href="#kc901-sec-3-3-zh">3.3</a>。</p>
+<pre class="km-code"><code><span class="km-code-line tx">$s11,run,usercaloff,ri,3,ss,26000000,27000000\n</span></code></pre>
 <p data-km-source="1767">与此功能还有关联的参数还有：</p>
 <p data-km-source="1768">3.2.5 设置输出衰减，3.2.9 电缆补偿</p>
 <div class="km-table-wrap" tabindex="0" role="region" aria-label="3.3.1 获取S11测量参数（第四代KC901X） 参数表"><table>
@@ -8750,6 +8860,7 @@
 <td rowspan="3">
 <p data-km-source="1779">s11cal</p>
 <p data-km-source="1780">full2portcal</p>
+<p>usercaloff</p>
 <p data-km-source="1781">syscal</p>
 <p data-km-source="1782">calOff</p>
 
@@ -8786,26 +8897,26 @@
 </table></div>
 <p data-km-source="1795">说明：</p>
 <p data-km-source="1796">选项：</p>
-<p data-km-source="1797">init-&gt;初始化S11功能（在使用S11功能前必须使用此命令）</p>
-<p data-km-source="1798">run-&gt;运行S11进行扫频采集</p>
-<p data-km-source="1799">stop-&gt;停止并关闭S11功能(在使用其它工作模式前必须使用此命令)</p>
+<p data-km-source="1797">init 可选，提前准备本模式。</p>
+<p data-km-source="1798">run 按需准备并从首点开始本轮测量。</p>
+<p data-km-source="1799">stop 在采样边界停止本轮，之后可直接 run。</p>
 <p data-km-source="1800">参数1：</p>
 <p data-km-source="1801">s11cal-&gt;打开s11校准</p>
 <p data-km-source="1802">full2portcal-&gt;打开全双端口校准</p>
-<p data-km-source="1803">syscal-&gt;打开系统校准</p>
-<p data-km-source="1804">caloff-&gt;关闭系统校准</p>
+<p data-km-source="1803">usercaloff 关闭用户校准，按 <a href="#kc901-sec-3-2-60-zh">3.2.60</a> 的开关选择基础数据。</p>
+<p data-km-source="1804">syscal、caloff 是 usercaloff 的兼容拼写。</p>
 <p data-km-source="1805">参数2：</p>
 <p data-km-source="1806">ri-&gt;以实部和虚部返回数据</p>
 <p data-km-source="1807">ma-&gt;以反射系数和角度返回数据</p>
 <p data-km-source="1808">vswr-&gt;以电压驻波比返回数据</p>
 <p data-km-source="1809">z-&gt;以阻抗返回数据</p>
 <p data-km-source="1810">loss-&gt;以回波损耗（对数值）返回数据</p>
-<p data-km-source="1811">参数3用于设置扫描点数，第四代KC901最大支持10000点。如果需要扫描超过10000点，可以多次使用S11命令进行分段扫描。</p>
+<p data-km-source="1811">参数3用于设置扫描点数，第四代KC901最大支持10001点。如果需要扫描超过10001点，可以多次使用S11命令进行分段扫描。</p>
 <p data-km-source="1812">可以只测量1点，此时测量连续进行，仪器持续向上位机发送一个频率的测量结果。</p>
 <p data-km-source="1813">参数4：</p>
 <p data-km-source="1814">cs-&gt;以cent和span的方式确定扫频范围</p>
 <p data-km-source="1815">ss-&gt;以start和stop的方式确定扫频范围</p>
-<p data-km-source="1816">如果参数3设置为仅扫描1个频率点，则参数4选择cs和ss都可以，且仅需要输入参数5就可以了（cent \ start均可），参数6会被KC901解析为新的命令。</p>
+<p data-km-source="1816">单频连续采样可写为 <code>1,ss,频率</code> 或 <code>1,cs,频率</code>，频率单位为 Hz。</p>
 <p data-km-source="1817">参数5和6用于设置中心频率及扫宽（cs）或者起始及终止频率（ss），以Hz为单位。根据参数4的设置，只需要用其中一种方式输入数据。</p>
 <p data-km-source="1818">根据设备的不同，频率可操作范围有所不同，但与仪器就地操作时可以使用的频率范围相同，举例如下：</p>
 <div class="km-table-wrap" tabindex="0" role="region" aria-label="3.3.1 获取S11测量参数（第四代KC901X） 参数表"><table>
@@ -8899,23 +9010,16 @@
 <span class="km-code-line rx" data-km-source="1872">125000000,-0.5743\n</span>
 <span class="km-code-line rx" data-km-source="1873">$end</span></code></pre>
 <p data-km-source="1874">当扫描点数等于1时：</p>
-<p data-km-source="1875">S11属于循环采样，每次采样结果都为一个包，如下所示：</p>
-<pre class="km-code"><code><span class="km-code-line tx" data-km-source="1876">$s11,run,caloff,loss,1,cs,100000000\n</span></code></pre>
-
-<pre class="km-code"><code><span class="km-code-line rx" data-km-source="1877">$start,s11,loss\n</span>
-<span class="km-code-line rx" data-km-source="1878">100000000,-8.9216\n</span>
-<span class="km-code-line rx" data-km-source="1879">$end\n</span>
-<span class="km-code-line rx" data-km-source="1880">$start,s11,loss\n</span>
-<span class="km-code-line rx" data-km-source="1881">100000000,-25.9223\n</span>
-<span class="km-code-line rx" data-km-source="1882">$end\n</span>
-<span class="km-code-line rx" data-km-source="1883">$start,s11,loss\n</span>
-<span class="km-code-line rx" data-km-source="1884">100000000,-25.7827\n</span>
-<span class="km-code-line rx" data-km-source="1885">$end\n</span>
-<span class="km-code-line rx" data-km-source="1886">$start,s11,loss\n</span>
-<span class="km-code-line rx" data-km-source="1887">100000000,-25.6808\n</span>
-<span class="km-code-line rx" data-km-source="1888">$end\n</span></code></pre>
+<p data-km-source="1875">同一频率持续输出，下面截取前三个读数。控制流和停止方法见 <a href="#kc901-sec-3-3-zh">3.3</a>。</p>
+<pre class="km-code"><code><span class="km-code-line tx">$s11,run,caloff,loss,1,cs,100000000\n</span>
+<span class="km-code-line rx">$start,s11,loss\n</span>
+<span class="km-code-line rx">100000000,-8.9216\n</span>
+<span class="km-code-line rx">100000000,-25.9223\n</span>
+<span class="km-code-line rx">100000000,-25.7827\n</span></code></pre>
 </section>
 <section class="km-section" id="kc901-sec-3-3-2-zh" aria-labelledby="kc901-sec-3-3-2-heading-zh"><h4 id="kc901-sec-3-3-2-heading-zh" data-km-source="1889">3.3.2 获取S21测量参数（第四代KC901X）</h4>
+<p>本节以支持直接 run 的第四代固件为例。换模式、提前停止及旧固件兼容流程见 <a href="#kc901-sec-3-3-zh">3.3</a>。</p>
+<pre class="km-code"><code><span class="km-code-line tx">$s21,run,usercaloff,ri,HighLo,3,ss,26000000,27000000\n</span></code></pre>
 <p data-km-source="1890">注意：与此功能还有关联的参数还有：3.2.5 设置输出衰减</p>
 <div class="km-table-wrap" tabindex="0" role="region" aria-label="3.3.2 获取S21测量参数（第四代KC901X） 参数表"><table>
 <caption>3.3.2 获取S21测量参数（第四代KC901X） — 参数表</caption>
@@ -8942,6 +9046,7 @@
 <p data-km-source="1903">resisocal</p>
 <p data-km-source="1904">enrescal</p>
 <p data-km-source="1905">full2portcal</p>
+<p>usercaloff</p>
 <p data-km-source="1906">syscal</p>
 <p data-km-source="1907">caloff</p>
 
@@ -8986,16 +9091,16 @@
 </table></div>
 <p data-km-source="1925">说明：</p>
 <p data-km-source="1926">1、选项：</p>
-<p data-km-source="1927">init-&gt;初始化S21功能（在使用S21前必须使用此命令）</p>
-<p data-km-source="1928">run-&gt; 运行S21功能进行扫频采集</p>
-<p data-km-source="1929">stop-&gt;停止并关闭S21功能(在使用其他工作模式前必须使用此命令)</p>
+<p data-km-source="1927">init 可选，提前准备本模式。</p>
+<p data-km-source="1928">run 按需准备并从首点开始本轮测量。</p>
+<p data-km-source="1929">stop 在采样边界停止本轮，之后可直接 run。</p>
 <p data-km-source="1930">2、参数1：</p>
 <p data-km-source="1931">rescal-&gt;打开响应校准</p>
 <p data-km-source="1932">resisocal-&gt;打开响应加隔离校准</p>
 <p data-km-source="1933">enrescal-&gt;打开增强响应校准</p>
 <p data-km-source="1934">full2portcal-&gt;打开全双端口校准</p>
-<p data-km-source="1935">syscal-&gt;打开系统校准</p>
-<p data-km-source="1936">caloff-&gt;关闭系统校准</p>
+<p data-km-source="1935">usercaloff 关闭用户校准，按 <a href="#kc901-sec-3-2-60-zh">3.2.60</a> 的开关选择基础数据。</p>
+<p data-km-source="1936">syscal、caloff 是 usercaloff 的兼容拼写。</p>
 <p data-km-source="1937">3、参数2：</p>
 <p data-km-source="1938">ri-&gt;以实部和虚部返回数据</p>
 <p data-km-source="1939">ma-&gt;以插损和相位返回数据</p>
@@ -9006,11 +9111,11 @@
 <p data-km-source="1944">4、参数3：</p>
 <p data-km-source="1945">lowlo-&gt;以低本振方式扫描</p>
 <p data-km-source="1946">highlo-&gt;以高本振方式扫描</p>
-<p data-km-source="1947">5、参数4用于设置扫描点数，第四代KC901最大支持10000点。需要扫描更多频点时，可以分成多个指令进行分段扫描。可以设置为1点，此时仪器将连续工作。</p>
+<p data-km-source="1947">5、参数4用于设置扫描点数，第四代KC901最大支持10001点。需要扫描更多频点时，可以分成多个指令进行分段扫描。可以设置为1点，此时仪器将连续工作。</p>
 <p data-km-source="1948">6、参数5：</p>
 <p data-km-source="1949">cs-&gt;以cent和span的方式确定扫频范围</p>
 <p data-km-source="1950">ss-&gt;以start和stop的方式确定扫频范围</p>
-<p data-km-source="1951">如果参数4设置为仅扫描1个频率点，则参数5选择cs和ss都可以，且仅需要输入参数6就可以了（cent \ start均可），参数7会被KC901解析为新的命令。</p>
+<p data-km-source="1951">单频连续采样可写为 <code>1,ss,频率</code> 或 <code>1,cs,频率</code>，频率单位为 Hz。</p>
 <p data-km-source="1952">参数6和7用于传输具体频率，以Hz为单位。根据参数5的设置，只需要采用其中一种格式。</p>
 <p data-km-source="1953">根据设备的不同，频率可操作范围有所不同，举例如下：</p>
 <div class="km-table-wrap" tabindex="0" role="region" aria-label="3.3.2 获取S21测量参数（第四代KC901X） 参数表"><table>
@@ -9096,8 +9201,8 @@
 <span class="km-code-line rx" data-km-source="2002">125000000,-1.4466\n</span>
 <span class="km-code-line rx" data-km-source="2003">$end</span></code></pre>
 
-<pre class="km-code"><code><span class="km-code-line tx" data-km-source="2004">$s21,run,caloff, series_z,lowlo,3,cs,100000000,50000000\n</span>
-<span class="km-code-line rx" data-km-source="2005">$start,s21, series_z               ;依次为频率,阻抗的摸,电阻,电抗</span>
+<pre class="km-code"><code><span class="km-code-line tx" data-km-source="2004">$s21,run,caloff,series_z,lowlo,3,cs,100000000,50000000\n</span>
+<span class="km-code-line rx" data-km-source="2005">$start,s21,series_z               ;依次为频率,阻抗的摸,电阻,电抗</span>
 <span class="km-code-line rx" data-km-source="2006">75000000,105.6595,-104.1509,-17.7909\n</span>
 <span class="km-code-line rx" data-km-source="2007">100000000,99.5815,-97.9082,-18.1789\n</span>
 <span class="km-code-line rx" data-km-source="2008">125000000,92.8389,-91.3671,-16.4656\n</span>
@@ -9117,22 +9222,16 @@
 <span class="km-code-line rx" data-km-source="2020">125000000,-112.2253</span>
 <span class="km-code-line rx" data-km-source="2021">$end</span></code></pre>
 <p data-km-source="2022">当扫描点数等于1时：</p>
-<p data-km-source="2023">S21属于循环采样，每次采样结果都为一个包，如下所示：</p>
-<pre class="km-code"><code><span class="km-code-line tx" data-km-source="2024">$s21,run,caloff,loss,lowlo,1,cs,100000000\n</span></code></pre>
-
-<pre class="km-code"><code><span class="km-code-line rx" data-km-source="2025">$start,s21,loss\n</span>
-<span class="km-code-line rx" data-km-source="2026">100000000,-65.9755\n</span>
-<span class="km-code-line rx" data-km-source="2027">$end\n</span>
-<span class="km-code-line rx" data-km-source="2028">$start,s21,loss\n</span>
-<span class="km-code-line rx" data-km-source="2029">100000000,-65.8623\n</span>
-<span class="km-code-line rx" data-km-source="2030">$end\n</span>
-<span class="km-code-line rx" data-km-source="2031">$start,s21,loss\n</span>
-<span class="km-code-line rx" data-km-source="2032">100000000,-64.4023\n</span>
-<span class="km-code-line rx" data-km-source="2033">$end\n</span>
-<span class="km-code-line rx" data-km-source="2034">$start,s21,loss\n</span>
-<span class="km-code-line rx" data-km-source="2035">100000000,-64.8623\n</span>
-<span class="km-code-line rx" data-km-source="2036">$end\n</span></code></pre></section>
+<p data-km-source="2023">同一频率持续输出，下面截取前三个读数。控制流和停止方法见 <a href="#kc901-sec-3-3-zh">3.3</a>。</p>
+<pre class="km-code"><code><span class="km-code-line tx">$s21,run,caloff,loss,lowlo,1,cs,100000000\n</span>
+<span class="km-code-line rx">$start,s21,loss\n</span>
+<span class="km-code-line rx">100000000,-65.9755\n</span>
+<span class="km-code-line rx">100000000,-65.8623\n</span>
+<span class="km-code-line rx">100000000,-64.4023\n</span></code></pre>
+</section>
 <section class="km-section" id="kc901-sec-3-3-3-zh" aria-labelledby="kc901-sec-3-3-3-heading-zh"><h4 id="kc901-sec-3-3-3-heading-zh" data-km-source="2037">3.3.3 获取S22测量参数（第四代KC901X）</h4>
+<p>本节以支持直接 run 的第四代固件为例。换模式、提前停止及旧固件兼容流程见 <a href="#kc901-sec-3-3-zh">3.3</a>。</p>
+<pre class="km-code"><code><span class="km-code-line tx">$s22,run,usercaloff,ri,3,ss,26000000,27000000\n</span></code></pre>
 <p data-km-source="2038">与此功能还有关联的参数还有：</p>
 <p data-km-source="2039">3.2.5 设置输出衰减，3.2.9 电缆补偿</p>
 <div class="km-table-wrap" tabindex="0" role="region" aria-label="3.3.3 获取S22测量参数（第四代KC901X） 参数表"><table>
@@ -9157,6 +9256,7 @@
 <td rowspan="3">
 <p data-km-source="2050">s22cal</p>
 <p data-km-source="2051">full2portcal</p>
+<p>usercaloff</p>
 <p data-km-source="2052">syscal</p>
 <p data-km-source="2053">calOff</p>
 
@@ -9193,26 +9293,26 @@
 </table></div>
 <p data-km-source="2066">说明：</p>
 <p data-km-source="2067">1、选项：</p>
-<p data-km-source="2068">init-&gt;初始化S22功能（在使用S22功能前必须使用此命令）</p>
-<p data-km-source="2069">run-&gt;运行S22进行扫频采集</p>
-<p data-km-source="2070">stop-&gt;停止并关闭S22功能(在使用其它工作模式前必须使用此命令)</p>
+<p data-km-source="2068">init 可选，提前准备本模式。</p>
+<p data-km-source="2069">run 按需准备并从首点开始本轮测量。</p>
+<p data-km-source="2070">stop 在采样边界停止本轮，之后可直接 run。</p>
 <p data-km-source="2071">2、参数1：</p>
 <p data-km-source="2072">s22cal-&gt;打开s22校准</p>
 <p data-km-source="2073">full2portcal-&gt;打开全双端口校准</p>
-<p data-km-source="2074">syscal-&gt;打开系统校准</p>
-<p data-km-source="2075">caloff-&gt;关闭系统校准</p>
+<p data-km-source="2074">usercaloff 关闭用户校准，按 <a href="#kc901-sec-3-2-60-zh">3.2.60</a> 的开关选择基础数据。</p>
+<p data-km-source="2075">syscal、caloff 是 usercaloff 的兼容拼写。</p>
 <p data-km-source="2076">3、参数2：</p>
 <p data-km-source="2077">ri-&gt;以实部和虚部返回数据</p>
 <p data-km-source="2078">ma-&gt;以反射系数和角度返回数据</p>
 <p data-km-source="2079">vswr-&gt;以电压驻波比返回数据</p>
 <p data-km-source="2080">z-&gt;以阻抗返回数据</p>
 <p data-km-source="2081">loss-&gt;以回波损耗（对数值）返回数据</p>
-<p data-km-source="2082">4、参数3用于设置扫描点数，第四代KC901最大支持10000点。如果需要扫描超过10000点，可以多次使用S22命令进行分段扫描。</p>
+<p data-km-source="2082">4、参数3用于设置扫描点数，第四代KC901最大支持10001点。如果需要扫描超过10001点，可以多次使用S22命令进行分段扫描。</p>
 <p data-km-source="2083">可以只测量1点，此时测量连续进行，仪器持续向上位机发送一个频率的测量结果。</p>
 <p data-km-source="2084">5、参数4：</p>
 <p data-km-source="2085">cs-&gt;以cent和span的方式确定扫频范围</p>
 <p data-km-source="2086">ss-&gt;以start和stop的方式确定扫频范围</p>
-<p data-km-source="2087">如果参数3设置为仅扫描1个频率点，则参数4选择cs和ss都可以，且仅需要输入参数5就可以了（cent \ start均可），参数6会被KC901解析为新的命令。</p>
+<p data-km-source="2087">单频连续采样可写为 <code>1,ss,频率</code> 或 <code>1,cs,频率</code>，频率单位为 Hz。</p>
 <p data-km-source="2088">6、参数5和6用于设置中心频率及扫宽（cs）或者起始及终止频率（ss），以Hz为单位。根据参数4的设置，只需要用其中一种方式输入数据。</p>
 <p data-km-source="2089">根据设备的不同，频率可操作范围有所不同，但与仪器就地操作时可以使用的频率范围相同，举例如下：</p>
 <div class="km-table-wrap" tabindex="0" role="region" aria-label="3.3.3 获取S22测量参数（第四代KC901X） 参数表"><table>
@@ -9310,22 +9410,16 @@
 <span class="km-code-line rx" data-km-source="2143">125000000,14.1164\n</span>
 <span class="km-code-line rx" data-km-source="2144">$end\n</span></code></pre>
 <p data-km-source="2145">当扫描点数等于1时：</p>
-<p data-km-source="2146">S22属于循环采样，每次采样结果都为一个包，如下所示：</p>
-<pre class="km-code"><code><span class="km-code-line tx" data-km-source="2147">$s22,run,caloff,loss,1,cs,100000000\n</span></code></pre>
-
-<pre class="km-code"><code><span class="km-code-line rx" data-km-source="2148">$start,s22,loss\n</span>
-<span class="km-code-line rx" data-km-source="2149">100000000,15.1188\n</span>
-<span class="km-code-line rx" data-km-source="2150">$end\n</span>
-<span class="km-code-line rx" data-km-source="2151">$start,s22,loss\n</span>
-<span class="km-code-line rx" data-km-source="2152">100000000,15.1184\n</span>
-<span class="km-code-line rx" data-km-source="2153">$end\n</span>
-<span class="km-code-line rx" data-km-source="2154">$start,s22,loss\n</span>
-<span class="km-code-line rx" data-km-source="2155">100000000,15.1167\n</span>
-<span class="km-code-line rx" data-km-source="2156">$end\n</span>
-<span class="km-code-line rx" data-km-source="2157">$start,s22,loss\n</span>
-<span class="km-code-line rx" data-km-source="2158">100000000,15.1137\n</span>
-<span class="km-code-line rx" data-km-source="2159">$end\n</span></code></pre></section>
+<p data-km-source="2146">同一频率持续输出，下面截取前三个读数。控制流和停止方法见 <a href="#kc901-sec-3-3-zh">3.3</a>。</p>
+<pre class="km-code"><code><span class="km-code-line tx">$s22,run,caloff,loss,1,cs,100000000\n</span>
+<span class="km-code-line rx">$start,s22,loss\n</span>
+<span class="km-code-line rx">100000000,15.1188\n</span>
+<span class="km-code-line rx">100000000,15.1184\n</span>
+<span class="km-code-line rx">100000000,15.1167\n</span></code></pre>
+</section>
 <section class="km-section" id="kc901-sec-3-3-4-zh" aria-labelledby="kc901-sec-3-3-4-heading-zh"><h4 id="kc901-sec-3-3-4-heading-zh" data-km-source="2160">3.3.4 获取S12测量参数（第四代KC901X）</h4>
+<p>本节以支持直接 run 的第四代固件为例。换模式、提前停止及旧固件兼容流程见 <a href="#kc901-sec-3-3-zh">3.3</a>。</p>
+<pre class="km-code"><code><span class="km-code-line tx">$s12,run,usercaloff,ri,HighLo,3,ss,26000000,27000000\n</span></code></pre>
 <p data-km-source="2161">注意：与此功能还有关联的参数还有：3.2.5 设置输出衰减</p>
 <div class="km-table-wrap" tabindex="0" role="region" aria-label="3.3.4 获取S12测量参数（第四代KC901X） 参数表"><table>
 <caption>3.3.4 获取S12测量参数（第四代KC901X） — 参数表</caption>
@@ -9352,6 +9446,7 @@
 <p data-km-source="2174">resisocal</p>
 <p data-km-source="2175">enrescal</p>
 <p data-km-source="2176">full2portcal</p>
+<p>usercaloff</p>
 <p data-km-source="2177">syscal</p>
 <p data-km-source="2178">caloff</p>
 
@@ -9396,16 +9491,16 @@
 </table></div>
 <p data-km-source="2196">说明：</p>
 <p data-km-source="2197">1、选项：</p>
-<p data-km-source="2198">init-&gt;初始化S12功能（在使用S12前必须使用此命令）</p>
-<p data-km-source="2199">run-&gt; 运行S12功能进行扫频采集</p>
-<p data-km-source="2200">stop-&gt;停止并关闭S12功能(在使用其他工作模式前必须使用此命令)</p>
+<p data-km-source="2198">init 可选，提前准备本模式。</p>
+<p data-km-source="2199">run 按需准备并从首点开始本轮测量。</p>
+<p data-km-source="2200">stop 在采样边界停止本轮，之后可直接 run。</p>
 <p data-km-source="2201">2、参数1：</p>
 <p data-km-source="2202">rescal-&gt;打开响应校准</p>
 <p data-km-source="2203">resisocal-&gt;打开响应加隔离校准</p>
 <p data-km-source="2204">enrescal-&gt;打开增强响应校准</p>
 <p data-km-source="2205">full2portcal-&gt;打开全双端口校准</p>
-<p data-km-source="2206">syscal-&gt;打开系统校准</p>
-<p data-km-source="2207">caloff-&gt;关闭系统校准</p>
+<p data-km-source="2206">usercaloff 关闭用户校准，按 <a href="#kc901-sec-3-2-60-zh">3.2.60</a> 的开关选择基础数据。</p>
+<p data-km-source="2207">syscal、caloff 是 usercaloff 的兼容拼写。</p>
 <p data-km-source="2208">3、参数2：</p>
 <p data-km-source="2209">ri-&gt;以实部和虚部返回数据</p>
 <p data-km-source="2210">ma-&gt;以插损和相位返回数据</p>
@@ -9416,11 +9511,11 @@
 <p data-km-source="2215">4、参数3：</p>
 <p data-km-source="2216">lowlo-&gt;以低本振方式扫描</p>
 <p data-km-source="2217">highlo-&gt;以高本振方式扫描</p>
-<p data-km-source="2218">5、参数4用于设置扫描点数，第四代KC901最大支持10000点，第三代最大支持1001点。需要扫描更多频点时，可以分成多个指令进行分段扫描。可以设置为1点，此时仪器将连续工作。</p>
+<p data-km-source="2218">5、参数4用于设置扫描点数，第四代KC901最大支持10001点，第三代最大支持1001点。需要扫描更多频点时，可以分成多个指令进行分段扫描。可以设置为1点，此时仪器将连续工作。</p>
 <p data-km-source="2219">6、参数5：</p>
 <p data-km-source="2220">cs-&gt;以cent和span的方式确定扫频范围</p>
 <p data-km-source="2221">ss-&gt;以start和stop的方式确定扫频范围</p>
-<p data-km-source="2222">如果参数4设置为仅扫描1个频率点，则参数5选择cs和ss都可以，且仅需要输入参数6就可以了（cent \ start均可），参数7会被KC901解析为新的命令。</p>
+<p data-km-source="2222">单频连续采样可写为 <code>1,ss,频率</code> 或 <code>1,cs,频率</code>，频率单位为 Hz。</p>
 <p data-km-source="2223">7、参数6和7用于传输具体频率，以Hz为单位。根据参数5的设置，只需要采用其中一种格式。</p>
 <p data-km-source="2224">根据设备的不同，频率可操作范围有所不同，举例如下：</p>
 <div class="km-table-wrap" tabindex="0" role="region" aria-label="3.3.4 获取S12测量参数（第四代KC901X） 参数表"><table>
@@ -9519,29 +9614,22 @@
 <span class="km-code-line rx" data-km-source="2282">125000000,110.3190,-109.2061,15.6306\n</span>
 <span class="km-code-line rx" data-km-source="2283">$end</span></code></pre>
 
-<pre class="km-code"><code><span class="km-code-line tx" data-km-source="2284">$s12,run,caloff,loss ,lowlo,3,cs,100000000,50000000\n</span>
+<pre class="km-code"><code><span class="km-code-line tx" data-km-source="2284">$s12,run,caloff,loss,lowlo,3,cs,100000000,50000000\n</span>
 <span class="km-code-line rx" data-km-source="2285">$start,s12,loss\n</span>
 <span class="km-code-line rx" data-km-source="2286">75000000,-66.7922\n                 ;依次为频率，回拨损耗</span>
 <span class="km-code-line rx" data-km-source="2287">125000000,-71.9411\n</span>
 <span class="km-code-line rx" data-km-source="2288">$end</span></code></pre>
 <p data-km-source="2289">当扫描点数等于1时：</p>
-<p data-km-source="2290">S12属于循环采样，每次采样结果都为一个包，如下所示：</p>
-<pre class="km-code"><code><span class="km-code-line tx" data-km-source="2291">$s12,run,caloff,loss,lowlo,1,cs,100000000\n</span></code></pre>
-
-<pre class="km-code"><code><span class="km-code-line rx" data-km-source="2292">$start,s12,loss\n</span>
-<span class="km-code-line rx" data-km-source="2293">100000000,-62.0834\n</span>
-<span class="km-code-line rx" data-km-source="2294">$end\n</span>
-<span class="km-code-line rx" data-km-source="2295">$start,s12,loss\n</span>
-<span class="km-code-line rx" data-km-source="2296">100000000,-57.5564\n</span>
-<span class="km-code-line rx" data-km-source="2297">$end\n</span>
-<span class="km-code-line rx" data-km-source="2298">$start,s12,loss\n</span>
-<span class="km-code-line rx" data-km-source="2299">100000000,-56.5024\n</span>
-<span class="km-code-line rx" data-km-source="2300">$end\n</span>
-<span class="km-code-line rx" data-km-source="2301">$start,s12,loss\n</span>
-<span class="km-code-line rx" data-km-source="2302">100000000,-56.5070\n</span>
-<span class="km-code-line rx" data-km-source="2303">$end\n</span></code></pre>
+<p data-km-source="2290">同一频率持续输出，下面截取前三个读数。控制流和停止方法见 <a href="#kc901-sec-3-3-zh">3.3</a>。</p>
+<pre class="km-code"><code><span class="km-code-line tx">$s12,run,caloff,loss,lowlo,1,cs,100000000\n</span>
+<span class="km-code-line rx">$start,s12,loss\n</span>
+<span class="km-code-line rx">100000000,-62.0834\n</span>
+<span class="km-code-line rx">100000000,-57.5564\n</span>
+<span class="km-code-line rx">100000000,-56.5024\n</span></code></pre>
 </section>
 <section class="km-section" id="kc901-sec-3-3-5-zh" aria-labelledby="kc901-sec-3-3-5-heading-zh"><h4 id="kc901-sec-3-3-5-heading-zh" data-km-source="2304">3.3.5 获取频谱测量参数（第四代KC901X）</h4>
+<p>本节以支持直接 run 的第四代固件为例。换模式、提前停止及旧固件兼容流程见 <a href="#kc901-sec-3-3-zh">3.3</a>。</p>
+<pre class="km-code"><code><span class="km-code-line tx">$spec,run,calon,HighLo,3,ss,26000000,27000000,port1\n</span></code></pre>
 <p data-km-source="2305">注意：与此功能还有关联的参数还有：设置频谱模式的参考电平 3.2.18。</p>
 <div class="km-table-wrap" tabindex="0" role="region" aria-label="3.3.5 获取频谱测量参数（第四代KC901X） 参数表"><table>
 <caption>3.3.5 获取频谱测量参数（第四代KC901X） — 参数表</caption>
@@ -9602,20 +9690,20 @@
 </table></div>
 <p data-km-source="2330">说明：</p>
 <p data-km-source="2331">1、选项：</p>
-<p data-km-source="2332">init-&gt;初始化SPEC功能（在使用SPEC前必须使用此命令）</p>
-<p data-km-source="2333">run-&gt;运行SPEC进行扫频采集</p>
-<p data-km-source="2334">stop-&gt;停止并关闭SPEC功能(在使用其他模式前必须使用此命令)</p>
+<p data-km-source="2332">init 可选，提前准备本模式。</p>
+<p data-km-source="2333">run 按需准备并从首点开始本轮测量。</p>
+<p data-km-source="2334">stop 在采样边界停止本轮，之后可直接 run。</p>
 <p data-km-source="2335">2、参数1：</p>
 <p data-km-source="2336">calon-&gt;打开系统校准</p>
 <p data-km-source="2337">caloff-&gt;关闭系统校准</p>
 <p data-km-source="2338">3、参数2：</p>
 <p data-km-source="2339">lowlo-&gt;以低本振方式扫描</p>
 <p data-km-source="2340">highlo-&gt;以高本振方式扫描</p>
-<p data-km-source="2341">参数3用于设置扫描点数，第四代KC901最大支持10000点。需要超过该点数时，可以多次使用本指令。如果只需扫描1个频率，可以设置为1。与场强功能的区别是本模式可以指定参考电平，而场强功能不能指定参考电平。需要精确测量相对值时，建议指定参考电平。</p>
+<p data-km-source="2341">参数3用于设置扫描点数，第四代KC901最大支持10001点。需要超过该点数时，可以多次使用本指令。如果只需扫描1个频率，可以设置为1。与场强功能的区别是本模式可以指定参考电平，而场强功能不能指定参考电平。需要精确测量相对值时，建议指定参考电平。</p>
 <p data-km-source="2342">5、参数4：</p>
 <p data-km-source="2343">cs-&gt;以Cent和Span的方式确定扫频范围</p>
 <p data-km-source="2344">ss-&gt;以Start和Stop的方式确定扫频范围</p>
-<p data-km-source="2345">如果参数3设置为仅扫描1个频率点，则参数4应当设置为CS。</p>
+<p data-km-source="2345">多点与单频连续采样均支持 cs 和 ss。</p>
 <p data-km-source="2346">参数5和6设置中心频率及扫宽，以Hz为单位</p>
 <p data-km-source="2347">根据设备的不同，频率可操作范围有所不同，举例如下：</p>
 <div class="km-table-wrap" tabindex="0" role="region" aria-label="3.3.5 获取频谱测量参数（第四代KC901X） 参数表"><table>
@@ -9677,7 +9765,7 @@
 </table></div>
 
 <p data-km-source="2376">终止频率应当大于起始频率。</p>
-<p data-km-source="2377">如果参数3设置为仅扫描1个频率点，则参数4选择cs和ss都可以，且仅需要输入参数5就可以了（cent \ start均可），参数6会被KC901解析为新的命令。</p>
+<p data-km-source="2377">单频连续采样可写为 <code>1,ss,频率</code> 或 <code>1,cs,频率</code>，频率单位为 Hz。简写沿用当前输入端口。需要指定端口时，在中心频率后加跨度 0，再填 port1 或 port2，例如 <code>1,cs,100000000,0,port1</code>。</p>
 <p data-km-source="2378">7、参数7:</p>
 <p data-km-source="2379">Port1-&gt;选择输入端口为端口1（PORT1）</p>
 <p data-km-source="2380">Port2-&gt;选择输入端口为端口2（PORT2）</p>
@@ -9691,21 +9779,13 @@
 <span class="km-code-line rx" data-km-source="2387">125000000,-113.269\n</span>
 <span class="km-code-line rx" data-km-source="2388">$end\n</span></code></pre>
 <p data-km-source="2389">当扫描点数等于1时：</p>
-<p data-km-source="2390">SPEC属于循环采样，每次采样结果都为一个包，如下所示：</p>
-<pre class="km-code"><code><span class="km-code-line tx" data-km-source="2391">$spec,run,caloff,lowlo,1,cs,100000000,port1\n</span></code></pre>
-
-<pre class="km-code"><code><span class="km-code-line rx" data-km-source="2392">$start,spec\n</span>
-<span class="km-code-line rx" data-km-source="2393">100000000,-95.400\n</span>
-<span class="km-code-line rx" data-km-source="2394">$end\n</span>
-<span class="km-code-line rx" data-km-source="2395">$start,spec\n</span>
-<span class="km-code-line rx" data-km-source="2396">100000000,-96.240\n</span>
-<span class="km-code-line rx" data-km-source="2397">$end\n</span>
-<span class="km-code-line rx" data-km-source="2398">$start,spec\n</span>
-<span class="km-code-line rx" data-km-source="2399">100000000,-98.451\n</span>
-<span class="km-code-line rx" data-km-source="2400">$end\n</span>
-<span class="km-code-line rx" data-km-source="2401">$start,spec\n</span>
-<span class="km-code-line rx" data-km-source="2402">100000000,-89.539\n</span>
-<span class="km-code-line rx" data-km-source="2403">$end\n</span></code></pre></section>
+<p data-km-source="2390">同一频率持续输出，下面截取前三个读数。控制流和停止方法见 <a href="#kc901-sec-3-3-zh">3.3</a>。</p>
+<pre class="km-code"><code><span class="km-code-line tx">$spec,run,caloff,lowlo,1,cs,100000000,0,port1\n</span>
+<span class="km-code-line rx">$start,spec\n</span>
+<span class="km-code-line rx">100000000,-95.400\n</span>
+<span class="km-code-line rx">100000000,-96.240\n</span>
+<span class="km-code-line rx">100000000,-98.451\n</span></code></pre>
+</section>
 <section class="km-section" id="kc901-sec-3-3-6-zh" aria-labelledby="kc901-sec-3-3-6-heading-zh"><h4 id="kc901-sec-3-3-6-heading-zh" data-km-source="2404">3.3.6 获取场强测量参数（第四代KC901X）</h4>
 <p data-km-source="2405">注意：与此功能相关的参数还有：3.2.5 设置输出衰减。</p>
 <div class="km-table-wrap" tabindex="0" role="region" aria-label="3.3.6 获取场强测量参数（第四代KC901X） 参数表"><table>
@@ -10065,6 +10145,9 @@
 <p data-km-source="2626">（4）在信号源输出时，如果下达其它没有明确要求终止信号源输出的命令，信号源继续输出。</p>
 </section>
 <section class="km-section" id="kc901-sec-3-3-9-zh" aria-labelledby="kc901-sec-3-3-9-heading-zh"><h4 id="kc901-sec-3-3-9-heading-zh" data-km-source="2627">3.3.9 列表S11测量参数（第四代KC901X）</h4>
+<p>本节以支持直接 run 的第四代固件为例。换模式、提前停止及旧固件兼容流程见 <a href="#kc901-sec-3-3-zh">3.3</a>。</p>
+<p>先上传频率列表并收到成功回包（<a href="#kc901-sec-3-2-43-zh">3.2.43</a>），再发送下面的命令。</p>
+<pre class="km-code"><code><span class="km-code-line tx">$sweep_list_s11,run,usercaloff,ri\n</span></code></pre>
 <p data-km-source="2628">与此功能还有关联的参数还有：</p>
 <p data-km-source="2629">3.2.5 设置输出衰减，3.2.9 电缆补偿</p>
 <div class="km-table-wrap" tabindex="0" role="region" aria-label="3.3.9 列表S11测量参数（第四代KC901X） 参数表"><table>
@@ -10085,6 +10168,7 @@
 <td rowspan="3">
 <p data-km-source="2636">s11cal</p>
 <p data-km-source="2637">full2portcal</p>
+<p>usercaloff</p>
 <p data-km-source="2638">syscal</p>
 <p data-km-source="2639">calOff</p>
 
@@ -10104,14 +10188,14 @@
 </table></div>
 <p data-km-source="2647">说明：</p>
 <p data-km-source="2648">选项：</p>
-<p data-km-source="2649">init-&gt;初始化S11功能（在使用S11功能前必须使用此命令）</p>
-<p data-km-source="2650">run-&gt;运行S11进行扫频采集</p>
-<p data-km-source="2651">stop-&gt;停止并关闭S11功能(在使用其它工作模式前必须使用此命令)</p>
+<p data-km-source="2649">init 可选，提前准备本模式。</p>
+<p data-km-source="2650">run 按需准备并从首点开始本轮测量。</p>
+<p data-km-source="2651">stop 在采样边界停止本轮，之后可直接 run。</p>
 <p data-km-source="2652">参数1：</p>
 <p data-km-source="2653">s11cal-&gt;打开s11校准</p>
 <p data-km-source="2654">full2portcal-&gt;打开全双端口校准</p>
-<p data-km-source="2655">syscal-&gt;打开系统校准</p>
-<p data-km-source="2656">caloff-&gt;关闭系统校准</p>
+<p data-km-source="2655">usercaloff 关闭用户校准，按 <a href="#kc901-sec-3-2-60-zh">3.2.60</a> 的开关选择基础数据。</p>
+<p data-km-source="2656">syscal、caloff 是 usercaloff 的兼容拼写。</p>
 <p data-km-source="2657">参数2：</p>
 <p data-km-source="2658">ri-&gt;以实部和虚部返回数据</p>
 <p data-km-source="2659">ma-&gt;以反射系数和角度返回数据</p>
@@ -10157,6 +10241,9 @@
 
 </section>
 <section class="km-section" id="kc901-sec-3-3-10-zh" aria-labelledby="kc901-sec-3-3-10-heading-zh"><h4 id="kc901-sec-3-3-10-heading-zh" data-km-source="2694">3.3.10 列表S21测量参数（第四代KC901X）</h4>
+<p>本节以支持直接 run 的第四代固件为例。换模式、提前停止及旧固件兼容流程见 <a href="#kc901-sec-3-3-zh">3.3</a>。</p>
+<p>先上传频率列表并收到成功回包（<a href="#kc901-sec-3-2-43-zh">3.2.43</a>），再发送下面的命令。</p>
+<pre class="km-code"><code><span class="km-code-line tx">$sweep_list_s21,run,usercaloff,ri,HighLo\n</span></code></pre>
 <p data-km-source="2695">注意：与此功能还有关联的参数还有：3.2.5 设置输出衰减</p>
 <div class="km-table-wrap" tabindex="0" role="region" aria-label="3.3.10 列表S21测量参数（第四代KC901X） 参数表"><table>
 <caption>3.3.10 列表S21测量参数（第四代KC901X） — 参数表</caption>
@@ -10179,6 +10266,7 @@
 <p data-km-source="2704">resisocal</p>
 <p data-km-source="2705">enrescal</p>
 <p data-km-source="2706">full2portcal</p>
+<p>usercaloff</p>
 <p data-km-source="2707">syscal</p>
 <p data-km-source="2708">caloff</p>
 
@@ -10204,16 +10292,16 @@
 </table></div>
 <p data-km-source="2719">说明：</p>
 <p data-km-source="2720">1、选项：</p>
-<p data-km-source="2721">init-&gt;初始化S21功能（在使用S21前必须使用此命令）</p>
-<p data-km-source="2722">run-&gt; 运行S21功能进行扫频采集</p>
-<p data-km-source="2723">stop-&gt;停止并关闭S21功能(在使用其他工作模式前必须使用此命令)</p>
+<p data-km-source="2721">init 可选，提前准备本模式。</p>
+<p data-km-source="2722">run 按需准备并从首点开始本轮测量。</p>
+<p data-km-source="2723">stop 在采样边界停止本轮，之后可直接 run。</p>
 <p data-km-source="2724">2、参数1：</p>
 <p data-km-source="2725">rescal-&gt;打开响应校准</p>
 <p data-km-source="2726">resisocal-&gt;打开响应加隔离校准</p>
 <p data-km-source="2727">enrescal-&gt;打开增强响应校准</p>
 <p data-km-source="2728">full2portcal-&gt;打开全双端口校准</p>
-<p data-km-source="2729">syscal-&gt;打开系统校准</p>
-<p data-km-source="2730">caloff-&gt;关闭系统校准</p>
+<p data-km-source="2729">usercaloff 关闭用户校准，按 <a href="#kc901-sec-3-2-60-zh">3.2.60</a> 的开关选择基础数据。</p>
+<p data-km-source="2730">syscal、caloff 是 usercaloff 的兼容拼写。</p>
 <p data-km-source="2731">3、参数2：</p>
 <p data-km-source="2732">ri-&gt;以实部和虚部返回数据</p>
 <p data-km-source="2733">ma-&gt;以插损和相位返回数据</p>
@@ -10268,6 +10356,9 @@
 <span class="km-code-line rx" data-km-source="2777">$end</span></code></pre>
 </section>
 <section class="km-section" id="kc901-sec-3-3-11-zh" aria-labelledby="kc901-sec-3-3-11-heading-zh"><h4 id="kc901-sec-3-3-11-heading-zh" data-km-source="2778">3.3.11 列表S22测量参数（第四代KC901X）</h4>
+<p>本节以支持直接 run 的第四代固件为例。换模式、提前停止及旧固件兼容流程见 <a href="#kc901-sec-3-3-zh">3.3</a>。</p>
+<p>先上传频率列表并收到成功回包（<a href="#kc901-sec-3-2-43-zh">3.2.43</a>），再发送下面的命令。</p>
+<pre class="km-code"><code><span class="km-code-line tx">$sweep_list_s22,run,usercaloff,ri\n</span></code></pre>
 <p data-km-source="2779">与此功能还有关联的参数还有：</p>
 <p data-km-source="2780">3.2.5 设置输出衰减，3.2.9 电缆补偿</p>
 <div class="km-table-wrap" tabindex="0" role="region" aria-label="3.3.11 列表S22测量参数（第四代KC901X） 参数表"><table>
@@ -10288,6 +10379,7 @@
 <td rowspan="3">
 <p data-km-source="2787">s22cal</p>
 <p data-km-source="2788">full2portcal</p>
+<p>usercaloff</p>
 <p data-km-source="2789">syscal</p>
 <p data-km-source="2790">calOff</p>
 
@@ -10307,14 +10399,14 @@
 </table></div>
 <p data-km-source="2798">说明：</p>
 <p data-km-source="2799">1、选项：</p>
-<p data-km-source="2800">init-&gt;初始化S22功能（在使用S22功能前必须使用此命令）</p>
-<p data-km-source="2801">run-&gt;运行S22进行扫频采集</p>
-<p data-km-source="2802">stop-&gt;停止并关闭S22功能(在使用其它工作模式前必须使用此命令)</p>
+<p data-km-source="2800">init 可选，提前准备本模式。</p>
+<p data-km-source="2801">run 按需准备并从首点开始本轮测量。</p>
+<p data-km-source="2802">stop 在采样边界停止本轮，之后可直接 run。</p>
 <p data-km-source="2803">2、参数1：</p>
 <p data-km-source="2804">s22cal-&gt;打开s22校准</p>
 <p data-km-source="2805">full2portcal-&gt;打开全双端口校准</p>
-<p data-km-source="2806">syscal-&gt;打开系统校准</p>
-<p data-km-source="2807">caloff-&gt;关闭系统校准</p>
+<p data-km-source="2806">usercaloff 关闭用户校准，按 <a href="#kc901-sec-3-2-60-zh">3.2.60</a> 的开关选择基础数据。</p>
+<p data-km-source="2807">syscal、caloff 是 usercaloff 的兼容拼写。</p>
 <p data-km-source="2808">3、参数2：</p>
 <p data-km-source="2809">ri-&gt;以实部和虚部返回数据</p>
 <p data-km-source="2810">ma-&gt;以反射系数和角度返回数据</p>
@@ -10357,6 +10449,9 @@
 <span class="km-code-line rx" data-km-source="2843">40000000,10.6300\n</span>
 <span class="km-code-line rx" data-km-source="2844">$end\n</span></code></pre></section>
 <section class="km-section" id="kc901-sec-3-3-12-zh" aria-labelledby="kc901-sec-3-3-12-heading-zh"><h4 id="kc901-sec-3-3-12-heading-zh" data-km-source="2845">3.3.12 列表S12测量参数（第四代KC901X）</h4>
+<p>本节以支持直接 run 的第四代固件为例。换模式、提前停止及旧固件兼容流程见 <a href="#kc901-sec-3-3-zh">3.3</a>。</p>
+<p>先上传频率列表并收到成功回包（<a href="#kc901-sec-3-2-43-zh">3.2.43</a>），再发送下面的命令。</p>
+<pre class="km-code"><code><span class="km-code-line tx">$sweep_list_s12,run,usercaloff,ri,HighLo\n</span></code></pre>
 <p data-km-source="2846">注意：与此功能还有关联的参数还有：3.2.5 设置输出衰减</p>
 <div class="km-table-wrap" tabindex="0" role="region" aria-label="3.3.12 列表S12测量参数（第四代KC901X） 参数表"><table>
 <caption>3.3.12 列表S12测量参数（第四代KC901X） — 参数表</caption>
@@ -10379,6 +10474,7 @@
 <p data-km-source="2855">resisocal</p>
 <p data-km-source="2856">enrescal</p>
 <p data-km-source="2857">full2portcal</p>
+<p>usercaloff</p>
 <p data-km-source="2858">syscal</p>
 <p data-km-source="2859">caloff</p>
 
@@ -10404,16 +10500,16 @@
 </table></div>
 <p data-km-source="2870">说明：</p>
 <p data-km-source="2871">1、选项：</p>
-<p data-km-source="2872">init-&gt;初始化S12功能（在使用S12前必须使用此命令）</p>
-<p data-km-source="2873">run-&gt; 运行S12功能进行扫频采集</p>
-<p data-km-source="2874">stop-&gt;停止并关闭S12功能(在使用其他工作模式前必须使用此命令)</p>
+<p data-km-source="2872">init 可选，提前准备本模式。</p>
+<p data-km-source="2873">run 按需准备并从首点开始本轮测量。</p>
+<p data-km-source="2874">stop 在采样边界停止本轮，之后可直接 run。</p>
 <p data-km-source="2875">2、参数1：</p>
 <p data-km-source="2876">rescal-&gt;打开响应校准</p>
 <p data-km-source="2877">resisocal-&gt;打开响应加隔离校准</p>
 <p data-km-source="2878">enrescal-&gt;打开增强响应校准</p>
 <p data-km-source="2879">full2portcal-&gt;打开全双端口校准</p>
-<p data-km-source="2880">syscal-&gt;打开系统校准</p>
-<p data-km-source="2881">caloff-&gt;关闭系统校准</p>
+<p data-km-source="2880">usercaloff 关闭用户校准，按 <a href="#kc901-sec-3-2-60-zh">3.2.60</a> 的开关选择基础数据。</p>
+<p data-km-source="2881">syscal、caloff 是 usercaloff 的兼容拼写。</p>
 <p data-km-source="2882">3、参数2：</p>
 <p data-km-source="2883">ri-&gt;以实部和虚部返回数据</p>
 <p data-km-source="2884">ma-&gt;以插损和相位返回数据</p>
@@ -10468,6 +10564,9 @@
 <span class="km-code-line rx" data-km-source="2926">40000000,-61.1893\n</span>
 <span class="km-code-line rx" data-km-source="2927">$end</span></code></pre></section>
 <section class="km-section" id="kc901-sec-3-3-13-zh" aria-labelledby="kc901-sec-3-3-13-heading-zh"><h4 id="kc901-sec-3-3-13-heading-zh" data-km-source="2928">3.3.13 列表SPEC测量参数（第四代KC901X）</h4>
+<p>本节以支持直接 run 的第四代固件为例。换模式、提前停止及旧固件兼容流程见 <a href="#kc901-sec-3-3-zh">3.3</a>。</p>
+<p>先上传频率列表并收到成功回包（<a href="#kc901-sec-3-2-43-zh">3.2.43</a>），再发送下面的命令。</p>
+<pre class="km-code"><code><span class="km-code-line tx">$sweep_list_spec,run,calon,HighLo,port1\n</span></code></pre>
 <p data-km-source="2929">注意：与此功能还有关联的参数还有：设置频谱模式的参考电平 3.2.18。</p>
 <div class="km-table-wrap" tabindex="0" role="region" aria-label="3.3.13 列表SPEC测量参数（第四代KC901X） 参数表"><table>
 <caption>3.3.13 列表SPEC测量参数（第四代KC901X） — 参数表</caption>
@@ -10507,9 +10606,9 @@
 </table></div>
 <p data-km-source="2945">说明：</p>
 <p data-km-source="2946">1、选项：</p>
-<p data-km-source="2947">init-&gt;初始化SPEC功能（在使用SPEC前必须使用此命令）</p>
-<p data-km-source="2948">run-&gt;运行SPEC进行扫频采集</p>
-<p data-km-source="2949">stop-&gt;停止并关闭SPEC功能(在使用其他模式前必须使用此命令)</p>
+<p data-km-source="2947">init 可选，提前准备本模式。</p>
+<p data-km-source="2948">run 按需准备并从首点开始本轮测量。</p>
+<p data-km-source="2949">stop 在采样边界停止本轮，之后可直接 run。</p>
 <p data-km-source="2950">2、参数1：</p>
 <p data-km-source="2951">calon-&gt;打开系统校准</p>
 <p data-km-source="2952">caloff-&gt;关闭系统校准</p>
@@ -11416,6 +11515,34 @@
 <p data-km-source="3522">（3）当输入选项为RUN时，KC901根据用户设置进行输出。</p>
 <p data-km-source="3523">（4）在信号源输出时，如果下达其它没有明确要求终止信号源输出的命令，信号源继续输出。</p>
 </section>
+<section class="km-section" id="kc901-sec-3-3-20-zh" aria-labelledby="kc901-sec-3-3-20-heading-zh"><h4 id="kc901-sec-3-3-20-heading-zh">3.3.20 单点测量（measure_once）</h4>
+<p>支持本指令的第四代固件可在取得远程控制权后直接测一个新点。同频重发会重新采样。收完上一帧的 <code>$end</code> 后可直接发下一条。</p>
+<p><code>$measure_once,&lt;Sxx&gt;,&lt;cal&gt;,&lt;format&gt;,&lt;LO&gt;,&lt;Hz&gt;</code><br><code>$measure_once,spec,&lt;cal&gt;,&lt;LO&gt;,&lt;Hz&gt;[,port1|port2]</code></p>
+<p>频率为仪器量程内的整数 Hz。S11、S22 必须显式填写 <code>HighLo</code>，这是与普通反射扫频的一个区别。S21、S12 和 SPEC 可用 <code>HighLo</code> 或 <code>LowLo</code>。SPEC 省略端口时使用 port1。</p>
+<p>S11、S22 的格式可选 ri、ma、vswr、z、loss，校准可选 usercaloff、对应的 s11cal 或 s22cal、full2portcal。S21、S12 的格式可选 ri、ma、vswr、series_z、parallel_z、loss，校准可选 usercaloff、rescal、resisocal、enrescal、full2portcal。usercal 表示该方向的普通用户校准。SPEC 使用 calon 或 caloff，直接返回电平。</p>
+<p>回包使用测量模式的帧头。以下读数仅示意格式。用户校准未生效时，S 参数帧头可追加 <code>,None Cal</code>，详见 <a href="#kc901-sec-3-2-60-zh">3.2.60</a>。</p>
+<pre class="km-code"><code><span class="km-code-line tx">$measure_once,s21,usercaloff,ri,HighLo,26000000\n</span>
+<span class="km-code-line rx">$start,s21,ri\n</span>
+<span class="km-code-line rx">26000000,9.9820e-01,-1.4300e-02\n</span>
+<span class="km-code-line rx">$end\n</span></code></pre>
+<pre class="km-code"><code><span class="km-code-line tx">$measure_once,spec,calon,HighLo,26000000,port2\n</span>
+<span class="km-code-line rx">$start,spec\n</span>
+<span class="km-code-line rx">26000000,-67.321\n</span>
+<span class="km-code-line rx">$end\n</span></code></pre>
+<p>参数无效或与当前功能冲突（例如功率扫描已开启）时，返回以下错误帧。</p>
+<pre class="km-code"><code><span class="km-code-line rx">$start,err_measure_once\n</span>
+<span class="km-code-line rx">$error:Invalid parameters or incompatible mode\n</span>
+<span class="km-code-line rx">$end\n</span></code></pre>
+</section>
+<section class="km-section" id="kc901-sec-3-3-21-zh" aria-labelledby="kc901-sec-3-3-21-heading-zh"><h4 id="kc901-sec-3-3-21-heading-zh">3.3.21 单点测量预热（measure_once_warmup）</h4>
+<p><code>$measure_once_warmup,&lt;mode&gt;,&lt;Hz&gt;[,&lt;cal&gt;]</code></p>
+<p>可在单点测量前提前准备射频通道并设频，以缩短正式取点的等待。mode 可选 s11、s21、s12、s22、spec，频率与校准选项见 <a href="#kc901-sec-3-3-20-zh">3.3.20</a>。省略校准时 S 参数使用 usercaloff，SPEC 使用 caloff。预热采用 HighLo，SPEC 使用 port1。</p>
+<pre class="km-code"><code><span class="km-code-line tx">$measure_once_warmup,s21,26000000,usercaloff\n</span>
+<span class="km-code-line rx">$start,measure_once_warmup\n</span>
+<span class="km-code-line rx">$warmup success\n</span>
+<span class="km-code-line rx">$end\n</span></code></pre>
+<p>成功回包表示指定模式已准备好。需要读数时再发送 measure_once；即使省略预热也能测量。若正式请求改变本振或端口，仪器按正式请求重新准备。失败时回包中间一行是 <code>$error:Warmup failed</code>。</p>
+</section>
 <section class="km-section" id="kc901-sec-3-4-zh" aria-labelledby="kc901-sec-3-4-heading-zh"><h3 id="kc901-sec-3-4-heading-zh" data-km-source="3524">3.4上行指令</h3>
 <p data-km-source="3525">系统主动返回的指令一般是用于警告及提示，每一个警告就是一个包。上位机编程时，通过包头即可判断错误类型，不需要匹配包内容。说明如下：</p></section>
 <section class="km-section" id="kc901-sec-3-4-1-zh" aria-labelledby="kc901-sec-3-4-1-heading-zh"><h4 id="kc901-sec-3-4-1-heading-zh" data-km-source="3526">3.4.1当指令发送错误时返回字符串</h4>
@@ -11433,7 +11560,9 @@
 <section class="km-section" id="kc901-sec-3-4-4-zh" aria-labelledby="kc901-sec-3-4-4-heading-zh"><h4 id="kc901-sec-3-4-4-heading-zh" data-km-source="3538">3.4.4在使用某个模式先必须先初始化该模式</h4>
 <pre class="km-code"><code><span class="km-code-line rx" data-km-source="3539">$start,err_uninit\n</span>
 <span class="km-code-line rx" data-km-source="3540">$error:Please initialize the mode first!\n</span>
-<span class="km-code-line rx" data-km-source="3541">$end\n</span></code></pre></section>
+<span class="km-code-line rx" data-km-source="3541">$end\n</span></code></pre>
+<p>旧固件或具有独立准备及退出流程的功能可能返回以上错误。支持直接 run 的第四代普通扫频及列表扫频切换见 <a href="#kc901-sec-3-3-zh">3.3</a>。</p>
+</section>
 <section class="km-section" id="kc901-sec-3-4-5-zh" aria-labelledby="kc901-sec-3-4-5-heading-zh"><h4 id="kc901-sec-3-4-5-heading-zh" data-km-source="3542">3.4.5发射机失锁（需主动读取，见3.2.23）</h4>
 <pre class="km-code"><code><span class="km-code-line rx" data-km-source="3543">$start,err_RfUnlock\n</span>
 <span class="km-code-line rx" data-km-source="3544">$error:RF PLL unLock!\n</span>
@@ -11474,7 +11603,9 @@
 
 <pre class="km-code"><code><span class="km-code-line rx" data-km-source="3572">$start,err_AfStop\n     ;使用其他扫描模式前需要先停止AFSource模式</span>
 <span class="km-code-line rx" data-km-source="3573">$error:Please stop AFSource mode first!\n</span>
-<span class="km-code-line rx" data-km-source="3574">$end\n</span></code></pre></section>
+<span class="km-code-line rx" data-km-source="3574">$end\n</span></code></pre>
+<p>旧固件或具有独立准备及退出流程的功能可能返回以上错误。支持直接 run 的第四代普通扫频及列表扫频切换见 <a href="#kc901-sec-3-3-zh">3.3</a>。</p>
+</section>
 <section class="km-section" id="kc901-sec-3-4-8-zh" aria-labelledby="kc901-sec-3-4-8-heading-zh"><h4 id="kc901-sec-3-4-8-heading-zh" data-km-source="3575">3.4.8电池电压低（需主动读取，见3.2.37）</h4>
 <pre class="km-code"><code><span class="km-code-line rx" data-km-source="3576">$start,err_BatVolLow\n</span>
 <span class="km-code-line rx" data-km-source="3577">$error:Low battery!\n</span>
@@ -11489,23 +11620,24 @@
 <span class="km-code-line rx" data-km-source="3586">$end\n</span></code></pre></section>
 <section class="km-section" id="kc901-sec-3-4-11-zh" aria-labelledby="kc901-sec-3-4-11-heading-zh"><h4 id="kc901-sec-3-4-11-heading-zh" data-km-source="3587">3.4.11收到的频率列表中有超出范围的频率（第四代KC901X）</h4>
 <pre class="km-code"><code><span class="km-code-line rx" data-km-source="3588">$start,err_freq\n</span>
-<span class="km-code-line rx" data-km-source="3589">$error: Frequency out of range!\n</span>
+<span class="km-code-line rx" data-km-source="3589">$error:Frequency out of range!\n</span>
 <span class="km-code-line rx" data-km-source="3590">$end\n</span></code></pre></section>
 <section class="km-section" id="kc901-sec-3-4-12-zh" aria-labelledby="kc901-sec-3-4-12-heading-zh"><h4 id="kc901-sec-3-4-12-heading-zh" data-km-source="3591">3.4.12频率列表内个数小于2（第四代KC901X）</h4>
 <pre class="km-code"><code><span class="km-code-line rx" data-km-source="3592">$start,err_freq\n</span>
-<span class="km-code-line rx" data-km-source="3593">$error: The number of frequencies cannot be less than 2!\n</span>
+<span class="km-code-line rx" data-km-source="3593">$error:The number of frequencies cannot be less than 2!\n</span>
 <span class="km-code-line rx" data-km-source="3594">$end\n</span></code></pre></section>
-<section class="km-section" id="kc901-sec-3-4-13-zh" aria-labelledby="kc901-sec-3-4-13-heading-zh"><h4 id="kc901-sec-3-4-13-heading-zh" data-km-source="3595">3.4.13 频率列表内个数超过10000（第四代KC901X）</h4>
-<p>已确认频率列表最多支持10000点。下面保留的原文响应示例仍写作10001；固件实际返回文字以及超限列表的处理方式尚待确认。不能据此推断列表上限是10001点。</p>
+<section class="km-section" id="kc901-sec-3-4-13-zh" aria-labelledby="kc901-sec-3-4-13-heading-zh"><h4 id="kc901-sec-3-4-13-heading-zh" data-km-source="3595">3.4.13 频率列表内个数超过10001（第四代KC901X）</h4>
+<p>当前固件最多接收前 10001 点。超长时可能先返回收表成功，再返回下列超限帧。请缩短列表并重新上传后再启动扫描。</p>
 <pre class="km-code"><code><span class="km-code-line rx" data-km-source="3596">$start,err_freq\n</span>
-<span class="km-code-line rx" data-km-source="3597">$error: Over 10001 points!\n</span>
+<span class="km-code-line rx" data-km-source="3597">$error:Over 10001 points!\n</span>
 <span class="km-code-line rx" data-km-source="3598">$end\n</span></code></pre>
 </section>
 <section class="km-section" id="kc901-sec-4-zh" aria-labelledby="kc901-sec-4-heading-zh"><h2 id="kc901-sec-4-heading-zh" data-km-source="3599">4、版本说明</h2>
 <p data-km-source="3600">本手册适用于版本在V1.5.6(KC901V/M) ，1.2.9(KC901C+/S+) ，1.2.1(KC901Q)，V1.5.6（KC901J/K/R/T）及以上的固件。低于该版本的固件，请参阅旧版手册。</p>
 <p data-km-source="3601">本手册未特别指明不同型号设备的功能区别。如果设备不具备某项功能，则相应的指令无效。例如KC901V不具备S22测试功能和全双端口校准功能，故关于这两种功能的任意组合都属于无效命令。</p>
+<p>3.2.60、3.3.20～3.3.21 及 3.3 中直接 run 的流程适用于实现这些功能的第四代固件。上位机同时支持旧固件时，可沿用显式 stop、init、run。</p>
 <p data-km-source="3602">[结束]</p></section>
-<footer class="km-footer">KC901 编程手册 · 0.7.1 · 中文</footer>
+<footer class="km-footer">KC901 编程手册 · 0.7.3 · 中文</footer>
 </div>
 </div>
 </div>

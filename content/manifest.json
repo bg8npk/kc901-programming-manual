@@ -1,5 +1,5 @@
 {
-  "version": "0.7.1",
+  "version": "0.7.3",
   "languages": {
     "en": [
       {
@@ -315,6 +315,10 @@
         "file": "content/en/3.2.59.html"
       },
       {
+        "id": "kc901-sec-3-2-60",
+        "file": "content/en/3.2.60.html"
+      },
+      {
         "id": "kc901-sec-3-3",
         "file": "content/en/3.3.html"
       },
@@ -393,6 +397,14 @@
       {
         "id": "kc901-sec-3-3-19",
         "file": "content/en/3.3.19.html"
+      },
+      {
+        "id": "kc901-sec-3-3-20",
+        "file": "content/en/3.3.20.html"
+      },
+      {
+        "id": "kc901-sec-3-3-21",
+        "file": "content/en/3.3.21.html"
       },
       {
         "id": "kc901-sec-3-4",
@@ -769,6 +781,10 @@
         "file": "content/zh/3.2.59.html"
       },
       {
+        "id": "kc901-sec-3-2-60-zh",
+        "file": "content/zh/3.2.60.html"
+      },
+      {
         "id": "kc901-sec-3-3-zh",
         "file": "content/zh/3.3.html"
       },
@@ -847,6 +863,14 @@
       {
         "id": "kc901-sec-3-3-19-zh",
         "file": "content/zh/3.3.19.html"
+      },
+      {
+        "id": "kc901-sec-3-3-20-zh",
+        "file": "content/zh/3.3.20.html"
+      },
+      {
+        "id": "kc901-sec-3-3-21-zh",
+        "file": "content/zh/3.3.21.html"
       },
       {
         "id": "kc901-sec-3-4-zh",

@@ -1,4 +1,6 @@
 <section class="km-section" id="kc901-sec-3-3-1-zh" aria-labelledby="kc901-sec-3-3-1-heading-zh"><h4 id="kc901-sec-3-3-1-heading-zh" data-km-source="1766">3.3.1 获取S11测量参数（第四代KC901X）</h4>
+<p>本节以支持直接 run 的第四代固件为例。换模式、提前停止及旧固件兼容流程见 <a href="#kc901-sec-3-3-zh">3.3</a>。</p>
+<pre class="km-code"><code><span class="km-code-line tx">$s11,run,usercaloff,ri,3,ss,26000000,27000000\n</span></code></pre>
 <p data-km-source="1767">与此功能还有关联的参数还有：</p>
 <p data-km-source="1768">3.2.5 设置输出衰减，3.2.9 电缆补偿</p>
 <div class="km-table-wrap" tabindex="0" role="region" aria-label="3.3.1 获取S11测量参数（第四代KC901X） 参数表"><table>
@@ -23,6 +25,7 @@
 <td rowspan="3">
 <p data-km-source="1779">s11cal</p>
 <p data-km-source="1780">full2portcal</p>
+<p>usercaloff</p>
 <p data-km-source="1781">syscal</p>
 <p data-km-source="1782">calOff</p>
 
@@ -59,26 +62,26 @@
 </table></div>
 <p data-km-source="1795">说明：</p>
 <p data-km-source="1796">选项：</p>
-<p data-km-source="1797">init-&gt;初始化S11功能（在使用S11功能前必须使用此命令）</p>
-<p data-km-source="1798">run-&gt;运行S11进行扫频采集</p>
-<p data-km-source="1799">stop-&gt;停止并关闭S11功能(在使用其它工作模式前必须使用此命令)</p>
+<p data-km-source="1797">init 可选，提前准备本模式。</p>
+<p data-km-source="1798">run 按需准备并从首点开始本轮测量。</p>
+<p data-km-source="1799">stop 在采样边界停止本轮，之后可直接 run。</p>
 <p data-km-source="1800">参数1：</p>
 <p data-km-source="1801">s11cal-&gt;打开s11校准</p>
 <p data-km-source="1802">full2portcal-&gt;打开全双端口校准</p>
-<p data-km-source="1803">syscal-&gt;打开系统校准</p>
-<p data-km-source="1804">caloff-&gt;关闭系统校准</p>
+<p data-km-source="1803">usercaloff 关闭用户校准，按 <a href="#kc901-sec-3-2-60-zh">3.2.60</a> 的开关选择基础数据。</p>
+<p data-km-source="1804">syscal、caloff 是 usercaloff 的兼容拼写。</p>
 <p data-km-source="1805">参数2：</p>
 <p data-km-source="1806">ri-&gt;以实部和虚部返回数据</p>
 <p data-km-source="1807">ma-&gt;以反射系数和角度返回数据</p>
 <p data-km-source="1808">vswr-&gt;以电压驻波比返回数据</p>
 <p data-km-source="1809">z-&gt;以阻抗返回数据</p>
 <p data-km-source="1810">loss-&gt;以回波损耗（对数值）返回数据</p>
-<p data-km-source="1811">参数3用于设置扫描点数，第四代KC901最大支持10000点。如果需要扫描超过10000点，可以多次使用S11命令进行分段扫描。</p>
+<p data-km-source="1811">参数3用于设置扫描点数，第四代KC901最大支持10001点。如果需要扫描超过10001点，可以多次使用S11命令进行分段扫描。</p>
 <p data-km-source="1812">可以只测量1点，此时测量连续进行，仪器持续向上位机发送一个频率的测量结果。</p>
 <p data-km-source="1813">参数4：</p>
 <p data-km-source="1814">cs-&gt;以cent和span的方式确定扫频范围</p>
 <p data-km-source="1815">ss-&gt;以start和stop的方式确定扫频范围</p>
-<p data-km-source="1816">如果参数3设置为仅扫描1个频率点，则参数4选择cs和ss都可以，且仅需要输入参数5就可以了（cent \ start均可），参数6会被KC901解析为新的命令。</p>
+<p data-km-source="1816">单频连续采样可写为 <code>1,ss,频率</code> 或 <code>1,cs,频率</code>，频率单位为 Hz。</p>
 <p data-km-source="1817">参数5和6用于设置中心频率及扫宽（cs）或者起始及终止频率（ss），以Hz为单位。根据参数4的设置，只需要用其中一种方式输入数据。</p>
 <p data-km-source="1818">根据设备的不同，频率可操作范围有所不同，但与仪器就地操作时可以使用的频率范围相同，举例如下：</p>
 <div class="km-table-wrap" tabindex="0" role="region" aria-label="3.3.1 获取S11测量参数（第四代KC901X） 参数表"><table>
@@ -172,20 +175,10 @@
 <span class="km-code-line rx" data-km-source="1872">125000000,-0.5743\n</span>
 <span class="km-code-line rx" data-km-source="1873">$end</span></code></pre>
 <p data-km-source="1874">当扫描点数等于1时：</p>
-<p data-km-source="1875">S11属于循环采样，每次采样结果都为一个包，如下所示：</p>
-<pre class="km-code"><code><span class="km-code-line tx" data-km-source="1876">$s11,run,caloff,loss,1,cs,100000000\n</span></code></pre>
-
-<pre class="km-code"><code><span class="km-code-line rx" data-km-source="1877">$start,s11,loss\n</span>
-<span class="km-code-line rx" data-km-source="1878">100000000,-8.9216\n</span>
-<span class="km-code-line rx" data-km-source="1879">$end\n</span>
-<span class="km-code-line rx" data-km-source="1880">$start,s11,loss\n</span>
-<span class="km-code-line rx" data-km-source="1881">100000000,-25.9223\n</span>
-<span class="km-code-line rx" data-km-source="1882">$end\n</span>
-<span class="km-code-line rx" data-km-source="1883">$start,s11,loss\n</span>
-<span class="km-code-line rx" data-km-source="1884">100000000,-25.7827\n</span>
-<span class="km-code-line rx" data-km-source="1885">$end\n</span>
-<span class="km-code-line rx" data-km-source="1886">$start,s11,loss\n</span>
-<span class="km-code-line rx" data-km-source="1887">100000000,-25.6808\n</span>
-<span class="km-code-line rx" data-km-source="1888">$end\n</span></code></pre>
+<p data-km-source="1875">同一频率持续输出，下面截取前三个读数。控制流和停止方法见 <a href="#kc901-sec-3-3-zh">3.3</a>。</p>
+<pre class="km-code"><code><span class="km-code-line tx">$s11,run,caloff,loss,1,cs,100000000\n</span>
+<span class="km-code-line rx">$start,s11,loss\n</span>
+<span class="km-code-line rx">100000000,-8.9216\n</span>
+<span class="km-code-line rx">100000000,-25.9223\n</span>
+<span class="km-code-line rx">100000000,-25.7827\n</span></code></pre>
 </section>
-

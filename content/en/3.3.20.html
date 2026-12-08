@@ -1,0 +1,19 @@
+<section class="km-section" id="kc901-sec-3-3-20" aria-labelledby="kc901-sec-3-3-20-heading"><h4 id="kc901-sec-3-3-20-heading">3.3.20 Single-point measurement (measure_once)</h4>
+<p>On fourth-generation firmware that supports this command, acquire remote control and request one fresh sample. Repeating a frequency takes a new sample. Send the next request after the preceding <code>$end</code>.</p>
+<p><code>$measure_once,&lt;Sxx&gt;,&lt;cal&gt;,&lt;format&gt;,&lt;LO&gt;,&lt;Hz&gt;</code><br><code>$measure_once,spec,&lt;cal&gt;,&lt;LO&gt;,&lt;Hz&gt;[,port1|port2]</code></p>
+<p>Enter the frequency as an integer in Hz within the instrument range. S11 and S22 require an explicit <code>HighLo</code> here. S21, S12 and SPEC accept <code>HighLo</code> or <code>LowLo</code>. The default SPEC input is port1.</p>
+<p>For S11 and S22 choose ri, ma, vswr, z or loss. Calibration choices are usercaloff, the corresponding s11cal or s22cal, and full2portcal. For S21 and S12 choose ri, ma, vswr, series_z, parallel_z or loss, with usercaloff, rescal, resisocal, enrescal or full2portcal. The usercal alias selects ordinary user calibration for that direction. SPEC takes calon or caloff and returns the measured level.</p>
+<p>The reply uses the measurement mode in its header. Values below illustrate the wire format. An S-parameter header may end in <code>,None Cal</code> when the requested user calibration is unavailable. See <a href="#kc901-sec-3-2-60">3.2.60</a>.</p>
+<pre class="km-code"><code><span class="km-code-line tx">$measure_once,s21,usercaloff,ri,HighLo,26000000\n</span>
+<span class="km-code-line rx">$start,s21,ri\n</span>
+<span class="km-code-line rx">26000000,9.9820e-01,-1.4300e-02\n</span>
+<span class="km-code-line rx">$end\n</span></code></pre>
+<pre class="km-code"><code><span class="km-code-line tx">$measure_once,spec,calon,HighLo,26000000,port2\n</span>
+<span class="km-code-line rx">$start,spec\n</span>
+<span class="km-code-line rx">26000000,-67.321\n</span>
+<span class="km-code-line rx">$end\n</span></code></pre>
+<p>Invalid arguments or an incompatible operation, such as an active power sweep, produce this error frame.</p>
+<pre class="km-code"><code><span class="km-code-line rx">$start,err_measure_once\n</span>
+<span class="km-code-line rx">$error:Invalid parameters or incompatible mode\n</span>
+<span class="km-code-line rx">$end\n</span></code></pre>
+</section>

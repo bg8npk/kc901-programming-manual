@@ -1,4 +1,7 @@
 <section class="km-section" id="kc901-sec-3-3-10-zh" aria-labelledby="kc901-sec-3-3-10-heading-zh"><h4 id="kc901-sec-3-3-10-heading-zh" data-km-source="2694">3.3.10 列表S21测量参数（第四代KC901X）</h4>
+<p>本节以支持直接 run 的第四代固件为例。换模式、提前停止及旧固件兼容流程见 <a href="#kc901-sec-3-3-zh">3.3</a>。</p>
+<p>先上传频率列表并收到成功回包（<a href="#kc901-sec-3-2-43-zh">3.2.43</a>），再发送下面的命令。</p>
+<pre class="km-code"><code><span class="km-code-line tx">$sweep_list_s21,run,usercaloff,ri,HighLo\n</span></code></pre>
 <p data-km-source="2695">注意：与此功能还有关联的参数还有：3.2.5 设置输出衰减</p>
 <div class="km-table-wrap" tabindex="0" role="region" aria-label="3.3.10 列表S21测量参数（第四代KC901X） 参数表"><table>
 <caption>3.3.10 列表S21测量参数（第四代KC901X） — 参数表</caption>
@@ -21,6 +24,7 @@
 <p data-km-source="2704">resisocal</p>
 <p data-km-source="2705">enrescal</p>
 <p data-km-source="2706">full2portcal</p>
+<p>usercaloff</p>
 <p data-km-source="2707">syscal</p>
 <p data-km-source="2708">caloff</p>
 
@@ -46,16 +50,16 @@
 </table></div>
 <p data-km-source="2719">说明：</p>
 <p data-km-source="2720">1、选项：</p>
-<p data-km-source="2721">init-&gt;初始化S21功能（在使用S21前必须使用此命令）</p>
-<p data-km-source="2722">run-&gt; 运行S21功能进行扫频采集</p>
-<p data-km-source="2723">stop-&gt;停止并关闭S21功能(在使用其他工作模式前必须使用此命令)</p>
+<p data-km-source="2721">init 可选，提前准备本模式。</p>
+<p data-km-source="2722">run 按需准备并从首点开始本轮测量。</p>
+<p data-km-source="2723">stop 在采样边界停止本轮，之后可直接 run。</p>
 <p data-km-source="2724">2、参数1：</p>
 <p data-km-source="2725">rescal-&gt;打开响应校准</p>
 <p data-km-source="2726">resisocal-&gt;打开响应加隔离校准</p>
 <p data-km-source="2727">enrescal-&gt;打开增强响应校准</p>
 <p data-km-source="2728">full2portcal-&gt;打开全双端口校准</p>
-<p data-km-source="2729">syscal-&gt;打开系统校准</p>
-<p data-km-source="2730">caloff-&gt;关闭系统校准</p>
+<p data-km-source="2729">usercaloff 关闭用户校准，按 <a href="#kc901-sec-3-2-60-zh">3.2.60</a> 的开关选择基础数据。</p>
+<p data-km-source="2730">syscal、caloff 是 usercaloff 的兼容拼写。</p>
 <p data-km-source="2731">3、参数2：</p>
 <p data-km-source="2732">ri-&gt;以实部和虚部返回数据</p>
 <p data-km-source="2733">ma-&gt;以插损和相位返回数据</p>

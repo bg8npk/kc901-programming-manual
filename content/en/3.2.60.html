@@ -1,0 +1,13 @@
+<section class="km-section" id="kc901-sec-3-2-60" aria-labelledby="kc901-sec-3-2-60-heading"><h4 id="kc901-sec-3-2-60-heading">3.2.60 S-parameter system calibration switch (sxx_syscal)</h4>
+<p>Stop acquisition before querying or setting this switch. The setting is shared with the panel and saved when changed. It applies to ordinary, list, zero-span and single-point S-parameter measurements and warmup in all four directions. Spectrum uses its own calon / caloff.</p>
+<pre class="km-code"><code><span class="km-code-line tx">$sxx_syscal,get\n</span>
+<span class="km-code-line rx">$start,sxx_syscal,get,success\n</span>
+<span class="km-code-line rx">$on\n</span>
+<span class="km-code-line rx">$end\n</span></code></pre>
+<pre class="km-code"><code><span class="km-code-line tx">$sxx_syscal,set,off\n</span>
+<span class="km-code-line rx">$start,sxx_syscal,set,success\n</span>
+<span class="km-code-line rx">$end\n</span></code></pre>
+<p>The query returns $on or $off. Use <code>$sxx_syscal,set,on</code> to enable the switch. Both set operations have the same success reply. A request handled during acquisition returns <code>$start,sxx_syscal,busy</code> followed by <code>$end</code>. Retry after stopping.</p>
+<p>With usercaloff and the switch on, each direction uses its system calibration if available, then its factory calibration, then raw data. With the switch off it uses raw data. Both legacy spellings syscal and caloff select usercaloff on this firmware.</p>
+<p>User calibration standards are acquired on the selected base. If the requested user calibration is missing or incompatible with the frequency range or base, the instrument returns data from the current base and appends <code>,None Cal</code> to the header, for example <code>$start,s11,ri,None Cal</code>.</p>
+</section>

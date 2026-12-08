@@ -1,4 +1,7 @@
 <section class="km-section" id="kc901-sec-3-3-13-zh" aria-labelledby="kc901-sec-3-3-13-heading-zh"><h4 id="kc901-sec-3-3-13-heading-zh" data-km-source="2928">3.3.13 列表SPEC测量参数（第四代KC901X）</h4>
+<p>本节以支持直接 run 的第四代固件为例。换模式、提前停止及旧固件兼容流程见 <a href="#kc901-sec-3-3-zh">3.3</a>。</p>
+<p>先上传频率列表并收到成功回包（<a href="#kc901-sec-3-2-43-zh">3.2.43</a>），再发送下面的命令。</p>
+<pre class="km-code"><code><span class="km-code-line tx">$sweep_list_spec,run,calon,HighLo,port1\n</span></code></pre>
 <p data-km-source="2929">注意：与此功能还有关联的参数还有：设置频谱模式的参考电平 3.2.18。</p>
 <div class="km-table-wrap" tabindex="0" role="region" aria-label="3.3.13 列表SPEC测量参数（第四代KC901X） 参数表"><table>
 <caption>3.3.13 列表SPEC测量参数（第四代KC901X） — 参数表</caption>
@@ -38,9 +41,9 @@
 </table></div>
 <p data-km-source="2945">说明：</p>
 <p data-km-source="2946">1、选项：</p>
-<p data-km-source="2947">init-&gt;初始化SPEC功能（在使用SPEC前必须使用此命令）</p>
-<p data-km-source="2948">run-&gt;运行SPEC进行扫频采集</p>
-<p data-km-source="2949">stop-&gt;停止并关闭SPEC功能(在使用其他模式前必须使用此命令)</p>
+<p data-km-source="2947">init 可选，提前准备本模式。</p>
+<p data-km-source="2948">run 按需准备并从首点开始本轮测量。</p>
+<p data-km-source="2949">stop 在采样边界停止本轮，之后可直接 run。</p>
 <p data-km-source="2950">2、参数1：</p>
 <p data-km-source="2951">calon-&gt;打开系统校准</p>
 <p data-km-source="2952">caloff-&gt;关闭系统校准</p>

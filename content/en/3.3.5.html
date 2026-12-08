@@ -1,4 +1,6 @@
 <section class="km-section" id="kc901-sec-3-3-5" aria-labelledby="kc901-sec-3-3-5-heading"><h4 id="kc901-sec-3-3-5-heading" data-km-source="2304">3.3.5 Spectrum Measurements (Fourth-Generation KC901X)</h4>
+<p>For fourth-generation firmware supporting direct run, see <a href="#kc901-sec-3-3">3.3</a> for switching, cancellation and compatibility with older firmware.</p>
+<pre class="km-code"><code><span class="km-code-line tx">$spec,run,calon,HighLo,3,ss,26000000,27000000,port1\n</span></code></pre>
 <p data-km-source="2305">Related setting: 3.2.18 Spectrum Reference Level.</p>
 <div class="km-table-wrap" tabindex="0" role="region" aria-label="3.3.5 Spectrum Measurements (Fourth-Generation KC901X) table"><table>
 <caption>3.3.5 Spectrum Measurements (Fourth-Generation KC901X) — reference table</caption>
@@ -59,20 +61,20 @@
 </table></div>
 <p data-km-source="2330">Description:</p>
 <p data-km-source="2331">1. Options:</p>
-<p data-km-source="2332">init -&gt; Initialize SPEC. Required before using SPEC.</p>
-<p data-km-source="2333">run -&gt; Run a SPEC frequency sweep and acquire data.</p>
-<p data-km-source="2334">stop -&gt; Stop and close SPEC. Required before switching to another operating mode.</p>
+<p data-km-source="2332">init optionally prepares this mode.</p>
+<p data-km-source="2333">run prepares the mode as needed and starts a new acquisition at its first point.</p>
+<p data-km-source="2334">stop ends the current acquisition at a sampling boundary. Send run to start again.</p>
 <p data-km-source="2335">2. Parameter 1:</p>
 <p data-km-source="2336">calon -&gt; Enable system calibration.</p>
 <p data-km-source="2337">caloff -&gt; Disable system calibration.</p>
 <p data-km-source="2338">3. Parameter 2:</p>
 <p data-km-source="2339">lowlo -&gt; Sweep using the low local-oscillator setting.</p>
 <p data-km-source="2340">highlo -&gt; Sweep using the high local-oscillator setting.</p>
-<p data-km-source="2341">Parameter 3 sets the number of sweep points. Fourth-generation KC901 instruments support up to 10000 points. For more points, use this command multiple times. To measure a single frequency, set the point count to 1. Unlike field strength mode, this mode allows a reference level to be specified. Specifying a reference level is recommended when measuring relative values accurately.</p>
+<p data-km-source="2341">Parameter 3 sets the number of sweep points. Fourth-generation KC901 instruments support up to 10001 points. For more points, use this command multiple times. To measure a single frequency, set the point count to 1. Unlike field strength mode, this mode allows a reference level to be specified. Specifying a reference level is recommended when measuring relative values accurately.</p>
 <p data-km-source="2342">5. Parameter 4:</p>
 <p data-km-source="2343">cs -&gt; Specify the sweep range using Cent and Span.</p>
 <p data-km-source="2344">ss -&gt; Specify the sweep range using Start and Stop.</p>
-<p data-km-source="2345">If parameter 3 specifies a single frequency point, set parameter 4 to CS.</p>
+<p data-km-source="2345">Both multi-point and continuous single-frequency runs support cs and ss.</p>
 <p data-km-source="2346">Parameters 5 and 6 specify center frequency and span, in Hz.</p>
 <p data-km-source="2347">The available frequency range depends on the instrument. Examples follow:</p>
 <div class="km-table-wrap" tabindex="0" role="region" aria-label="3.3.5 Spectrum Measurements (Fourth-Generation KC901X) table"><table>
@@ -134,7 +136,7 @@
 </table></div>
 
 <p data-km-source="2376">The stop frequency must be greater than the start frequency.</p>
-<p data-km-source="2377">If parameter 3 specifies a single frequency point, parameter 4 can be cs or ss. Only parameter 5 is required (cent or start); parameter 6 would be parsed as a new command by the KC901.</p>
+<p data-km-source="2377">For continuous sampling at one frequency use <code>1,ss,frequency</code> or <code>1,cs,frequency</code> with frequency in Hz.The short form uses the selected input. To specify the port, supply a zero span after the center frequency and append port1 or port2, e.g. <code>1,cs,100000000,0,port1</code>.</p>
 <p data-km-source="2378">7. Parameter 7:</p>
 <p data-km-source="2379">Port1 -&gt; Select input port 1 (PORT1).</p>
 <p data-km-source="2380">Port2 -&gt; Select input port 2 (PORT2).</p>
@@ -148,19 +150,10 @@
 <span class="km-code-line rx" data-km-source="2387">125000000,-113.269\n</span>
 <span class="km-code-line rx" data-km-source="2388">$end\n</span></code></pre>
 <p data-km-source="2389">When the number of sweep points is 1:</p>
-<p data-km-source="2390">SPEC performs repeated acquisition, with each acquisition returned in a separate packet, as shown below:</p>
-<pre class="km-code"><code><span class="km-code-line tx" data-km-source="2391">$spec,run,caloff,lowlo,1,cs,100000000,port1\n</span></code></pre>
-
-<pre class="km-code"><code><span class="km-code-line rx" data-km-source="2392">$start,spec\n</span>
-<span class="km-code-line rx" data-km-source="2393">100000000,-95.400\n</span>
-<span class="km-code-line rx" data-km-source="2394">$end\n</span>
-<span class="km-code-line rx" data-km-source="2395">$start,spec\n</span>
-<span class="km-code-line rx" data-km-source="2396">100000000,-96.240\n</span>
-<span class="km-code-line rx" data-km-source="2397">$end\n</span>
-<span class="km-code-line rx" data-km-source="2398">$start,spec\n</span>
-<span class="km-code-line rx" data-km-source="2399">100000000,-98.451\n</span>
-<span class="km-code-line rx" data-km-source="2400">$end\n</span>
-<span class="km-code-line rx" data-km-source="2401">$start,spec\n</span>
-<span class="km-code-line rx" data-km-source="2402">100000000,-89.539\n</span>
-<span class="km-code-line rx" data-km-source="2403">$end\n</span></code></pre></section>
-
+<p data-km-source="2390">The following excerpt shows the first three readings at one frequency. See <a href="#kc901-sec-3-3">3.3</a> for switching and stopping the stream.</p>
+<pre class="km-code"><code><span class="km-code-line tx">$spec,run,caloff,lowlo,1,cs,100000000,0,port1\n</span>
+<span class="km-code-line rx">$start,spec\n</span>
+<span class="km-code-line rx">100000000,-95.400\n</span>
+<span class="km-code-line rx">100000000,-96.240\n</span>
+<span class="km-code-line rx">100000000,-98.451\n</span></code></pre>
+</section>

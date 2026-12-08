@@ -1,4 +1,6 @@
 <section class="km-section" id="kc901-sec-3-3-1" aria-labelledby="kc901-sec-3-3-1-heading"><h4 id="kc901-sec-3-3-1-heading" data-km-source="1766">3.3.1 S11 Measurements (Fourth-Generation KC901X)</h4>
+<p>For fourth-generation firmware supporting direct run, see <a href="#kc901-sec-3-3">3.3</a> for switching, cancellation and compatibility with older firmware.</p>
+<pre class="km-code"><code><span class="km-code-line tx">$s11,run,usercaloff,ri,3,ss,26000000,27000000\n</span></code></pre>
 <p data-km-source="1767">Related settings:</p>
 <p data-km-source="1768">3.2.5 Output Attenuation; 3.2.9 Cable Compensation</p>
 <div class="km-table-wrap" tabindex="0" role="region" aria-label="3.3.1 S11 Measurements (Fourth-Generation KC901X) table"><table>
@@ -23,6 +25,7 @@
 <td rowspan="3">
 <p data-km-source="1779">s11cal</p>
 <p data-km-source="1780">full2portcal</p>
+<p>usercaloff</p>
 <p data-km-source="1781">syscal</p>
 <p data-km-source="1782">calOff</p>
 
@@ -59,26 +62,26 @@
 </table></div>
 <p data-km-source="1795">Description:</p>
 <p data-km-source="1796">Options:</p>
-<p data-km-source="1797">init -&gt; Initialize S11. Required before using S11.</p>
-<p data-km-source="1798">run -&gt; Run an S11 frequency sweep and acquire data.</p>
-<p data-km-source="1799">stop -&gt; Stop and close S11. Required before switching to another operating mode.</p>
+<p data-km-source="1797">init optionally prepares this mode.</p>
+<p data-km-source="1798">run prepares the mode as needed and starts a new acquisition at its first point.</p>
+<p data-km-source="1799">stop ends the current acquisition at a sampling boundary. Send run to start again.</p>
 <p data-km-source="1800">Parameter 1:</p>
 <p data-km-source="1801">s11cal -&gt; Enable S11 calibration.</p>
 <p data-km-source="1802">full2portcal -&gt; Enable full two-port calibration.</p>
-<p data-km-source="1803">syscal -&gt; Enable system calibration.</p>
-<p data-km-source="1804">caloff -&gt; Disable system calibration.</p>
+<p data-km-source="1803">usercaloff disables user calibration and uses the base selected by <a href="#kc901-sec-3-2-60">3.2.60</a>.</p>
+<p data-km-source="1804">syscal and caloff are legacy spellings of usercaloff.</p>
 <p data-km-source="1805">Parameter 2:</p>
 <p data-km-source="1806">ri -&gt; Return real and imaginary components.</p>
 <p data-km-source="1807">ma -&gt; Return reflection coefficient magnitude and phase angle.</p>
 <p data-km-source="1808">vswr -&gt; Return voltage standing wave ratio.</p>
 <p data-km-source="1809">z -&gt; Return impedance.</p>
 <p data-km-source="1810">loss -&gt; Return return loss (logarithmic value).</p>
-<p data-km-source="1811">Parameter 3 sets the number of sweep points. Fourth-generation KC901 instruments support up to 10000 points. To sweep more than 10000 points, use multiple S11 commands to sweep separate segments.</p>
+<p data-km-source="1811">Parameter 3 sets the number of sweep points. Fourth-generation KC901 instruments support up to 10001 points. To sweep more than 10001 points, use multiple S11 commands to sweep separate segments.</p>
 <p data-km-source="1812">A single measurement point is allowed. In this case, measurement continues and the instrument continuously sends results at that frequency to the host.</p>
 <p data-km-source="1813">Parameter 4:</p>
 <p data-km-source="1814">cs -&gt; Specify the sweep range using cent and span.</p>
 <p data-km-source="1815">ss -&gt; Specify the sweep range using start and stop.</p>
-<p data-km-source="1816">If parameter 3 specifies a single frequency point, parameter 4 can be cs or ss. Only parameter 5 is required (cent or start); parameter 6 would be parsed as a new command by the KC901.</p>
+<p data-km-source="1816">For continuous sampling at one frequency use <code>1,ss,frequency</code> or <code>1,cs,frequency</code> with frequency in Hz.</p>
 <p data-km-source="1817">Parameters 5 and 6 specify center frequency and span (cs), or start and stop frequencies (ss), in Hz. Use the format selected by parameter 4.</p>
 <p data-km-source="1818">The available frequency range depends on the instrument and is the same as the range available during local operation. Examples follow:</p>
 <div class="km-table-wrap" tabindex="0" role="region" aria-label="3.3.1 S11 Measurements (Fourth-Generation KC901X) table"><table>
@@ -172,20 +175,10 @@
 <span class="km-code-line rx" data-km-source="1872">125000000,-0.5743\n</span>
 <span class="km-code-line rx" data-km-source="1873">$end</span></code></pre>
 <p data-km-source="1874">When the number of sweep points is 1:</p>
-<p data-km-source="1875">S11 performs repeated acquisition, with each acquisition returned in a separate packet, as shown below:</p>
-<pre class="km-code"><code><span class="km-code-line tx" data-km-source="1876">$s11,run,caloff,loss,1,cs,100000000\n</span></code></pre>
-
-<pre class="km-code"><code><span class="km-code-line rx" data-km-source="1877">$start,s11,loss\n</span>
-<span class="km-code-line rx" data-km-source="1878">100000000,-8.9216\n</span>
-<span class="km-code-line rx" data-km-source="1879">$end\n</span>
-<span class="km-code-line rx" data-km-source="1880">$start,s11,loss\n</span>
-<span class="km-code-line rx" data-km-source="1881">100000000,-25.9223\n</span>
-<span class="km-code-line rx" data-km-source="1882">$end\n</span>
-<span class="km-code-line rx" data-km-source="1883">$start,s11,loss\n</span>
-<span class="km-code-line rx" data-km-source="1884">100000000,-25.7827\n</span>
-<span class="km-code-line rx" data-km-source="1885">$end\n</span>
-<span class="km-code-line rx" data-km-source="1886">$start,s11,loss\n</span>
-<span class="km-code-line rx" data-km-source="1887">100000000,-25.6808\n</span>
-<span class="km-code-line rx" data-km-source="1888">$end\n</span></code></pre>
+<p data-km-source="1875">The following excerpt shows the first three readings at one frequency. See <a href="#kc901-sec-3-3">3.3</a> for switching and stopping the stream.</p>
+<pre class="km-code"><code><span class="km-code-line tx">$s11,run,caloff,loss,1,cs,100000000\n</span>
+<span class="km-code-line rx">$start,s11,loss\n</span>
+<span class="km-code-line rx">100000000,-8.9216\n</span>
+<span class="km-code-line rx">100000000,-25.9223\n</span>
+<span class="km-code-line rx">100000000,-25.7827\n</span></code></pre>
 </section>
-

@@ -21,7 +21,7 @@
 </table></div>
 <p data-km-source="1168">Description:</p>
 <p data-km-source="1169">The set option sends a frequency list to the instrument in Hz. Separate frequencies with "-". After all frequencies have been received, the instrument returns "Frequency received successfully!".</p>
-<p data-km-source="1170">The frequency list must contain at least 2 points and no more than 10000 points. The received list is stored in RAM and must be sent again after a power cycle. All frequencies must be within the instrument’s range. Repeating this command overwrites the previous list. Do not send an oversized list; whether the instrument rejects or truncates such a list remains to be confirmed.</p>
+<p data-km-source="1170">Current fourth-generation firmware accepts 2–10001 in-range frequencies. Repeated and descending frequencies are valid and measured in upload order. The list resides in RAM. Wait for a finite sweep to finish before replacing the list. Upload it again after reconnecting or reacquiring control. On error, correct and resend the complete list.</p>
 <p data-km-source="1171">Example:</p>
 <pre class="km-code"><code><span class="km-code-line tx" data-km-source="1172">$freq_list,set,100000000-200000000-40000000\n</span></code></pre>
 
@@ -36,5 +36,7 @@
 <span class="km-code-line rx" data-km-source="1180">200000000</span>
 <span class="km-code-line rx" data-km-source="1181">40000000</span>
 <span class="km-code-line rx" data-km-source="1182">$end</span></code></pre>
+<p>After list acceptance, start a sweep directly with this command.</p>
+<pre class="km-code"><code><span class="km-code-line tx">$sweep_list_s21,run,usercaloff,ri,HighLo\n</span></code></pre>
 </section>
 

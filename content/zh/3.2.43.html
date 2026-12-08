@@ -21,7 +21,7 @@
 </table></div>
 <p data-km-source="1168">说明：</p>
 <p data-km-source="1169">set选项给下位机下发频率列表单位Hz，频率与频率之间用“-”分割，下位机接受完所以频率后返回“Frequency received successfully!”；</p>
-<p data-km-source="1170">频率列表至少包含2个点，最多包含10000个点。下位机接收的频率列表保存在RAM中，关机后需要重新下发。列表中的频率不能超出设备支持的范围。重复执行此命令会覆盖之前的列表。请勿下发超限列表；超限时是拒绝还是截断，尚待确认。</p>
+<p data-km-source="1170">当前第四代固件支持 2～10001 个量程内频点，允许重复及降序，按上传顺序测量。表保存在 RAM。换表前先等旧有限扫描结束，重新连接或重新取得控制权后重新下发整张表。出现错误时，修正并重传。</p>
 <p data-km-source="1171">例程：</p>
 <pre class="km-code"><code><span class="km-code-line tx" data-km-source="1172">$freq_list,set,100000000-200000000-40000000\n</span></code></pre>
 
@@ -36,5 +36,7 @@
 <span class="km-code-line rx" data-km-source="1180">200000000</span>
 <span class="km-code-line rx" data-km-source="1181">40000000</span>
 <span class="km-code-line rx" data-km-source="1182">$end</span></code></pre>
+<p>收表成功后可直接发列表 run，例如：</p>
+<pre class="km-code"><code><span class="km-code-line tx">$sweep_list_s21,run,usercaloff,ri,HighLo\n</span></code></pre>
 </section>
 
