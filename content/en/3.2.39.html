@@ -31,5 +31,6 @@
 <pre class="km-code"><code><span class="km-code-line tx" data-km-source="1104">$source_level,get\n</span>
 <span class="km-code-line rx" data-km-source="1105">$start,source_level,get,success\n</span>
 <span class="km-code-line rx" data-km-source="1106">$-50\n</span>
-<span class="km-code-line rx" data-km-source="1107">$end\n</span></code></pre></section>
+<span class="km-code-line rx" data-km-source="1107">$end\n</span></code></pre><p>Within the same control session, <code>$source_level,get</code> and a valid <code>$source_level,set</code> retain single-point RF warmup. After changing the level, send <code>$measure_once</code> directly. The instrument takes a fresh sample with the new setting and checks user calibration against the current power configuration.</p>
+</section>
 

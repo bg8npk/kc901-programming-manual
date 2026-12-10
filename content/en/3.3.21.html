@@ -6,4 +6,5 @@
 <span class="km-code-line rx">$warmup success\n</span>
 <span class="km-code-line rx">$end\n</span></code></pre>
 <p>The success reply signals readiness. Send measure_once when a reading is needed, or use it directly without warmup. A different LO or port in the measurement request can require further setup. On failure the middle line is <code>$error:Warmup failed</code>.</p>
+<p>When warmup prepares a requested S-parameter user calibration, it uses the single-point list matching rules. Read the actual calibration status from the measurement header. Measurement may begin as soon as the warmup success frame is complete.</p>
 </section>

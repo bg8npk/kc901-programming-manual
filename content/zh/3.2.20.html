@@ -39,11 +39,21 @@
 <pre class="km-code"><code><span class="km-code-line tx" data-km-source="423">$netinfo\n</span>
 <span class="km-code-line rx" data-km-source="424">$start,NetInfo\n</span>
 <span class="km-code-line rx" data-km-source="425">dhcp: on\n;dhcp状态</span>
-<span class="km-code-line rx" data-km-source="426">192,168,1,2\n                 ;IP地址</span>
-<span class="km-code-line rx" data-km-source="427">192,168,1,1\n                 ;网关地址</span>
-<span class="km-code-line rx" data-km-source="428">255,255,255,0\n               ;子掩网码</span>
+<span class="km-code-line rx" data-km-source="426">192.168.1.2\n                 ;IP地址</span>
+<span class="km-code-line rx" data-km-source="427">192.168.1.1\n                 ;网关地址</span>
+<span class="km-code-line rx" data-km-source="428">255.255.255.0\n               ;子掩网码</span>
 <span class="km-code-line rx" data-km-source="429">901\n                       ;端口号</span>
+<span class="km-code-line rx">dns: 192.168.1.1\n</span>
 <span class="km-code-line rx" data-km-source="430">$end\n</span></code></pre>
+<p>支持 DNS 字段的第四代固件也接受 <code>$netinfo,get</code> 查询整组参数。端口号之后、<code>$end</code> 之前为 DNS 行。可以单独查询或设置：</p>
+<pre class="km-code"><code><span class="km-code-line tx">$netinfo,get,dns\n</span>
+<span class="km-code-line rx">$start,NetInfo,get,dns\n</span>
+<span class="km-code-line rx">192.168.1.1\n</span>
+<span class="km-code-line rx">$end\n</span></code></pre>
+<pre class="km-code"><code><span class="km-code-line tx">$netinfo,set,dns,192.168.8.3\n</span>
+<span class="km-code-line rx">$start,NetInfo,set,dns,success\n</span>
+<span class="km-code-line rx">$end\n</span></code></pre>
+<p>静态网络下，设置成功后立即应用并保存，重启后保留。设为 <code>0.0.0.0</code> 清除手动 DNS；查询显示该零地址，解析域名时使用网关作为 DNS 服务器。DHCP 开启时查询返回分配的 DNS，尚未分配时显示零地址；手动设置返回 <code>err_dhcp</code>，原有手动值保留。IPv4 格式错误返回 <code>err_par1</code>。</p>
 <p data-km-source="431">设置IP地址：</p>
 <pre class="km-code"><code><span class="km-code-line tx" data-km-source="432">$ip,192.168.1.2\n</span></code></pre>
 <p data-km-source="433">设置网关地址：</p>

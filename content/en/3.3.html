@@ -19,6 +19,6 @@
 <span class="km-code-line tx">$spec,run,calon,HighLo,3,ss,26000000,27000000,port1\n</span></code></pre>
 <p><strong>Resume a mode.</strong> Send run after stop. The instrument can reuse a ready RF configuration. A mode, bandwidth, LO or calibration change, or waking from sleep, can require setup. After disconnect or $local, reacquire control before sending measurement commands.</p>
 <p><strong>Zero span.</strong> An ordinary run with a count of 1 continuously samples one frequency. The stream has one $start, one line per reading, and no trailing $end. On a zero-span path supporting direct switching, a valid next run switches at a sample boundary. An invalid request leaves acquisition running. Use the next measurement header as the boundary. Zero span excludes enrescal and full2portcal. For one reading see <a href="#kc901-sec-3-3-20">3.3.20</a>.</p>
-<p><strong>Frequency lists.</strong> Upload the list as in <a href="#kc901-sec-3-2-43">3.2.43</a> and wait for the acceptance frame before sending the corresponding sweep_list command. List run uses the uploaded order and count. After the frame, repeat run or switch directly to ordinary sweeps.</p>
+<p><strong>Frequency lists.</strong> Upload the list as in <a href="#kc901-sec-3-2-43">3.2.43</a> and wait for the acceptance frame before sending the corresponding sweep_list command. List run uses upload order and defaults to the full list. Optional trailing indices select a subrange. After the frame, repeat run or switch directly to ordinary sweeps.</p>
 </section>
 

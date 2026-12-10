@@ -6,4 +6,5 @@
 <span class="km-code-line rx">$warmup success\n</span>
 <span class="km-code-line rx">$end\n</span></code></pre>
 <p>成功回包表示指定模式已准备好。需要读数时再发送 measure_once；即使省略预热也能测量。若正式请求改变本振或端口，仪器按正式请求重新准备。失败时回包中间一行是 <code>$error:Warmup failed</code>。</p>
+<p>若预热时指定可预先准备的 S 参数用户校准，仪器按单点的列表表项匹配规则准备。以正式测量帧头判断校准是否生效。成功回包之后即可测量，无需固定等待。</p>
 </section>

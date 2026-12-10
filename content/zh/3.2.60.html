@@ -10,4 +10,6 @@
 <p>get 返回 $on 或 $off。用 <code>$sxx_syscal,set,on</code> 开启，成功回包与设置 off 相同。处理请求时如仍在采集，返回 <code>$start,sxx_syscal,busy</code> 和 <code>$end</code>；停扫后重试。</p>
 <p>S 参数选择 usercaloff 时，开关 ON 会对每个方向依次查找系统校准、工厂校准，两者都缺失时返回原始数据。开关 OFF 时直接使用原始数据。旧参数 syscal 和 caloff 在此固件上都是 usercaloff 的别名。</p>
 <p>采集用户校准件与应用用户校准使用同一基础。请求的用户校准缺失、频段不匹配或校准基础不匹配时，返回当前基础数据，帧头追加 <code>,None Cal</code>，例如 <code>$start,s11,ri,None Cal</code>。</p>
+<p>四个 S 参数的普通多点 run 使用普通用户校准表。如果本帧至少一个测量频率需要插值，帧头为例如 <code>$start,s21,ri,Interpolated Cal</code>；如果所有频率均精确命中，即使只使用校准表的一部分，也保留原帧头。请求的用户校准未生效时返回 <code>,None Cal</code>。</p>
+<p>按逗号解析帧头末尾的可选状态字段，数据行格式不变。列表、measure_once、Zero Span 和 SPEC 均不发送插值标记。对于旧固件，无标记也不足以判断是否插值。</p>
 </section>

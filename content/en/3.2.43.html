@@ -38,5 +38,9 @@
 <span class="km-code-line rx" data-km-source="1182">$end</span></code></pre>
 <p>After list acceptance, start a sweep directly with this command.</p>
 <pre class="km-code"><code><span class="km-code-line tx">$sweep_list_s21,run,usercaloff,ri,HighLo\n</span></code></pre>
+<p><strong>Scanning part of a list</strong></p><p>Append point indices after the last required field of a list run. Omit them for the entire list, append <code>,N</code> for points 1 through N, or append <code>,A,B</code> for points A through B inclusive. Indices start at 1 and follow upload order. Duplicate frequencies occupy separate positions.</p>
+<pre class="km-code"><code><span class="km-code-line tx">$sweep_list_s21,run,usercaloff,ri,HighLo,2,3\n</span></code></pre>
+<p>For the three-point upload above this returns 200 MHz followed by 40 MHz. Use <code>,1</code> for the first point or <code>,2,2</code> for the second point alone. Both return one data line and <code>$end</code>. The range applies to this run only. Indices must be positive integers with start ≤ end ≤ list length. An invalid range returns a parameter error and the requested scan does not start.</p>
+<p>S-parameter list user calibration checks the count, frequencies and order of the entire uploaded list, even when the run selects only one point.</p>
 </section>
 

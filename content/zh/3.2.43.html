@@ -38,5 +38,9 @@
 <span class="km-code-line rx" data-km-source="1182">$end</span></code></pre>
 <p>收表成功后可直接发列表 run，例如：</p>
 <pre class="km-code"><code><span class="km-code-line tx">$sweep_list_s21,run,usercaloff,ri,HighLo\n</span></code></pre>
+<p><strong>只扫描列表的一部分</strong></p><p>在列表 run 的最后一个必填字段后追加点号。省略时扫整表；追加 <code>,N</code> 扫第 1 至 N 点；追加 <code>,A,B</code> 扫第 A 至 B 点，两端均包含。点号从 1 开始，按上传位置计数，重复频率也各占一个位置。</p>
+<pre class="km-code"><code><span class="km-code-line tx">$sweep_list_s21,run,usercaloff,ri,HighLo,2,3\n</span></code></pre>
+<p>以上例的三点表为例，此命令依次返回 200 MHz 和 40 MHz。<code>,1</code> 只测第一个点，<code>,2,2</code> 只测第二个点；两者均返回一行数据和 <code>$end</code>。范围仅对本次 run 有效。点号必须为正整数且满足起点 ≤ 终点 ≤ 表长，非法范围返回参数错误，本次请求不会启动扫描。</p>
+<p>S 参数列表用户校准仍按整张上传表校验点数、频率和顺序，即使只测其中一个点。</p>
 </section>
 

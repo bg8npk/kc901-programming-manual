@@ -2,7 +2,8 @@
 <p>支持本指令的第四代固件可在取得远程控制权后直接测一个新点。同频重发会重新采样。收完上一帧的 <code>$end</code> 后可直接发下一条。</p>
 <p><code>$measure_once,&lt;Sxx&gt;,&lt;cal&gt;,&lt;format&gt;,&lt;LO&gt;,&lt;Hz&gt;</code><br><code>$measure_once,spec,&lt;cal&gt;,&lt;LO&gt;,&lt;Hz&gt;[,port1|port2]</code></p>
 <p>频率为仪器量程内的整数 Hz。S11、S22 必须显式填写 <code>HighLo</code>，这是与普通反射扫频的一个区别。S21、S12 和 SPEC 可用 <code>HighLo</code> 或 <code>LowLo</code>。SPEC 省略端口时使用 port1。</p>
-<p>S11、S22 的格式可选 ri、ma、vswr、z、loss，校准可选 usercaloff、对应的 s11cal 或 s22cal、full2portcal。S21、S12 的格式可选 ri、ma、vswr、series_z、parallel_z、loss，校准可选 usercaloff、rescal、resisocal、enrescal、full2portcal。usercal 表示该方向的普通用户校准。SPEC 使用 calon 或 caloff，直接返回电平。</p>
+<p>S11、S22 的格式可选 ri、ma、vswr、z、loss，校准可选 usercaloff、对应的 s11cal 或 s22cal、full2portcal。S21、S12 的格式可选 ri、ma、vswr、series_z、parallel_z、loss，校准可选 usercaloff、rescal、resisocal、enrescal、full2portcal。usercal 是对应方向反射或响应校准的别名。SPEC 使用 calon 或 caloff，直接返回电平。</p>
+<p>单点只查对应 S 参数及校准类型的列表用户校准表，无需上传测量列表或匹配点数。频率按整数 Hz 精确匹配，重复频率取首项；功率配置和校准基准仍须匹配。例如 S11 列表校准含 400、433.92、900、2400 MHz 时，<code>$measure_once,s11,s11cal,ri,HighLo,433920000</code> 使用第二项。请求 434 MHz 会返回 <code>$start,s11,ri,None Cal</code>，即使普通用户校准覆盖该频率。</p>
 <p>回包使用测量模式的帧头。以下读数仅示意格式。用户校准未生效时，S 参数帧头可追加 <code>,None Cal</code>，详见 <a href="#kc901-sec-3-2-60-zh">3.2.60</a>。</p>
 <pre class="km-code"><code><span class="km-code-line tx">$measure_once,s21,usercaloff,ri,HighLo,26000000\n</span>
 <span class="km-code-line rx">$start,s21,ri\n</span>

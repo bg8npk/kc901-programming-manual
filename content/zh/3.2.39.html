@@ -31,5 +31,6 @@
 <pre class="km-code"><code><span class="km-code-line tx" data-km-source="1104">$source_level,get\n</span>
 <span class="km-code-line rx" data-km-source="1105">$start,source_level,get,success\n</span>
 <span class="km-code-line rx" data-km-source="1106">$-50\n</span>
-<span class="km-code-line rx" data-km-source="1107">$end\n</span></code></pre></section>
+<span class="km-code-line rx" data-km-source="1107">$end\n</span></code></pre><p>在同一控制会话中，<code>$source_level,get</code> 和有效的 <code>$source_level,set</code> 保留单点射频预热状态。更改电平后可直接发 <code>$measure_once</code>；下一点使用新设置重新采样，并按当前功率配置判断用户校准是否适用。</p>
+</section>
 
