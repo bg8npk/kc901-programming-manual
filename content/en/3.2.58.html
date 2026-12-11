@@ -128,4 +128,5 @@
 <pre class="km-code"><code><span class="km-code-line rx">$start,err_cmd\n</span>
 <span class="km-code-line rx">$error:Command input error!\n</span>
 <span class="km-code-line rx">$end\n</span></code></pre>
+<p><strong>Port polarity</strong></p><p>On fourth-generation firmware all calibration-kit parameters come from the selected Kit file. Each Kit file holds a single parameter set; it does not distinguish female and male standards.</p><p>The <code>$start,port_polarity</code> prompt in the calibration procedures is kept only for compatibility with older host software. It still needs a valid reply for the calibration to continue, but the reply does not affect the calibration result. One-port prompts accept <code>female</code> or <code>male</code>; two-port prompts also accept <code>f_m</code>. Both accept <code>female</code>, so host software can always reply <code>female</code>.</p>
 </section>

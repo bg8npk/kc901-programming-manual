@@ -128,4 +128,5 @@
 <pre class="km-code"><code><span class="km-code-line rx">$start,err_cmd\n</span>
 <span class="km-code-line rx">$error:Command input error!\n</span>
 <span class="km-code-line rx">$end\n</span></code></pre>
+<p><strong>端口极性</strong></p><p>第四代固件的校准件参数全部来自所选 Kit 文件。每个 Kit 文件只有一套参数，不区分阴性（female）和阳性（male）。</p><p>校准流程中的 <code>$start,port_polarity</code> 提示仅为兼容旧上位机而保留：仍须回复一个有效值，校准才会继续，但回复内容不影响校准结果。单端口提示接受 <code>female</code> 或 <code>male</code>，双端口提示另外接受 <code>f_m</code>。两种提示都接受 <code>female</code>，上位机固定回复 <code>female</code> 即可。</p>
 </section>
