@@ -243,7 +243,32 @@
 <p data-km-source="78">There are two ways to disconnect:</p>
 <p data-km-source="79">1. Send a disconnect command from the host. The source refers to "3.2.16 Exiting Remote-Control Mode"; the corresponding section in this edition is 3.2.19.</p>
 <p data-km-source="80">2. Press [SHIFT]+[MODE] on the KC901 to disconnect locally.</p>
-<p data-km-source="81">If the USB cable is accidentally unplugged or communication is interrupted for another reason, the KC901 does not detect the interruption automatically. Press [SHIFT]+[MODE] to terminate remote control. On fourth-generation KC901 instruments, use [SHIFT]+[HOME] instead.</p></section>
+<p data-km-source="81">If the USB cable is accidentally unplugged or communication is interrupted for another reason, the KC901 does not detect the interruption automatically. Press [SHIFT]+[MODE] to terminate remote control. On fourth-generation KC901 instruments, use [SHIFT]+[HOME] instead.</p>
+<p>On fourth-generation KC901X instruments connected over Ethernet, the host can reconnect and handshake again after the connection is interrupted; no key press on the instrument is needed (tested on firmware V1.9.2).</p>
+<p><strong>Do not disconnect while a user calibration is unfinished.</strong> When the connection closes, the instrument does not leave the calibration; it stays at the step it had reached (tested on firmware V1.9.2). A later calibration command then only returns the new confirmation prompt, and the following replies continue the old calibration's steps. For example, if the old calibration stopped at the SHORT step, replying yes goes straight to the LOAD step: the new calibration lacks the earlier standards and is not applied to sweeps (the frame header carries None Cal). If the old calibration stopped at the port-polarity prompt, replying yes returns nothing.</p>
+<p>To recover, reconnect, send the calibration command, reply no at the first confirmation prompt (the instrument returns $start,exit), and send the same calibration command again; the flow is then normal. Doing this when no calibration is left over does no harm. Replying no or exit at any prompt that waits for confirmation leaves the calibration, and the existing user calibration of that type is kept (tested with S11).</p>
+<pre class="km-code"><code><span class="km-code-line tx">$cal_user_s11,51,ss,100000000,200000000\n</span>
+<span class="km-code-line rx">$start,s11_cal_confirm\n</span>
+<span class="km-code-line rx">$******S11 Calibration******\n</span>
+<span class="km-code-line rx">$Do you want to calibrate the device?[Yes/no]\n</span>
+<span class="km-code-line rx">$end\n</span>
+<span class="km-code-line tx">$no\n</span>
+<span class="km-code-line rx">$start,exit\n</span>
+<span class="km-code-line rx">$Exit calibration\n</span>
+<span class="km-code-line rx">$end\n</span>
+<span class="km-code-line tx">$cal_user_s11,51,ss,100000000,200000000\n</span>
+<span class="km-code-line rx">$start,s11_cal_confirm\n</span>
+<span class="km-code-line rx">$******S11 Calibration******\n</span>
+<span class="km-code-line rx">$Do you want to calibrate the device?[Yes/no]\n</span>
+<span class="km-code-line rx">$end\n</span>
+<span class="km-code-line tx">$yes\n</span>
+<span class="km-code-line rx">$start,s11_cal_wait\n</span>
+<span class="km-code-line rx">$ waiting for the circuit to be stability...\n</span>
+<span class="km-code-line rx">$end\n</span>
+<span class="km-code-line rx">$start,port_polarity\n</span>
+<span class="km-code-line rx">$Enter female or male to specify the polarity of the PORT1:\n</span>
+<span class="km-code-line rx">$end\n</span></code></pre>
+</section>
 <section class="km-section" id="kc901-sec-2-6" aria-labelledby="kc901-sec-2-6-heading"><h3 id="kc901-sec-2-6-heading" data-km-source="82">2.6 Stopping Data Output</h3>
 <p data-km-source="83">To stop an operation while the KC901 is returning continuous data, send [Ctrl]+[C] from the host (hexadecimal 0x03). The KC901 stops executing the commands it has received, finishes transmitting all data already measured but not yet fully sent, and then stops returning data.</p>
 <p data-km-source="84">Note:</p>
@@ -1257,6 +1282,7 @@
 <pre class="km-code"><code><span class="km-code-line rx" data-km-source="679">$start,exit\n</span>
 <span class="km-code-line rx" data-km-source="680">$Exit calibration\n</span>
 <span class="km-code-line rx" data-km-source="681">$end\n</span></code></pre>
+<p>Replying <code>no</code> at any prompt that waits for confirmation has the same effect and returns the same reply. Do not disconnect while a calibration is unfinished, or a later calibration may skip standards; see <a href="#kc901-sec-2-5">2.5</a> for the recovery.</p>
 </section>
 <section class="km-section" id="kc901-sec-3-2-29" aria-labelledby="kc901-sec-3-2-29-heading"><h4 id="kc901-sec-3-2-29-heading" data-km-source="682">3.2.29 S22 Calibration (Fourth-Generation KC901X)</h4>
 <div class="km-table-wrap" tabindex="0" role="region" aria-label="3.2.29 S22 Calibration (Fourth-Generation KC901X) table"><table>
@@ -1329,6 +1355,7 @@
 <pre class="km-code"><code><span class="km-code-line rx" data-km-source="725">$start,exit\n</span>
 <span class="km-code-line rx" data-km-source="726">$Exit calibration\n</span>
 <span class="km-code-line rx" data-km-source="727">$end\n</span></code></pre>
+<p>Replying <code>no</code> at any prompt that waits for confirmation has the same effect and returns the same reply. Do not disconnect while a calibration is unfinished, or a later calibration may skip standards; see <a href="#kc901-sec-2-5">2.5</a> for the recovery.</p>
 </section>
 <section class="km-section" id="kc901-sec-3-2-30" aria-labelledby="kc901-sec-3-2-30-heading"><h4 id="kc901-sec-3-2-30-heading" data-km-source="728">3.2.30 S21 Response Calibration (Fourth-Generation KC901X)</h4>
 <div class="km-table-wrap" tabindex="0" role="region" aria-label="3.2.30 S21 Response Calibration (Fourth-Generation KC901X) table"><table>
@@ -1388,6 +1415,7 @@
 <pre class="km-code"><code><span class="km-code-line rx" data-km-source="763">$start,exit\n</span>
 <span class="km-code-line rx" data-km-source="764">$Exit calibration\n</span>
 <span class="km-code-line rx" data-km-source="765">$end\n</span></code></pre>
+<p>Replying <code>no</code> at any prompt that waits for confirmation has the same effect and returns the same reply. Do not disconnect while a calibration is unfinished, or a later calibration may skip standards; see <a href="#kc901-sec-2-5">2.5</a> for the recovery.</p>
 </section>
 <section class="km-section" id="kc901-sec-3-2-31" aria-labelledby="kc901-sec-3-2-31-heading"><h4 id="kc901-sec-3-2-31-heading" data-km-source="766">3.2.31 S21 Response and Isolation Calibration (Fourth-Generation KC901X)</h4>
 <div class="km-table-wrap" tabindex="0" role="region" aria-label="3.2.31 S21 Response and Isolation Calibration (Fourth-Generation KC901X) table"><table>
@@ -1454,6 +1482,7 @@
 <pre class="km-code"><code><span class="km-code-line rx" data-km-source="805">$start,exit\n</span>
 <span class="km-code-line rx" data-km-source="806">$Exit calibration\n</span>
 <span class="km-code-line rx" data-km-source="807">$end\n</span></code></pre>
+<p>Replying <code>no</code> at any prompt that waits for confirmation has the same effect and returns the same reply. Do not disconnect while a calibration is unfinished, or a later calibration may skip standards; see <a href="#kc901-sec-2-5">2.5</a> for the recovery.</p>
 </section>
 <section class="km-section" id="kc901-sec-3-2-32" aria-labelledby="kc901-sec-3-2-32-heading"><h4 id="kc901-sec-3-2-32-heading" data-km-source="808">3.2.32 S21 Enhanced Response Calibration (Fourth-Generation KC901X)</h4>
 <div class="km-table-wrap" tabindex="0" role="region" aria-label="3.2.32 S21 Enhanced Response Calibration (Fourth-Generation KC901X) table"><table>
@@ -1539,6 +1568,7 @@
 <pre class="km-code"><code><span class="km-code-line rx" data-km-source="859">$start,exit\n</span>
 <span class="km-code-line rx" data-km-source="860">$Exit calibration\n</span>
 <span class="km-code-line rx" data-km-source="861">$end\n</span></code></pre>
+<p>Replying <code>no</code> at any prompt that waits for confirmation has the same effect and returns the same reply. Do not disconnect while a calibration is unfinished, or a later calibration may skip standards; see <a href="#kc901-sec-2-5">2.5</a> for the recovery.</p>
 </section>
 <section class="km-section" id="kc901-sec-3-2-33" aria-labelledby="kc901-sec-3-2-33-heading"><h4 id="kc901-sec-3-2-33-heading" data-km-source="862">3.2.33 S12 Response Calibration (Fourth-Generation KC901X)</h4>
 <div class="km-table-wrap" tabindex="0" role="region" aria-label="3.2.33 S12 Response Calibration (Fourth-Generation KC901X) table"><table>
@@ -1600,6 +1630,7 @@
 <pre class="km-code"><code><span class="km-code-line rx" data-km-source="897">$start,exit\n</span>
 <span class="km-code-line rx" data-km-source="898">$Exit calibration\n</span>
 <span class="km-code-line rx" data-km-source="899">$end\n</span></code></pre>
+<p>Replying <code>no</code> at any prompt that waits for confirmation has the same effect and returns the same reply. Do not disconnect while a calibration is unfinished, or a later calibration may skip standards; see <a href="#kc901-sec-2-5">2.5</a> for the recovery.</p>
 </section>
 <section class="km-section" id="kc901-sec-3-2-34" aria-labelledby="kc901-sec-3-2-34-heading"><h4 id="kc901-sec-3-2-34-heading" data-km-source="900">3.2.34 S12 Response and Isolation Calibration (Fourth-Generation KC901X)</h4>
 <div class="km-table-wrap" tabindex="0" role="region" aria-label="3.2.34 S12 Response and Isolation Calibration (Fourth-Generation KC901X) table"><table>
@@ -1666,6 +1697,7 @@
 <pre class="km-code"><code><span class="km-code-line rx" data-km-source="939">$start,exit\n</span>
 <span class="km-code-line rx" data-km-source="940">$Exit calibration\n</span>
 <span class="km-code-line rx" data-km-source="941">$end\n</span></code></pre>
+<p>Replying <code>no</code> at any prompt that waits for confirmation has the same effect and returns the same reply. Do not disconnect while a calibration is unfinished, or a later calibration may skip standards; see <a href="#kc901-sec-2-5">2.5</a> for the recovery.</p>
 </section>
 <section class="km-section" id="kc901-sec-3-2-35" aria-labelledby="kc901-sec-3-2-35-heading"><h4 id="kc901-sec-3-2-35-heading" data-km-source="942">3.2.35 S12 Enhanced Response Calibration (Fourth-Generation KC901X)</h4>
 <div class="km-table-wrap" tabindex="0" role="region" aria-label="3.2.35 S12 Enhanced Response Calibration (Fourth-Generation KC901X) table"><table>
@@ -1749,6 +1781,7 @@
 <pre class="km-code"><code><span class="km-code-line rx" data-km-source="993">$start,exit\n</span>
 <span class="km-code-line rx" data-km-source="994">$Exit calibration\n</span>
 <span class="km-code-line rx" data-km-source="995">$end\n</span></code></pre>
+<p>Replying <code>no</code> at any prompt that waits for confirmation has the same effect and returns the same reply. Do not disconnect while a calibration is unfinished, or a later calibration may skip standards; see <a href="#kc901-sec-2-5">2.5</a> for the recovery.</p>
 </section>
 <section class="km-section" id="kc901-sec-3-2-36" aria-labelledby="kc901-sec-3-2-36-heading"><h4 id="kc901-sec-3-2-36-heading" data-km-source="996">3.2.36 Full Two-Port Calibration (Fourth-Generation KC901X)</h4>
 <div class="km-table-wrap" tabindex="0" role="region" aria-label="3.2.36 Full Two-Port Calibration (Fourth-Generation KC901X) table"><table>
@@ -1850,6 +1883,7 @@
 <pre class="km-code"><code><span class="km-code-line rx" data-km-source="1059">$start,exit\n</span>
 <span class="km-code-line rx" data-km-source="1060">$Exit calibration\n</span>
 <span class="km-code-line rx" data-km-source="1061">$end\n</span></code></pre>
+<p>Replying <code>no</code> at any prompt that waits for confirmation has the same effect and returns the same reply. Do not disconnect while a calibration is unfinished, or a later calibration may skip standards; see <a href="#kc901-sec-2-5">2.5</a> for the recovery.</p>
 </section>
 <section class="km-section" id="kc901-sec-3-2-37" aria-labelledby="kc901-sec-3-2-37-heading"><h4 id="kc901-sec-3-2-37-heading" data-km-source="1062">3.2.37 Reading System Warnings</h4>
 <div class="km-table-wrap" tabindex="0" role="region" aria-label="3.2.37 Reading System Warnings table"><table>
@@ -1873,7 +1907,9 @@
 <pre class="km-code"><code><span class="km-code-line tx" data-km-source="1072">$getstatus\n</span>
 <span class="km-code-line rx" data-km-source="1073">$start,err_BatVolLow</span>
 <span class="km-code-line rx" data-km-source="1074">$error:Low battery!</span>
-<span class="km-code-line rx" data-km-source="1075">$end</span></code></pre></section>
+<span class="km-code-line rx" data-km-source="1075">$end</span></code></pre>
+<p>Note: fourth-generation KC901X firmware (up to V1.9.2) does not implement this command; it returns the command error <code>$start,err_cmd</code>, see <a href="#kc901-sec-3-4-1">3.4.1</a>.</p>
+</section>
 <section class="km-section" id="kc901-sec-3-2-38" aria-labelledby="kc901-sec-3-2-38-heading"><h4 id="kc901-sec-3-2-38-heading" data-km-source="1076">3.2.38 Clearing System Warning Flags</h4>
 <div class="km-table-wrap" tabindex="0" role="region" aria-label="3.2.38 Clearing System Warning Flags table"><table>
 <caption>3.2.38 Clearing System Warning Flags — reference table</caption>
@@ -1894,6 +1930,7 @@
 <p data-km-source="1084">This command returns no response.</p>
 <p data-km-source="1085">Example:</p>
 <pre class="km-code"><code><span class="km-code-line tx" data-km-source="1086">$clearstatus\n</span></code></pre>
+<p>Note: fourth-generation KC901X firmware (up to V1.9.2) does not implement this command; it returns the command error <code>$start,err_cmd</code>, see <a href="#kc901-sec-3-4-1">3.4.1</a>.</p>
 </section>
 <section class="km-section" id="kc901-sec-3-2-39" aria-labelledby="kc901-sec-3-2-39-heading"><h4 id="kc901-sec-3-2-39-heading" data-km-source="1087">3.2.39 Signal Source Amplitude (Fourth-Generation KC901X)</h4>
 <div class="km-table-wrap" tabindex="0" role="region" aria-label="3.2.39 Signal Source Amplitude (Fourth-Generation KC901X) table"><table>
@@ -2132,6 +2169,7 @@
 <pre class="km-code"><code><span class="km-code-line rx" data-km-source="1222">$start,exit\n</span>
 <span class="km-code-line rx" data-km-source="1223">$Exit calibration\n</span>
 <span class="km-code-line rx" data-km-source="1224">$end\n</span></code></pre>
+<p>Replying <code>no</code> at any prompt that waits for confirmation has the same effect and returns the same reply. Do not disconnect while a calibration is unfinished, or a later calibration may skip standards; see <a href="#kc901-sec-2-5">2.5</a> for the recovery.</p>
 </section>
 <section class="km-section" id="kc901-sec-3-2-45" aria-labelledby="kc901-sec-3-2-45-heading"><h4 id="kc901-sec-3-2-45-heading" data-km-source="1225">3.2.45 Frequency-List S22 User Calibration (Fourth-Generation KC901X)</h4>
 <div class="km-table-wrap" tabindex="0" role="region" aria-label="3.2.45 Frequency-List S22 User Calibration (Fourth-Generation KC901X) table"><table>
@@ -2200,6 +2238,7 @@
 <pre class="km-code"><code><span class="km-code-line rx" data-km-source="1264">$start,exit\n</span>
 <span class="km-code-line rx" data-km-source="1265">$Exit calibration\n</span>
 <span class="km-code-line rx" data-km-source="1266">$end\n</span></code></pre>
+<p>Replying <code>no</code> at any prompt that waits for confirmation has the same effect and returns the same reply. Do not disconnect while a calibration is unfinished, or a later calibration may skip standards; see <a href="#kc901-sec-2-5">2.5</a> for the recovery.</p>
 </section>
 <section class="km-section" id="kc901-sec-3-2-46" aria-labelledby="kc901-sec-3-2-46-heading"><h4 id="kc901-sec-3-2-46-heading" data-km-source="1267">3.2.46 Frequency-List S21 Response Calibration (Fourth-Generation KC901X)</h4>
 <div class="km-table-wrap" tabindex="0" role="region" aria-label="3.2.46 Frequency-List S21 Response Calibration (Fourth-Generation KC901X) table"><table>
@@ -2255,6 +2294,7 @@
 <pre class="km-code"><code><span class="km-code-line rx" data-km-source="1298">$start,exit\n</span>
 <span class="km-code-line rx" data-km-source="1299">$Exit calibration\n</span>
 <span class="km-code-line rx" data-km-source="1300">$end\n</span></code></pre>
+<p>Replying <code>no</code> at any prompt that waits for confirmation has the same effect and returns the same reply. Do not disconnect while a calibration is unfinished, or a later calibration may skip standards; see <a href="#kc901-sec-2-5">2.5</a> for the recovery.</p>
 </section>
 <section class="km-section" id="kc901-sec-3-2-47" aria-labelledby="kc901-sec-3-2-47-heading"><h4 id="kc901-sec-3-2-47-heading" data-km-source="1301">3.2.47 Frequency-List S12 Response Calibration (Fourth-Generation KC901X)</h4>
 <div class="km-table-wrap" tabindex="0" role="region" aria-label="3.2.47 Frequency-List S12 Response Calibration (Fourth-Generation KC901X) table"><table>
@@ -2312,6 +2352,7 @@
 <pre class="km-code"><code><span class="km-code-line rx" data-km-source="1332">$start,exit\n</span>
 <span class="km-code-line rx" data-km-source="1333">$Exit calibration\n</span>
 <span class="km-code-line rx" data-km-source="1334">$end\n</span></code></pre>
+<p>Replying <code>no</code> at any prompt that waits for confirmation has the same effect and returns the same reply. Do not disconnect while a calibration is unfinished, or a later calibration may skip standards; see <a href="#kc901-sec-2-5">2.5</a> for the recovery.</p>
 </section>
 <section class="km-section" id="kc901-sec-3-2-48" aria-labelledby="kc901-sec-3-2-48-heading"><h4 id="kc901-sec-3-2-48-heading" data-km-source="1335">3.2.48 Frequency-List S21 Response and Isolation Calibration (Fourth-Generation KC901X)</h4>
 <div class="km-table-wrap" tabindex="0" role="region" aria-label="3.2.48 Frequency-List S21 Response and Isolation Calibration (Fourth-Generation KC901X) table"><table>
@@ -2373,7 +2414,9 @@
 
 <pre class="km-code"><code><span class="km-code-line rx" data-km-source="1370">$start,exit\n</span>
 <span class="km-code-line rx" data-km-source="1371">$Exit calibration\n</span>
-<span class="km-code-line rx" data-km-source="1372">$end\n</span></code></pre></section>
+<span class="km-code-line rx" data-km-source="1372">$end\n</span></code></pre>
+<p>Replying <code>no</code> at any prompt that waits for confirmation has the same effect and returns the same reply. Do not disconnect while a calibration is unfinished, or a later calibration may skip standards; see <a href="#kc901-sec-2-5">2.5</a> for the recovery.</p>
+</section>
 <section class="km-section" id="kc901-sec-3-2-49" aria-labelledby="kc901-sec-3-2-49-heading"><h4 id="kc901-sec-3-2-49-heading" data-km-source="1373">3.2.49 Frequency-List S12 Response and Isolation Calibration (Fourth-Generation KC901X)</h4>
 <div class="km-table-wrap" tabindex="0" role="region" aria-label="3.2.49 Frequency-List S12 Response and Isolation Calibration (Fourth-Generation KC901X) table"><table>
 <caption>3.2.49 Frequency-List S12 Response and Isolation Calibration (Fourth-Generation KC901X) — reference table</caption>
@@ -2433,7 +2476,9 @@
 
 <pre class="km-code"><code><span class="km-code-line rx" data-km-source="1408">$start,exit\n</span>
 <span class="km-code-line rx" data-km-source="1409">$Exit calibration\n</span>
-<span class="km-code-line rx" data-km-source="1410">$end\n</span></code></pre></section>
+<span class="km-code-line rx" data-km-source="1410">$end\n</span></code></pre>
+<p>Replying <code>no</code> at any prompt that waits for confirmation has the same effect and returns the same reply. Do not disconnect while a calibration is unfinished, or a later calibration may skip standards; see <a href="#kc901-sec-2-5">2.5</a> for the recovery.</p>
+</section>
 <section class="km-section" id="kc901-sec-3-2-50" aria-labelledby="kc901-sec-3-2-50-heading"><h4 id="kc901-sec-3-2-50-heading" data-km-source="1411">3.2.50 Frequency-List S21 Enhanced Response Calibration (Fourth-Generation KC901X)</h4>
 <div class="km-table-wrap" tabindex="0" role="region" aria-label="3.2.50 Frequency-List S21 Enhanced Response Calibration (Fourth-Generation KC901X) table"><table>
 <caption>3.2.50 Frequency-List S21 Enhanced Response Calibration (Fourth-Generation KC901X) — reference table</caption>
@@ -2513,7 +2558,9 @@
 
 <pre class="km-code"><code><span class="km-code-line rx" data-km-source="1458">$start,exit\n</span>
 <span class="km-code-line rx" data-km-source="1459">$Exit calibration\n</span>
-<span class="km-code-line rx" data-km-source="1460">$end\n</span></code></pre></section>
+<span class="km-code-line rx" data-km-source="1460">$end\n</span></code></pre>
+<p>Replying <code>no</code> at any prompt that waits for confirmation has the same effect and returns the same reply. Do not disconnect while a calibration is unfinished, or a later calibration may skip standards; see <a href="#kc901-sec-2-5">2.5</a> for the recovery.</p>
+</section>
 <section class="km-section" id="kc901-sec-3-2-51" aria-labelledby="kc901-sec-3-2-51-heading"><h4 id="kc901-sec-3-2-51-heading" data-km-source="1461">3.2.51 Frequency-List S12 Enhanced Response Calibration (Fourth-Generation KC901X)</h4>
 <div class="km-table-wrap" tabindex="0" role="region" aria-label="3.2.51 Frequency-List S12 Enhanced Response Calibration (Fourth-Generation KC901X) table"><table>
 <caption>3.2.51 Frequency-List S12 Enhanced Response Calibration (Fourth-Generation KC901X) — reference table</caption>
@@ -2591,7 +2638,9 @@
 
 <pre class="km-code"><code><span class="km-code-line rx" data-km-source="1508">$start,exit\n</span>
 <span class="km-code-line rx" data-km-source="1509">$Exit calibration\n</span>
-<span class="km-code-line rx" data-km-source="1510">$end\n</span></code></pre></section>
+<span class="km-code-line rx" data-km-source="1510">$end\n</span></code></pre>
+<p>Replying <code>no</code> at any prompt that waits for confirmation has the same effect and returns the same reply. Do not disconnect while a calibration is unfinished, or a later calibration may skip standards; see <a href="#kc901-sec-2-5">2.5</a> for the recovery.</p>
+</section>
 <section class="km-section" id="kc901-sec-3-2-52" aria-labelledby="kc901-sec-3-2-52-heading"><h4 id="kc901-sec-3-2-52-heading" data-km-source="1511">3.2.52 Frequency-List Full Two-Port Calibration (Fourth-Generation KC901X)</h4>
 <div class="km-table-wrap" tabindex="0" role="region" aria-label="3.2.52 Frequency-List Full Two-Port Calibration (Fourth-Generation KC901X) table"><table>
 <caption>3.2.52 Frequency-List Full Two-Port Calibration (Fourth-Generation KC901X) — reference table</caption>
@@ -2687,7 +2736,9 @@
 
 <pre class="km-code"><code><span class="km-code-line rx" data-km-source="1570">$start,exit\n</span>
 <span class="km-code-line rx" data-km-source="1571">$Exit calibration\n</span>
-<span class="km-code-line rx" data-km-source="1572">$end\n</span></code></pre></section>
+<span class="km-code-line rx" data-km-source="1572">$end\n</span></code></pre>
+<p>Replying <code>no</code> at any prompt that waits for confirmation has the same effect and returns the same reply. Do not disconnect while a calibration is unfinished, or a later calibration may skip standards; see <a href="#kc901-sec-2-5">2.5</a> for the recovery.</p>
+</section>
 <section class="km-section" id="kc901-sec-3-2-53" aria-labelledby="kc901-sec-3-2-53-heading"><h4 id="kc901-sec-3-2-53-heading" data-km-source="1573">3.2.53 S11 User Calibration (Third-Generation KC901X — Not Supported Remotely)</h4>
 <p>Third-generation KC901X instruments do not support user calibration in remote-control mode. The user calibration commands and interactive procedures previously listed here do not apply to remote operation and have been removed. This section number is retained for reference.</p></section>
 <section class="km-section" id="kc901-sec-3-2-54" aria-labelledby="kc901-sec-3-2-54-heading"><h4 id="kc901-sec-3-2-54-heading" data-km-source="1615">3.2.54 S21 User Calibration (Third-Generation KC901X — Not Supported Remotely)</h4>
@@ -2864,7 +2915,7 @@
 
 </section>
 <section class="km-section" id="kc901-sec-3-2-58" aria-labelledby="kc901-sec-3-2-58-heading"><h4 id="kc901-sec-3-2-58-heading">3.2.58 Kit File Commands (Fourth-Generation KC901X)</h4>
-<p>The following commands manage Kit files stored in fourth-generation 901X instruments. Commands start with <code>$</code> and end with a newline <code>\n</code>; parameters are separated by commas. Kit file names must include the <code>.kit</code> suffix. The instrument can store up to 21 Kit files, including <code>default.kit</code>.</p>
+<p>The following commands manage Kit files stored in fourth-generation 901X instruments. Commands start with <code>$</code> and end with a newline <code>\n</code>; parameters are separated by commas. Kit file names must include the <code>.kit</code> suffix; without it, firmware V1.9.2 returns <code>$start,err_par1</code> and earlier firmware returns nothing. The instrument can store up to 21 Kit files, including <code>default.kit</code>.</p>
 <div class="km-table-wrap" tabindex="0" role="region" aria-label="3.2.58 Kit File Commands (Fourth-Generation KC901X) table"><table>
 <caption>3.2.58 Kit File Commands (Fourth-Generation KC901X) — reference table</caption>
 <tbody>
@@ -3057,6 +3108,7 @@
 <p><strong>Resume a mode.</strong> Send run after stop. The instrument can reuse a ready RF configuration. A mode, bandwidth, LO or calibration change, or waking from sleep, can require setup. After disconnect or $local, reacquire control before sending measurement commands.</p>
 <p><strong>Zero span.</strong> An ordinary run with a count of 1 continuously samples one frequency. The stream has one $start, one line per reading, and no trailing $end. On a zero-span path supporting direct switching, a valid next run switches at a sample boundary. An invalid request leaves acquisition running. Use the next measurement header as the boundary. Zero span excludes enrescal and full2portcal. For one reading see <a href="#kc901-sec-3-3-20">3.3.20</a>.</p>
 <p><strong>Frequency lists.</strong> Upload the list as in <a href="#kc901-sec-3-2-43">3.2.43</a> and wait for the acceptance frame before sending the corresponding sweep_list command. List run uses upload order and defaults to the full list. Optional trailing indices select a subrange. After the frame, repeat run or switch directly to ordinary sweeps.</p>
+<p><strong>Timeouts for long sweeps.</strong> Sweep data is sent while the sweep runs. With many points and an enhanced-response or full two-port calibration, one sweep can take a long time (tested on firmware V1.9.2: 10001-point S12 enrescal about 35 s, syscal about 7 s). Time out on how long no new data has arrived, not on the total time of the sweep.</p>
 </section>
 <section class="km-section" id="kc901-sec-3-3-1" aria-labelledby="kc901-sec-3-3-1-heading"><h4 id="kc901-sec-3-3-1-heading" data-km-source="1766">3.3.1 S11 Measurements (Fourth-Generation KC901X)</h4>
 <p>For fourth-generation firmware supporting direct run, see <a href="#kc901-sec-3-3">3.3</a> for switching, cancellation and compatibility with older firmware.</p>
@@ -6100,7 +6152,32 @@
 <p data-km-source="78">断开方式有两种：</p>
 <p data-km-source="79">1、上位机发送命令断开，详见：3.2.19 退出远程控制模式。</p>
 <p data-km-source="80">2、在901上按下[SHIFT]+[MODE]按键主动断开。</p>
-<p data-km-source="81">如果在通信中意外拔出USB插头或者因其它原因中断通信，901不会自动识别，仍需通过[SHIFT]+[MODE]按键来终止。(第4代KC901断开按键为[SHIFT]+[HOME])</p></section>
+<p data-km-source="81">如果在通信中意外拔出USB插头或者因其它原因中断通信，901不会自动识别，仍需通过[SHIFT]+[MODE]按键来终止。(第4代KC901断开按键为[SHIFT]+[HOME])</p>
+<p>第四代KC901X通过网口连接时，连接中断后可以直接重新连接并握手，无需在仪器上按键（固件V1.9.2实测）。</p>
+<p><strong>不要在用户校准未完成时断开连接。</strong>连接断开后，仪器不会退出校准，而是停在已到达的步骤（固件V1.9.2实测）。此后再发送校准指令，仪器只返回新的确认提示，之后的回复会接着旧校准的步骤执行：例如旧校准停在SHORT步骤时，回复yes后直接进入LOAD步骤，新校准缺少前面的标准件，扫描时不会被采用（帧头带None Cal）；旧校准停在端口极性提示时，回复yes后没有任何回包。</p>
+<p>处理方法：重新连接后发送校准指令，在第一个确认提示处回复no，仪器返回$start,exit；再发送一次同一条校准指令，此后流程正常。没有残留校准时这样做也没有副作用。在任何等待确认的提示处回复no或exit都会退出校准，该类原有的用户校准保留不变（S11实测）。</p>
+<pre class="km-code"><code><span class="km-code-line tx">$cal_user_s11,51,ss,100000000,200000000\n</span>
+<span class="km-code-line rx">$start,s11_cal_confirm\n</span>
+<span class="km-code-line rx">$******S11 Calibration******\n</span>
+<span class="km-code-line rx">$Do you want to calibrate the device?[Yes/no]\n</span>
+<span class="km-code-line rx">$end\n</span>
+<span class="km-code-line tx">$no\n</span>
+<span class="km-code-line rx">$start,exit\n</span>
+<span class="km-code-line rx">$Exit calibration\n</span>
+<span class="km-code-line rx">$end\n</span>
+<span class="km-code-line tx">$cal_user_s11,51,ss,100000000,200000000\n</span>
+<span class="km-code-line rx">$start,s11_cal_confirm\n</span>
+<span class="km-code-line rx">$******S11 Calibration******\n</span>
+<span class="km-code-line rx">$Do you want to calibrate the device?[Yes/no]\n</span>
+<span class="km-code-line rx">$end\n</span>
+<span class="km-code-line tx">$yes\n</span>
+<span class="km-code-line rx">$start,s11_cal_wait\n</span>
+<span class="km-code-line rx">$ waiting for the circuit to be stability...\n</span>
+<span class="km-code-line rx">$end\n</span>
+<span class="km-code-line rx">$start,port_polarity\n</span>
+<span class="km-code-line rx">$Enter female or male to specify the polarity of the PORT1:\n</span>
+<span class="km-code-line rx">$end\n</span></code></pre>
+</section>
 <section class="km-section" id="kc901-sec-2-6-zh" aria-labelledby="kc901-sec-2-6-heading-zh"><h3 id="kc901-sec-2-6-heading-zh" data-km-source="82">2.6终止数据返回</h3>
 <p data-km-source="83">在901有连续的数据返回时，如果需要终止目前操作，需要在上位机采用组合键[Ctrl]+[C](也就是16进制的0x03)，此时901会终止执行已经收到的命令，并将已经测到，但尚未发送完毕的数据全部发完，然后停止返回数据。</p>
 <p data-km-source="84">注意：</p>
@@ -7114,6 +7191,7 @@
 <pre class="km-code"><code><span class="km-code-line rx" data-km-source="679">$start,exit\n</span>
 <span class="km-code-line rx" data-km-source="680">$Exit calibration\n</span>
 <span class="km-code-line rx" data-km-source="681">$end\n</span></code></pre>
+<p>在任何等待确认的提示处回复 <code>no</code> 效果相同，回包也相同。校准未完成时不要断开连接，否则之后的校准可能跳过标准件，处理方法见 <a href="#kc901-sec-2-5-zh">2.5</a>。</p>
 </section>
 <section class="km-section" id="kc901-sec-3-2-29-zh" aria-labelledby="kc901-sec-3-2-29-heading-zh"><h4 id="kc901-sec-3-2-29-heading-zh" data-km-source="682">3.2.29 S22校准（第四代KC901X）</h4>
 <div class="km-table-wrap" tabindex="0" role="region" aria-label="3.2.29 S22校准（第四代KC901X） 参数表"><table>
@@ -7186,6 +7264,7 @@
 <pre class="km-code"><code><span class="km-code-line rx" data-km-source="725">$start,exit\n</span>
 <span class="km-code-line rx" data-km-source="726">$Exit calibration\n</span>
 <span class="km-code-line rx" data-km-source="727">$end\n</span></code></pre>
+<p>在任何等待确认的提示处回复 <code>no</code> 效果相同，回包也相同。校准未完成时不要断开连接，否则之后的校准可能跳过标准件，处理方法见 <a href="#kc901-sec-2-5-zh">2.5</a>。</p>
 </section>
 <section class="km-section" id="kc901-sec-3-2-30-zh" aria-labelledby="kc901-sec-3-2-30-heading-zh"><h4 id="kc901-sec-3-2-30-heading-zh" data-km-source="728">3.2.30 S21响应校准（第四代KC901X）</h4>
 <div class="km-table-wrap" tabindex="0" role="region" aria-label="3.2.30 S21响应校准（第四代KC901X） 参数表"><table>
@@ -7245,6 +7324,7 @@
 <pre class="km-code"><code><span class="km-code-line rx" data-km-source="763">$start,exit\n</span>
 <span class="km-code-line rx" data-km-source="764">$Exit calibration\n</span>
 <span class="km-code-line rx" data-km-source="765">$end\n</span></code></pre>
+<p>在任何等待确认的提示处回复 <code>no</code> 效果相同，回包也相同。校准未完成时不要断开连接，否则之后的校准可能跳过标准件，处理方法见 <a href="#kc901-sec-2-5-zh">2.5</a>。</p>
 </section>
 <section class="km-section" id="kc901-sec-3-2-31-zh" aria-labelledby="kc901-sec-3-2-31-heading-zh"><h4 id="kc901-sec-3-2-31-heading-zh" data-km-source="766">3.2.31 S21响应加隔离校准（第四代KC901X）</h4>
 <div class="km-table-wrap" tabindex="0" role="region" aria-label="3.2.31 S21响应加隔离校准（第四代KC901X） 参数表"><table>
@@ -7311,6 +7391,7 @@
 <pre class="km-code"><code><span class="km-code-line rx" data-km-source="805">$start,exit\n</span>
 <span class="km-code-line rx" data-km-source="806">$Exit calibration\n</span>
 <span class="km-code-line rx" data-km-source="807">$end\n</span></code></pre>
+<p>在任何等待确认的提示处回复 <code>no</code> 效果相同，回包也相同。校准未完成时不要断开连接，否则之后的校准可能跳过标准件，处理方法见 <a href="#kc901-sec-2-5-zh">2.5</a>。</p>
 </section>
 <section class="km-section" id="kc901-sec-3-2-32-zh" aria-labelledby="kc901-sec-3-2-32-heading-zh"><h4 id="kc901-sec-3-2-32-heading-zh" data-km-source="808">3.2.32 S21增强响应校准（第四代KC901X）</h4>
 <div class="km-table-wrap" tabindex="0" role="region" aria-label="3.2.32 S21增强响应校准（第四代KC901X） 参数表"><table>
@@ -7396,6 +7477,7 @@
 <pre class="km-code"><code><span class="km-code-line rx" data-km-source="859">$start,exit\n</span>
 <span class="km-code-line rx" data-km-source="860">$Exit calibration\n</span>
 <span class="km-code-line rx" data-km-source="861">$end\n</span></code></pre>
+<p>在任何等待确认的提示处回复 <code>no</code> 效果相同，回包也相同。校准未完成时不要断开连接，否则之后的校准可能跳过标准件，处理方法见 <a href="#kc901-sec-2-5-zh">2.5</a>。</p>
 </section>
 <section class="km-section" id="kc901-sec-3-2-33-zh" aria-labelledby="kc901-sec-3-2-33-heading-zh"><h4 id="kc901-sec-3-2-33-heading-zh" data-km-source="862">3.2.33 S12响应校准（第四代KC901X）</h4>
 <div class="km-table-wrap" tabindex="0" role="region" aria-label="3.2.33 S12响应校准（第四代KC901X） 参数表"><table>
@@ -7457,6 +7539,7 @@
 <pre class="km-code"><code><span class="km-code-line rx" data-km-source="897">$start,exit\n</span>
 <span class="km-code-line rx" data-km-source="898">$Exit calibration\n</span>
 <span class="km-code-line rx" data-km-source="899">$end\n</span></code></pre>
+<p>在任何等待确认的提示处回复 <code>no</code> 效果相同，回包也相同。校准未完成时不要断开连接，否则之后的校准可能跳过标准件，处理方法见 <a href="#kc901-sec-2-5-zh">2.5</a>。</p>
 </section>
 <section class="km-section" id="kc901-sec-3-2-34-zh" aria-labelledby="kc901-sec-3-2-34-heading-zh"><h4 id="kc901-sec-3-2-34-heading-zh" data-km-source="900">3.2.34 S12响应加隔离校准（第四代KC901X）</h4>
 <div class="km-table-wrap" tabindex="0" role="region" aria-label="3.2.34 S12响应加隔离校准（第四代KC901X） 参数表"><table>
@@ -7523,6 +7606,7 @@
 <pre class="km-code"><code><span class="km-code-line rx" data-km-source="939">$start,exit\n</span>
 <span class="km-code-line rx" data-km-source="940">$Exit calibration\n</span>
 <span class="km-code-line rx" data-km-source="941">$end\n</span></code></pre>
+<p>在任何等待确认的提示处回复 <code>no</code> 效果相同，回包也相同。校准未完成时不要断开连接，否则之后的校准可能跳过标准件，处理方法见 <a href="#kc901-sec-2-5-zh">2.5</a>。</p>
 </section>
 <section class="km-section" id="kc901-sec-3-2-35-zh" aria-labelledby="kc901-sec-3-2-35-heading-zh"><h4 id="kc901-sec-3-2-35-heading-zh" data-km-source="942">3.2.35 S12增强响应校准（第四代KC901X）</h4>
 <div class="km-table-wrap" tabindex="0" role="region" aria-label="3.2.35 S12增强响应校准（第四代KC901X） 参数表"><table>
@@ -7606,6 +7690,7 @@
 <pre class="km-code"><code><span class="km-code-line rx" data-km-source="993">$start,exit\n</span>
 <span class="km-code-line rx" data-km-source="994">$Exit calibration\n</span>
 <span class="km-code-line rx" data-km-source="995">$end\n</span></code></pre>
+<p>在任何等待确认的提示处回复 <code>no</code> 效果相同，回包也相同。校准未完成时不要断开连接，否则之后的校准可能跳过标准件，处理方法见 <a href="#kc901-sec-2-5-zh">2.5</a>。</p>
 </section>
 <section class="km-section" id="kc901-sec-3-2-36-zh" aria-labelledby="kc901-sec-3-2-36-heading-zh"><h4 id="kc901-sec-3-2-36-heading-zh" data-km-source="996">3.2.36 全双端口校准（第四代KC901X）</h4>
 <div class="km-table-wrap" tabindex="0" role="region" aria-label="3.2.36 全双端口校准（第四代KC901X） 参数表"><table>
@@ -7707,6 +7792,7 @@
 <pre class="km-code"><code><span class="km-code-line rx" data-km-source="1059">$start,exit\n</span>
 <span class="km-code-line rx" data-km-source="1060">$Exit calibration\n</span>
 <span class="km-code-line rx" data-km-source="1061">$end\n</span></code></pre>
+<p>在任何等待确认的提示处回复 <code>no</code> 效果相同，回包也相同。校准未完成时不要断开连接，否则之后的校准可能跳过标准件，处理方法见 <a href="#kc901-sec-2-5-zh">2.5</a>。</p>
 </section>
 <section class="km-section" id="kc901-sec-3-2-37-zh" aria-labelledby="kc901-sec-3-2-37-heading-zh"><h4 id="kc901-sec-3-2-37-heading-zh" data-km-source="1062">3.2.37 获取系统警告信息</h4>
 <div class="km-table-wrap" tabindex="0" role="region" aria-label="3.2.37 获取系统警告信息 参数表"><table>
@@ -7730,7 +7816,9 @@
 <pre class="km-code"><code><span class="km-code-line tx" data-km-source="1072">$getstatus\n</span>
 <span class="km-code-line rx" data-km-source="1073">$start,err_BatVolLow</span>
 <span class="km-code-line rx" data-km-source="1074">$error:Low battery!</span>
-<span class="km-code-line rx" data-km-source="1075">$end</span></code></pre></section>
+<span class="km-code-line rx" data-km-source="1075">$end</span></code></pre>
+<p>注意：第四代KC901X固件（截至V1.9.2）未实现此指令，发送后返回指令错误 <code>$start,err_cmd</code>，见 <a href="#kc901-sec-3-4-1-zh">3.4.1</a>。</p>
+</section>
 <section class="km-section" id="kc901-sec-3-2-38-zh" aria-labelledby="kc901-sec-3-2-38-heading-zh"><h4 id="kc901-sec-3-2-38-heading-zh" data-km-source="1076">3.2.38 清除系统警告信息标志位</h4>
 <div class="km-table-wrap" tabindex="0" role="region" aria-label="3.2.38 清除系统警告信息标志位 参数表"><table>
 <caption>3.2.38 清除系统警告信息标志位 — 参数表</caption>
@@ -7751,6 +7839,7 @@
 <p data-km-source="1084">此命令无返回。</p>
 <p data-km-source="1085">例程：</p>
 <pre class="km-code"><code><span class="km-code-line tx" data-km-source="1086">$clearstatus\n</span></code></pre>
+<p>注意：第四代KC901X固件（截至V1.9.2）未实现此指令，发送后返回指令错误 <code>$start,err_cmd</code>，见 <a href="#kc901-sec-3-4-1-zh">3.4.1</a>。</p>
 </section>
 <section class="km-section" id="kc901-sec-3-2-39-zh" aria-labelledby="kc901-sec-3-2-39-heading-zh"><h4 id="kc901-sec-3-2-39-heading-zh" data-km-source="1087">3.2.39 输出电平设置（第四代KC901X）</h4>
 <div class="km-table-wrap" tabindex="0" role="region" aria-label="3.2.39 输出电平设置（第四代KC901X） 参数表"><table>
@@ -7989,6 +8078,7 @@
 <pre class="km-code"><code><span class="km-code-line rx" data-km-source="1222">$start,exit\n</span>
 <span class="km-code-line rx" data-km-source="1223">$Exit calibration\n</span>
 <span class="km-code-line rx" data-km-source="1224">$end\n</span></code></pre>
+<p>在任何等待确认的提示处回复 <code>no</code> 效果相同，回包也相同。校准未完成时不要断开连接，否则之后的校准可能跳过标准件，处理方法见 <a href="#kc901-sec-2-5-zh">2.5</a>。</p>
 </section>
 <section class="km-section" id="kc901-sec-3-2-45-zh" aria-labelledby="kc901-sec-3-2-45-heading-zh"><h4 id="kc901-sec-3-2-45-heading-zh" data-km-source="1225">3.2.45 列表S22用户校准（第四代KC901X）</h4>
 <div class="km-table-wrap" tabindex="0" role="region" aria-label="3.2.45 列表S22用户校准（第四代KC901X） 参数表"><table>
@@ -8057,6 +8147,7 @@
 <pre class="km-code"><code><span class="km-code-line rx" data-km-source="1264">$start,exit\n</span>
 <span class="km-code-line rx" data-km-source="1265">$Exit calibration\n</span>
 <span class="km-code-line rx" data-km-source="1266">$end\n</span></code></pre>
+<p>在任何等待确认的提示处回复 <code>no</code> 效果相同，回包也相同。校准未完成时不要断开连接，否则之后的校准可能跳过标准件，处理方法见 <a href="#kc901-sec-2-5-zh">2.5</a>。</p>
 </section>
 <section class="km-section" id="kc901-sec-3-2-46-zh" aria-labelledby="kc901-sec-3-2-46-heading-zh"><h4 id="kc901-sec-3-2-46-heading-zh" data-km-source="1267">3.2.46 列表S21响应校准（第四代KC901X）</h4>
 <div class="km-table-wrap" tabindex="0" role="region" aria-label="3.2.46 列表S21响应校准（第四代KC901X） 参数表"><table>
@@ -8112,6 +8203,7 @@
 <pre class="km-code"><code><span class="km-code-line rx" data-km-source="1298">$start,exit\n</span>
 <span class="km-code-line rx" data-km-source="1299">$Exit calibration\n</span>
 <span class="km-code-line rx" data-km-source="1300">$end\n</span></code></pre>
+<p>在任何等待确认的提示处回复 <code>no</code> 效果相同，回包也相同。校准未完成时不要断开连接，否则之后的校准可能跳过标准件，处理方法见 <a href="#kc901-sec-2-5-zh">2.5</a>。</p>
 </section>
 <section class="km-section" id="kc901-sec-3-2-47-zh" aria-labelledby="kc901-sec-3-2-47-heading-zh"><h4 id="kc901-sec-3-2-47-heading-zh" data-km-source="1301">3.2.47 列表S12响应校准（第四代KC901X）</h4>
 <div class="km-table-wrap" tabindex="0" role="region" aria-label="3.2.47 列表S12响应校准（第四代KC901X） 参数表"><table>
@@ -8169,6 +8261,7 @@
 <pre class="km-code"><code><span class="km-code-line rx" data-km-source="1332">$start,exit\n</span>
 <span class="km-code-line rx" data-km-source="1333">$Exit calibration\n</span>
 <span class="km-code-line rx" data-km-source="1334">$end\n</span></code></pre>
+<p>在任何等待确认的提示处回复 <code>no</code> 效果相同，回包也相同。校准未完成时不要断开连接，否则之后的校准可能跳过标准件，处理方法见 <a href="#kc901-sec-2-5-zh">2.5</a>。</p>
 </section>
 <section class="km-section" id="kc901-sec-3-2-48-zh" aria-labelledby="kc901-sec-3-2-48-heading-zh"><h4 id="kc901-sec-3-2-48-heading-zh" data-km-source="1335">3.2.48 列表S21响应加隔离校准（第四代KC901X）</h4>
 <div class="km-table-wrap" tabindex="0" role="region" aria-label="3.2.48 列表S21响应加隔离校准（第四代KC901X） 参数表"><table>
@@ -8230,7 +8323,9 @@
 
 <pre class="km-code"><code><span class="km-code-line rx" data-km-source="1370">$start,exit\n</span>
 <span class="km-code-line rx" data-km-source="1371">$Exit calibration\n</span>
-<span class="km-code-line rx" data-km-source="1372">$end\n</span></code></pre></section>
+<span class="km-code-line rx" data-km-source="1372">$end\n</span></code></pre>
+<p>在任何等待确认的提示处回复 <code>no</code> 效果相同，回包也相同。校准未完成时不要断开连接，否则之后的校准可能跳过标准件，处理方法见 <a href="#kc901-sec-2-5-zh">2.5</a>。</p>
+</section>
 <section class="km-section" id="kc901-sec-3-2-49-zh" aria-labelledby="kc901-sec-3-2-49-heading-zh"><h4 id="kc901-sec-3-2-49-heading-zh" data-km-source="1373">3.2.49 列表S12响应加隔离校准（第四代KC901X）</h4>
 <div class="km-table-wrap" tabindex="0" role="region" aria-label="3.2.49 列表S12响应加隔离校准（第四代KC901X） 参数表"><table>
 <caption>3.2.49 列表S12响应加隔离校准（第四代KC901X） — 参数表</caption>
@@ -8290,7 +8385,9 @@
 
 <pre class="km-code"><code><span class="km-code-line rx" data-km-source="1408">$start,exit\n</span>
 <span class="km-code-line rx" data-km-source="1409">$Exit calibration\n</span>
-<span class="km-code-line rx" data-km-source="1410">$end\n</span></code></pre></section>
+<span class="km-code-line rx" data-km-source="1410">$end\n</span></code></pre>
+<p>在任何等待确认的提示处回复 <code>no</code> 效果相同，回包也相同。校准未完成时不要断开连接，否则之后的校准可能跳过标准件，处理方法见 <a href="#kc901-sec-2-5-zh">2.5</a>。</p>
+</section>
 <section class="km-section" id="kc901-sec-3-2-50-zh" aria-labelledby="kc901-sec-3-2-50-heading-zh"><h4 id="kc901-sec-3-2-50-heading-zh" data-km-source="1411">3.2.50 列表S21增强响应校准（第四代KC901X）</h4>
 <div class="km-table-wrap" tabindex="0" role="region" aria-label="3.2.50 列表S21增强响应校准（第四代KC901X） 参数表"><table>
 <caption>3.2.50 列表S21增强响应校准（第四代KC901X） — 参数表</caption>
@@ -8370,7 +8467,9 @@
 
 <pre class="km-code"><code><span class="km-code-line rx" data-km-source="1458">$start,exit\n</span>
 <span class="km-code-line rx" data-km-source="1459">$Exit calibration\n</span>
-<span class="km-code-line rx" data-km-source="1460">$end\n</span></code></pre></section>
+<span class="km-code-line rx" data-km-source="1460">$end\n</span></code></pre>
+<p>在任何等待确认的提示处回复 <code>no</code> 效果相同，回包也相同。校准未完成时不要断开连接，否则之后的校准可能跳过标准件，处理方法见 <a href="#kc901-sec-2-5-zh">2.5</a>。</p>
+</section>
 <section class="km-section" id="kc901-sec-3-2-51-zh" aria-labelledby="kc901-sec-3-2-51-heading-zh"><h4 id="kc901-sec-3-2-51-heading-zh" data-km-source="1461">3.2.51 列表S12增强响应校准（第四代KC901X）</h4>
 <div class="km-table-wrap" tabindex="0" role="region" aria-label="3.2.51 列表S12增强响应校准（第四代KC901X） 参数表"><table>
 <caption>3.2.51 列表S12增强响应校准（第四代KC901X） — 参数表</caption>
@@ -8448,7 +8547,9 @@
 
 <pre class="km-code"><code><span class="km-code-line rx" data-km-source="1508">$start,exit\n</span>
 <span class="km-code-line rx" data-km-source="1509">$Exit calibration\n</span>
-<span class="km-code-line rx" data-km-source="1510">$end\n</span></code></pre></section>
+<span class="km-code-line rx" data-km-source="1510">$end\n</span></code></pre>
+<p>在任何等待确认的提示处回复 <code>no</code> 效果相同，回包也相同。校准未完成时不要断开连接，否则之后的校准可能跳过标准件，处理方法见 <a href="#kc901-sec-2-5-zh">2.5</a>。</p>
+</section>
 <section class="km-section" id="kc901-sec-3-2-52-zh" aria-labelledby="kc901-sec-3-2-52-heading-zh"><h4 id="kc901-sec-3-2-52-heading-zh" data-km-source="1511">3.2.52 列表全双端口校准（第四代KC901X）</h4>
 <div class="km-table-wrap" tabindex="0" role="region" aria-label="3.2.52 列表全双端口校准（第四代KC901X） 参数表"><table>
 <caption>3.2.52 列表全双端口校准（第四代KC901X） — 参数表</caption>
@@ -8544,7 +8645,9 @@
 
 <pre class="km-code"><code><span class="km-code-line rx" data-km-source="1570">$start,exit\n</span>
 <span class="km-code-line rx" data-km-source="1571">$Exit calibration\n</span>
-<span class="km-code-line rx" data-km-source="1572">$end\n</span></code></pre></section>
+<span class="km-code-line rx" data-km-source="1572">$end\n</span></code></pre>
+<p>在任何等待确认的提示处回复 <code>no</code> 效果相同，回包也相同。校准未完成时不要断开连接，否则之后的校准可能跳过标准件，处理方法见 <a href="#kc901-sec-2-5-zh">2.5</a>。</p>
+</section>
 <section class="km-section" id="kc901-sec-3-2-53-zh" aria-labelledby="kc901-sec-3-2-53-heading-zh"><h4 id="kc901-sec-3-2-53-heading-zh" data-km-source="1573">3.2.53 S11用户校准（第三代KC901X，远程模式不支持）</h4>
 <p>第三代KC901X在远程模式下不支持用户校准。原先列于本节的用户校准命令和交互流程不适用于远程操作，现已移除。保留本节编号以便查阅。</p></section>
 <section class="km-section" id="kc901-sec-3-2-54-zh" aria-labelledby="kc901-sec-3-2-54-heading-zh"><h4 id="kc901-sec-3-2-54-heading-zh" data-km-source="1615">3.2.54 S21用户校准（第三代KC901X，远程模式不支持）</h4>
@@ -8721,7 +8824,7 @@
 
 </section>
 <section class="km-section" id="kc901-sec-3-2-58-zh" aria-labelledby="kc901-sec-3-2-58-heading-zh"><h4 id="kc901-sec-3-2-58-heading-zh">3.2.58 Kit文件指令（第四代KC901X）</h4>
-<p>以下指令用于管理第四代KC901X设备中的Kit文件。指令以<code>$</code>开头，以换行符<code>\n</code>结束；参数使用英文逗号<code>,</code>分隔；Kit文件名必须带<code>.kit</code>后缀。设备最多保存21个Kit文件，包括<code>default.kit</code>。</p>
+<p>以下指令用于管理第四代KC901X设备中的Kit文件。指令以<code>$</code>开头，以换行符<code>\n</code>结束；参数使用英文逗号<code>,</code>分隔；Kit文件名必须带<code>.kit</code>后缀；不带后缀时，固件V1.9.2返回 <code>$start,err_par1</code>，更早的固件没有任何回包。设备最多保存21个Kit文件，包括<code>default.kit</code>。</p>
 <div class="km-table-wrap" tabindex="0" role="region" aria-label="3.2.58 Kit文件指令（第四代KC901X） 参数表"><table>
 <caption>3.2.58 Kit文件指令（第四代KC901X） — 参数表</caption>
 <tbody>
@@ -8914,6 +9017,7 @@
 <p><strong>同模式恢复。</strong> 停扫后可直接 run。已准备好的射频配置可以复用；若模式、带宽、本振、校准路径改变，或硬件已休眠，仪器按需准备。断线或 $local 交回控制后，重新取得控制权再发命令。</p>
 <p><strong>零跨度。</strong> 普通 run 的点数设为 1 时在同一频率持续输出。每次启动只发一个 $start，随后每行一个点，流尾没有 $end。在支持直接切换的零跨度路径中，有效的下一条 run 在采样边界切换；参数错误时继续旧测量。用新测量帧头划界。零跨度不接受 enrescal 或 full2portcal。如果只需一次读数，见 <a href="#kc901-sec-3-3-20-zh">3.3.20</a>。</p>
 <p><strong>列表。</strong> 先按 <a href="#kc901-sec-3-2-43-zh">3.2.43</a> 上传频率并等收表成功，再发对应的 sweep_list 命令。列表 run 默认按上传顺序测整表，也可用末尾的点号参数选择子范围。收完本轮后可直接重扫或切回普通扫频。</p>
+<p><strong>长扫描的超时。</strong> 扫频数据边测边发。点数多且使用增强响应或全双端口校准时，一轮可能较长（固件V1.9.2实测：S12 enrescal 10001点约35秒，syscal约7秒）。上位机宜按“多长时间没有收到新数据”判断超时，不要按整轮的总时长。</p>
 </section>
 <section class="km-section" id="kc901-sec-3-3-1-zh" aria-labelledby="kc901-sec-3-3-1-heading-zh"><h4 id="kc901-sec-3-3-1-heading-zh" data-km-source="1766">3.3.1 获取S11测量参数（第四代KC901X）</h4>
 <p>本节以支持直接 run 的第四代固件为例。换模式、提前停止及旧固件兼容流程见 <a href="#kc901-sec-3-3-zh">3.3</a>。</p>

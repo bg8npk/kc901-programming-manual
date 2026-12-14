@@ -2,5 +2,29 @@
 <p data-km-source="78">断开方式有两种：</p>
 <p data-km-source="79">1、上位机发送命令断开，详见：3.2.19 退出远程控制模式。</p>
 <p data-km-source="80">2、在901上按下[SHIFT]+[MODE]按键主动断开。</p>
-<p data-km-source="81">如果在通信中意外拔出USB插头或者因其它原因中断通信，901不会自动识别，仍需通过[SHIFT]+[MODE]按键来终止。(第4代KC901断开按键为[SHIFT]+[HOME])</p></section>
-
+<p data-km-source="81">如果在通信中意外拔出USB插头或者因其它原因中断通信，901不会自动识别，仍需通过[SHIFT]+[MODE]按键来终止。(第4代KC901断开按键为[SHIFT]+[HOME])</p>
+<p>第四代KC901X通过网口连接时，连接中断后可以直接重新连接并握手，无需在仪器上按键（固件V1.9.2实测）。</p>
+<p><strong>不要在用户校准未完成时断开连接。</strong>连接断开后，仪器不会退出校准，而是停在已到达的步骤（固件V1.9.2实测）。此后再发送校准指令，仪器只返回新的确认提示，之后的回复会接着旧校准的步骤执行：例如旧校准停在SHORT步骤时，回复yes后直接进入LOAD步骤，新校准缺少前面的标准件，扫描时不会被采用（帧头带None Cal）；旧校准停在端口极性提示时，回复yes后没有任何回包。</p>
+<p>处理方法：重新连接后发送校准指令，在第一个确认提示处回复no，仪器返回$start,exit；再发送一次同一条校准指令，此后流程正常。没有残留校准时这样做也没有副作用。在任何等待确认的提示处回复no或exit都会退出校准，该类原有的用户校准保留不变（S11实测）。</p>
+<pre class="km-code"><code><span class="km-code-line tx">$cal_user_s11,51,ss,100000000,200000000\n</span>
+<span class="km-code-line rx">$start,s11_cal_confirm\n</span>
+<span class="km-code-line rx">$******S11 Calibration******\n</span>
+<span class="km-code-line rx">$Do you want to calibrate the device?[Yes/no]\n</span>
+<span class="km-code-line rx">$end\n</span>
+<span class="km-code-line tx">$no\n</span>
+<span class="km-code-line rx">$start,exit\n</span>
+<span class="km-code-line rx">$Exit calibration\n</span>
+<span class="km-code-line rx">$end\n</span>
+<span class="km-code-line tx">$cal_user_s11,51,ss,100000000,200000000\n</span>
+<span class="km-code-line rx">$start,s11_cal_confirm\n</span>
+<span class="km-code-line rx">$******S11 Calibration******\n</span>
+<span class="km-code-line rx">$Do you want to calibrate the device?[Yes/no]\n</span>
+<span class="km-code-line rx">$end\n</span>
+<span class="km-code-line tx">$yes\n</span>
+<span class="km-code-line rx">$start,s11_cal_wait\n</span>
+<span class="km-code-line rx">$ waiting for the circuit to be stability...\n</span>
+<span class="km-code-line rx">$end\n</span>
+<span class="km-code-line rx">$start,port_polarity\n</span>
+<span class="km-code-line rx">$Enter female or male to specify the polarity of the PORT1:\n</span>
+<span class="km-code-line rx">$end\n</span></code></pre>
+</section>
